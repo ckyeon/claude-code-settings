@@ -1,0 +1,14 @@
+{
+  "track": "release",
+  "provenance": [
+    {
+      "source": "https://github.com/herdrdev/herdr-core",
+      "commit": "6e2984629fcd600b0165f69b2e5b0bda5985ec1c",
+      "path": "skills/herdr-core",
+      "license": "Apache-2.0",
+      "adopted-as": "copied",
+      "adopted-at": "2026-11-26",
+      "notes": "Herdr desktop app (herdr-core, CLI hc) skill. Pinned to release tag v0.1.22. The skill tells the agent to read hc --skill and herdr-app --skill at run time, so the manuals follow the installed version."
+    }
+  ]
+}
