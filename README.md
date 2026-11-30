@@ -66,6 +66,8 @@ The ego lite app links `~/.claude/skills/ego-browser` to the skill inside the ap
 
 The herdr session hook runs `~/.claude/hooks/herdr-agent-state.sh`, a script herdr writes and updates on its own. Its entry in `settings.json` keeps herdr's absolute path under `/Users/ckyeon`, because herdr finds its entry by the exact command string and would add a second one for any other spelling. Run `herdr integration install claude` on each Mac, or every session there starts with a hook error for the missing script.
 
+This hook serves only the herdr TUI. The Herdr desktop app needs no hook, because Claude Code reports its own status to herdr-core through OSC 7501. The `herdr-core` skill reads its manuals from the installed `hc` and `herdr-app`.
+
 No keybindings file exists yet. Once one is created it is owned, and it joins `list_owned_links` in `lib/common.sh`.
 
 Out of scope:

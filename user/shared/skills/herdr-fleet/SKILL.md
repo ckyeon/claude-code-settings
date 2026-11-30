@@ -1,6 +1,6 @@
 ---
 name: herdr-fleet
-description: herdr fleet, 곧 한 세션이 herdr agent 여럿을 함께 운영하는 절차. herdr agent를 셋 넘게 띄울 때 쓴다.
+description: herdr fleet, 곧 한 세션이 herdr agent 여럿을 함께 운영하는 절차. herdr TUI 안(`HERDR_ENV=1`)에서 herdr agent를 셋 넘게 띄울 때 쓴다. Herdr desktop app 안이면 `herdr-core-fleet` skill을 쓴다.
 ---
 
 # herdr fleet
