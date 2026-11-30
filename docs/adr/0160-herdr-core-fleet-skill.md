@@ -10,18 +10,18 @@
 ## 결정
 
 - **새 skill로 둔다.** `herdr-fleet`을 hc용으로 바꾸면 TUI에서 fleet을 돌릴 절차가 없어진다. 이름은 upstream skill `herdr-core`와 짝을 맞췄다. 두 skill의 description은 `HERDR_ENV=1`과 `$HC_TERMINAL_ID`로 TUI와 app을 가르고 서로를 가리킨다.
-- **ADR 0120의 장치를 대부분 그대로 가져왔다.** board, 상태 파일, 내보낼 산출물과 검수 agent, 초안 자리, 정기 보고, 닫기다. worktree는 `git worktree add`로 만들고 그 자리에서 agent를 띄운다.
+- **ADR 0120의 장치를 대부분 그대로 가져왔다.** board, 상태 파일, 내보낼 산출물과 검수 agent, 초안 자리, 정기 보고, 닫기다. worktree는 `git worktree add`로 만들고 그 자리에서 agent를 띄운다. 건의는 그 다음에 `herdr-app do space.new`로 space를 열자고 했지만 그 단계는 넣지 않았다. `herdr-app --skill`은 space를 사용자에게 바로 보이므로 요청받았을 때만 만들라고 하고, agent는 `hc run --cwd`만으로 그 worktree에서 돈다.
 - **digest를 뺐다.** `hc --skill`은 "Never sleep or poll to wait for anything hc runs"라고 한다. 대신 알림을 두 길로 받는다.
   - agent는 상태 파일을 고친 다음 `hc send`로 조정자에게 알린다. blocked는 hc가 note로 조정자의 입력에 넣는다.
   - 보고 없이 끝난 turn은 background로 띄운 `hc wait --children any`로 잡는다.
 - **정기 보고의 시계는 background `sleep 1800`이다.** 이전에는 digest Monitor가 만료되는 30분마다 보고했다.
 - **지시서는 파일로 쓰고, agent를 띄울 때 그 경로를 첫 과제로 준다.** `hc --skill`은 첫 과제를 `hc run`에 넣으라고 한다. 긴 지시서를 명령 인자로 넣으면 따옴표 처리가 번거롭다.
 - **agent의 권한 모드를 사용자에게 묻는다.** ADR 0120이 후속으로 남긴 문제다. 이 기기 settings에는 allow 규칙도 `defaultMode`도 없어서, 기본 모드로 띄운 agent는 첫 Bash 명령이나 첫 파일 수정에서 멈춘다. hc fleet에서는 `hc send`도 Bash 명령이라서 보고부터 막힌다.
-- **README에 한 문장을 더했다.** app에는 hook이 필요 없다. Claude Code가 OSC 7501로 herdr-core에 직접 상태를 알리기 때문이다. 이 세션에서 `hc get`이 hook 없이 `"reported":true`를 보였다.
+- **README에 두 문장을 더했다.** 그 hook은 herdr TUI에만 쓰이고, app에는 hook이 필요 없다. Claude Code가 OSC 7501로 herdr-core에 직접 상태를 알리기 때문이다. 이 세션에서 `hc get`이 hook 없이 `"reported":true`를 보였다.
 
 ## 검증
 
-사용자가 고른 방식대로 실제 작은 fleet을 한 번 돌렸다. 조정자는 herdr-core 터미널 안의 이 세션이다. skill대로 agent 셋을 띄웠고, 이 repo를 읽기만 하는 과제를 주고 결과는 scratchpad에 쓰게 했다. model은 sonnet이다.
+사용자가 고른 방식대로 실제 작은 fleet을 한 번 돌렸다. 조정자는 herdr-core terminal 안의 이 세션이다. skill대로 agent 셋을 띄웠고, 이 repo를 읽기만 하는 과제를 주고 결과는 scratchpad에 쓰게 했다. model은 sonnet이다.
 
 | 확인한 것 | 결과 |
 |---|---|
