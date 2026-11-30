@@ -11,7 +11,7 @@ agent 하나를 띄우고 다루는 명령은 `/herdr` skill을 따른다. fleet
 
 1. 공통 § fleet 디렉터리대로 `fleet/`을 만든다.
 2. 공통 § board대로 board를 만든다.
-3. 공통 § 내보낼 산출물대로 내보낼 산출물을 정한다.
+3. 공통 § 내보낼 산출물대로 내보낼 산출물을 정한다. 둘 이상의 agent 결과가 한 산출물로 모이면 검수 agent도 띄울 agent 목록에 넣는다.
 4. 공통 § 초안 자리대로 초안 자리를 정한다. `/herdr` skill은 사용자가 요청할 때만 worktree를 만들므로, worktree는 사용자에게 물은 다음에 만든다. 사용자가 원하면 agent마다 `herdr worktree create --branch <그 agent의 branch>`로 worktree를 만들고 그 안에서 agent를 띄운다.
 5. 지시서마다 공통 § 지시서의 항목을 적고, "보고와 요청은 상태 파일에만 쓴다"고 적는다.
 6. § digest를 Monitor로 띄운다.
@@ -65,6 +65,8 @@ done
 ```
 
 `timeout_ms`는 최대값인 1800000으로 둔다. 만료 알림이 오면 § 정기 보고를 한 다음 다시 띄운다.
+
+알림을 받아 행동했으면 board의 해당 문제 현황도 고친다.
 
 ## 정기 보고
 

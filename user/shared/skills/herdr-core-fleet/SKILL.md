@@ -11,9 +11,12 @@ agent 하나를 띄우고 다루는 명령은 `herdr-core` skill이 읽으라고
 
 1. 공통 § fleet 디렉터리대로 `fleet/`을 만들고, 그 안에 `briefs/`도 만든다.
 2. 공통 § board대로 board를 만든다.
-3. 공통 § 내보낼 산출물대로 내보낼 산출물을 정한다.
+3. 공통 § 내보낼 산출물대로 내보낼 산출물을 정한다. 둘 이상의 agent 결과가 한 산출물로 모이면 검수 agent도 띄울 agent 목록에 넣는다.
 4. 공통 § 초안 자리대로 초안 자리를 정한다. worktree를 물을 때 그 위치도 함께 묻는다. 사용자가 원하면 agent마다 `git worktree add <위치> -b <그 agent의 branch>`로 worktree를 만들고, 그 worktree를 작업 디렉터리로 주어 agent를 띄운다.
-5. agent의 권한 모드를 사용자에게 묻는다. 권한 모드는 `claude --permission-mode`로 정한다. 기본 모드로 띄운 agent는 첫 파일 수정과 첫 `hc send`에서 사용자 승인을 기다리며 멈춘다.
+5. agent의 권한 모드를 사용자에게 묻고, 답을 받은 다음에 agent를 띄운다. 물을 때는 `auto`를 권하는 선택지로 둔다. 권한 모드는 `claude --permission-mode`로 정한다. 이 기기에서 fleet을 돌려 본 결과는 다음과 같다.
+   - `auto`: agent가 승인을 기다리지 않고 끝까지 갔다.
+   - `acceptEdits`: 파일 수정만 자동으로 승인되어, agent가 작업 디렉터리 밖의 지시서를 읽을 때 승인을 기다렸다.
+   - 기본 모드(`manual`): agent가 첫 Bash 명령에서 승인을 기다렸다.
 6. 지시서를 agent마다 `$F/briefs/<이름>.md`에 쓴다. 공통 § 지시서의 항목과 조정자 주소를 적고, 다음 두 문장도 넣는다.
 
    ```
@@ -35,10 +38,16 @@ agent 하나를 띄우고 다루는 명령은 `herdr-core` skill이 읽으라고
 
 조정자는 hc가 입력으로 넣는 알림과 wait가 돌려주는 소식을 받아 움직인다.
 
-- **입력으로 오는 것.** agent가 `hc send`로 보낸 알림은 `<hc from="<주소> <이름>">`으로 감싸여 조정자의 입력으로 들어온다. agent가 blocked가 되면 hc가 `<hc><주소> <이름> is blocked (permission). See: hc read <주소></hc>` 같은 note를 넣는다. blocked와 error는 `hc --skill`을 따른다.
-- **wait로 오는 것.** agent가 보고 없이 turn을 끝낸 것은 wait만 알려 준다. 그래서 Bash tool의 `run_in_background`로 `hc wait --children any --json --timeout 1800`을 띄워 둔다. wait는 agent의 turn이 끝나거나 조정자에게 메시지가 오거나 시간이 다 되면 돌아온다. 돌아올 때마다 § 상태 한 장을 실행한 다음 wait를 다시 띄운다.
+- **입력으로 오는 것.** agent가 `hc send`로 보낸 알림은 `<hc from="<주소> <이름>">`으로 감싸여 조정자의 입력으로 들어온다. agent가 blocked가 되면 hc가 `<hc><주소> <이름> is blocked (permission). See: hc read <주소></hc>` 같은 note를 넣는다. blocked와 error는 `hc --skill`을 따른다. 권한 승인 창에서 멈춘 agent는 사용자가 답한다. 조정자는 `hc read`로 본 승인 내용을 사용자에게 보이고, `hc attach <주소>`로 붙어 답해 달라고 한다.
+- **wait로 오는 것.** agent가 보고 없이 turn을 끝낸 것은 wait만 알려 준다. 그래서 Bash tool의 `run_in_background`로 `hc wait --children any --json --timeout 1800`을 띄워 둔다. wait는 agent의 turn이 끝나거나 조정자에게 메시지가 오거나 시간이 다 되면 돌아온다.
 
-§ 상태 한 장에서 hc 상태는 `idle`이나 `done`인데 상태 파일은 "진행: 진행 중"인 agent는 보고 없이 멈춘 agent다. `hc read <이름> --lines 50`으로 지금 화면을 보고 판단한다.
+wait가 돌아올 때마다 다음을 한다.
+
+1. § 상태 한 장을 실행한다. hc 상태는 `idle`이나 `done`인데 상태 파일은 "진행: 진행 중"인 agent는 보고 없이 멈춘 agent다. `hc read <이름> --lines 50`으로 지금 화면을 보고 판단한다.
+2. 할 일이 있으면 하고, board의 해당 문제 현황을 고친다.
+3. agent가 남아 있으면 wait를 다시 띄운다.
+
+입력으로 온 알림을 받아 행동했을 때도 board의 해당 문제 현황을 고친다.
 
 ## 상태 한 장
 
