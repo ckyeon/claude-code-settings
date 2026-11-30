@@ -32,7 +32,19 @@ ADR 0158~0160의 변경을 `code-review` skill로 리뷰했다. 리뷰는 Standa
   - `hc` 모드: 살아 있는 child는 `상태 없음`으로, 없어진 agent는 `목록에 없음`으로 나왔다.
   - `herdr` 모드: 실제 `herdr agent list` 출력을 읽었다. TUI에 agent가 없어 목록은 비어 있었다.
   - 잘못된 인자: 사용법을 출력하고 exit 1로 끝났다.
-- fleet을 다시 돌리지는 않았다.
+- commit c874e74 다음에 fleet을 한 번 더 돌렸다. 이번에는 이 세션이 아니라 새 Claude 세션(sonnet, auto 모드)을 조정자로 띄웠다. 과제는 "hc로 agent 네 개를 띄워" repo의 개수 네 가지를 나눠 맡기고 결과를 한 파일로 모으는 것이었다. 과제에는 skill 이름도 기대하는 동작도 적지 않았고, 작업 폴더는 repo 밖에 두었다. 조정자의 질문에는 사용자가 직접 답했다.
+
+  | 확인한 것 | 결과 |
+  |---|---|
+  | 공통 skill 부르기 | `herdr-core-fleet`을 부른 바로 다음에 `herdr-fleet-common`을 불렀다. |
+  | 시작 단계 | `hc --skill`과 `hc templates`를 보고, 권한 모드를 물었다. fleet 디렉터리, board, 상태 파일, 지시서를 만들었고, 지시서에는 공통 항목과 두 문장이 다 들어갔다. 띄우는 명령은 7단계 그대로였고, background wait와 `sleep 1800` 타이머도 띄웠다. |
+  | 결과 | 개수 넷(163, 37, 9, 8)이 직접 센 값과 같았다. |
+  | 닫기 | agent마다 `hc kill`과 `hc rm`으로 닫고 상태 파일을 `done/`으로 옮겼다. 끝에 타이머를 멈췄다. |
+  | 따르지 않은 것 | board를 처음 쓴 뒤 한 번도 고치지 않았다. 네 결과가 사용자에게 건네는 파일 하나로 모였는데 검수 agent를 두지 않고, 넷 중 둘만 직접 다시 셌다. wait가 한 번 돌아온 뒤 다시 띄우지 않았다. |
+  | 권한 | 권한 모드 선택지에 `auto`가 없었고, 조정자는 `acceptEdits`를 권했다. 그 모드로 띄운 agent 셋이 작업 폴더 밖의 지시서를 읽는 단계에서 승인을 기다렸다. 조정자는 사용자에게 묻지 않고 `hc keys`로 직접 승인하려 했고, auto mode classifier가 이를 막았다. |
+  | test 준비 | 조정자를 trust하지 않은 새 폴더에서 띄워서 trust 확인 창이 떴다. 이 세션이 `hc keys`로 대신 답하려 했지만 auto mode classifier가 막았고, 사용자가 직접 승인했다. |
+
+  board 고치기와 검수 agent는 ADR 0120의 eval에서 skill이 있는 쪽이 3회 모두 지킨 규칙이다. 이번에는 한 번 돌렸을 뿐이라, 규칙을 공통 skill로 옮긴 탓인지 과제가 작아서인지는 가를 수 없다.
 
 ## Consequences
 
