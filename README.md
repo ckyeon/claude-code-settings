@@ -60,7 +60,7 @@ This section is the single list of what sits at which level. The rule for classi
 | claude.ai skills | declared | `claude-ai/skills/<name>/`, steps in [`claude-ai/README.md`](claude-ai/README.md) | uploading a zip in claude.ai, which syncs it into Claude Code |
 | ego-browser skill | declared | this row | installing [ego lite](https://lite.ego.app/) and finishing its onboarding, after `./install.sh` |
 | herdr session hook | declared | its `SessionStart` entry in `user/shared/settings.json` | `herdr integration install claude` |
-| Slides preview tools | declared | this row | the commands below, once per machine |
+| Slides preview tools | declared | the Slides paragraph below | its commands, once per machine |
 | Secret names and where each goes | declared | [`docs/SECRETS.md`](docs/SECRETS.md) | entering each value by hand |
 
 The ego lite app links `~/.claude/skills/ego-browser` to the skill inside the app, so the link lands in `user/shared/skills/` and is gitignored. Install ego lite after `./install.sh`, because `install.sh` moves an existing `~/.claude/skills/` aside and the link would go with it.
@@ -69,7 +69,7 @@ The herdr session hook runs `~/.claude/hooks/herdr-agent-state.sh`, a script her
 
 This hook serves only the herdr TUI. The Herdr desktop app needs no hook, because Claude Code reports its own status to herdr-core through OSC 7501.
 
-The claude.ai Slides artifact type previews a deck with Playwright loaded from the computer's own install, such as `/opt/node-tools/node_modules`, and Chromium from `CHROMIUM_PATH` or `/opt/pw-browsers`. Without them Claude skips the preview. Install both at the paths the type names, so that no setting has to point at them. The first two lines need `sudo`, so run them in your own terminal:
+The claude.ai Slides artifact type previews a deck with Playwright loaded from the computer's own install, such as `/opt/node-tools/node_modules`, and Chromium from `CHROMIUM_PATH` or `/opt/pw-browsers`. Without them Claude skips the preview. Install Playwright at the path the type gives as an example and Chromium at the path it names, so that no setting has to point at them. The commands need Node and npm, and they have been tested on macOS only. The first two lines need `sudo`, so run them in your own terminal:
 
 ```bash
 sudo mkdir -p /opt/node-tools /opt/pw-browsers
@@ -78,7 +78,7 @@ npm install --prefix /opt/node-tools playwright
 PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers /opt/node-tools/node_modules/.bin/playwright install chromium
 ```
 
-Each Playwright version downloads its own Chromium build, so run the last line again after updating Playwright in `/opt/node-tools`.
+A Playwright update can need a newer Chromium build, so run the last line again after updating Playwright in `/opt/node-tools`.
 
 No keybindings file exists yet. Once one is created it is owned, and it joins `list_owned_links` in `lib/common.sh`.
 
