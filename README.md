@@ -61,6 +61,7 @@ This section is the single list of what sits at which level. The rule for classi
 | ego-browser skill | declared | this row | installing [ego lite](https://lite.ego.app/) and finishing its onboarding, after `./install.sh` |
 | herdr session hook | declared | its `SessionStart` entry in `user/shared/settings.json` | `herdr integration install claude` |
 | Slides preview tools | declared | the Slides paragraph below | its commands, once per machine |
+| Knowledge base paths | declared | the knowledge base paragraph below | `export` lines in the shell profile, once per machine |
 | Secret names and where each goes | declared | [`docs/SECRETS.md`](docs/SECRETS.md) | entering each value by hand |
 
 The ego lite app links `~/.claude/skills/ego-browser` to the skill inside the app, so the link lands in `user/shared/skills/` and is gitignored. Install ego lite after `./install.sh`, because `install.sh` moves an existing `~/.claude/skills/` aside and the link would go with it.
@@ -79,6 +80,15 @@ PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers /opt/node-tools/node_modules/.bin/play
 ```
 
 A Playwright update can need a newer Chromium build, so run the last line again after updating Playwright in `/opt/node-tools`.
+
+The rule `user/shared/rules/knowledge-bases.md` points Claude at two knowledge bases, an LLM wiki and a Zettelkasten, through environment variables, so this public repo holds no path to them. Set the ones this machine has in the shell profile that starts Claude Code, such as `~/.zshrc`. Claude skips a knowledge base whose variable is unset. An Obsidian vault synced through iCloud sits under `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/`.
+
+```bash
+export LLM_WIKI_DIR="<path to the LLM wiki repo>"
+export ZETTELKASTEN_DIR="<path to the Zettelkasten vault>"
+```
+
+In auto mode, Claude Code asks once whether to allow reads outside the working directories. Answer with a "Yes" option. "No, and block reads outside the working directories from now on" sets `permissions.blockReadsOutsideWorkingDirectories`, and Claude can no longer read the knowledge bases from other projects.
 
 No keybindings file exists yet. Once one is created it is owned, and it joins `list_owned_links` in `lib/common.sh`.
 
