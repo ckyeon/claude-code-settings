@@ -32,3 +32,4 @@ Home Repo는 만들지 않았다. 이유는 넷이다.
 - 새 기기에서는 README대로 변수를 설정해야 rule이 동작한다. `bin/check-machine`은 이 변수를 검사하지 않는다.
 - auto mode에서 working directory 밖을 처음 읽을 때 나오는 확인에서 "No, and block"을 고르면 `permissions.blockReadsOutsideWorkingDirectories`가 켜지고 rule이 동작하지 않는다.
 - 여러 영역을 오가는 계획 세션이 반복되거나 그런 세션에만 둘 내용이 생기면, 그때 Home Repo를 다시 검토한다.
+- 그때 auto memory도 함께 정한다. auto memory 폴더는 세션을 시작한 git repo로 정해지므로, Home Repo에서 하위 repo를 구현하면 배운 것이 Home Repo의 memory에 쌓인다. 하위 repo에서 따로 시작한 세션에 구현을 맡기면 이 문제가 생기지 않는다. `/cd`로 옮기면 settings와 hooks는 바뀌지만 memory 폴더도 바뀌는지는 문서에 없으므로, 옮긴 뒤 `/memory`로 확인해야 한다. `autoMemoryDirectory`는 모든 프로젝트의 memory를 하나로 합치므로 해결책이 되지 않는다.
