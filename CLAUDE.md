@@ -102,7 +102,7 @@ Run `bin/check-machine` after setting up a machine, and after adding or removing
 
 ### Record a decision
 
-Record an ADR in `docs/adr/` for **every** change to this repo. The user wants a complete history of decision records, not a selective log. When in doubt, write one. Scale the depth to the decision: a trivial change gets a one-line ADR, a consequential one gets the optional sections below.
+Record an ADR in `docs/adr/` for **every** change to this repo. The user wants a complete history of decision records, not a selective log. When in doubt, write one. Never delete an ADR, including one the code has moved past, even where the `domain-modeling` skill says to: a changed decision gets a new ADR that names the number of the one it replaces. Scale the depth to the decision: a trivial change gets a one-line ADR, a consequential one gets the optional sections below.
 
 Steps:
 

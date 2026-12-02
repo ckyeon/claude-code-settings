@@ -114,6 +114,14 @@
       "adopted-as": "inspired-by",
       "adopted-at": "2026-11-25",
       "notes": "@upstash/context7-mcp 4.8.0 gives query-docs an optional version input. Registration command unchanged."
+    },
+    {
+      "source": "https://github.com/upstash/context7",
+      "commit": "41dfa8dd375c206810eefdfd5e06f235a729de19",
+      "path": ".",
+      "license": "MIT",
+      "adopted-as": "inspired-by",
+      "adopted-at": "2026-12-02"
     }
   ]
 }

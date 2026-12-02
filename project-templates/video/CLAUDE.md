@@ -37,6 +37,6 @@ Video editing project. Replace `{{PROJECT_NAME}}` and fill in the sections below
 ## Conventions
 
 - Transcripts for cutting come from `edit-by-transcript`'s `transcribe.py` (word timings, cached in `edit/transcripts/`). The user-scope `transcribe` skill (Gemini) produces readable markdown without usable cut timings; use it only when the user wants text to read or quote.
-- auto-editor 31.6.0 takes one range per `--cut`: write `--cut 5sec,10sec --cut 20sec,25sec`. The `auto-editor` skill's example `--cut 0,30 -10sec,end` fails on this version.
+- The auto-editor skills assume auto-editor 31.10.0 or later, which takes several ranges per `--cut` (`--cut 0,30 -10sec,end`) and language names such as `english` for `whisper -l`. Check `auto-editor --version` and run `brew upgrade auto-editor` if it is older.
 - Claude cannot watch or listen. Report measured values (durations from `ffprobe`, LUFS and true peak, frames extracted and viewed) instead of impressions.
 - Default delivery: H.264 and AAC in MP4, -14 LUFS, unless the user names a platform with its own spec.

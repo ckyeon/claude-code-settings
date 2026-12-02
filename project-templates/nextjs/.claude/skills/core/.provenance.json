@@ -98,6 +98,14 @@
       "adopted-as": "copied",
       "adopted-at": "2026-11-25",
       "notes": "Release tag v0.44.0. The CLI dropped the protected-vercel-deployments alias, and core now lists vercel and modern-web-guidance, both adopted in the same change."
+    },
+    {
+      "source": "https://github.com/vercel-labs/agent-browser",
+      "commit": "f0a98351ec920bd826b22c98dacf8414f04b9832",
+      "path": "skill-data/core",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-02"
     }
   ]
 }

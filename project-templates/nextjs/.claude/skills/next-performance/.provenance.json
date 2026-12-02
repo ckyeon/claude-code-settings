@@ -1,0 +1,13 @@
+{
+  "provenance": [
+    {
+      "source": "https://github.com/vercel/next.js",
+      "commit": "bdd0d4f1415c0573ebabd89117d75ef9511ab90a",
+      "path": "skills/next-performance",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-02",
+      "notes": "Hands browser-side causes to next-bundle-optimizer, adopted with it (ADR 0165)"
+    }
+  ]
+}

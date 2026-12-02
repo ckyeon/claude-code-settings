@@ -31,6 +31,14 @@
       "license": "MIT",
       "adopted-as": "copied",
       "adopted-at": "2026-09-01"
+    },
+    {
+      "source": "https://github.com/phaserjs/phaser",
+      "commit": "0b1f27c2e65607534674d99ee4e46406e450e9e1",
+      "path": "skills/tilemaps",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-02"
     }
   ]
 }

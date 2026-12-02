@@ -40,6 +40,14 @@
       "adopted-as": "copied",
       "adopted-at": "2026-11-25",
       "notes": "auto-editor 31.9.0 ships the features these skills now document. They point to auto-editor-transitions, adopted in the same change."
+    },
+    {
+      "source": "https://github.com/WyattBlue/auto-editor",
+      "commit": "ed80cb2738e15eee751d931b5f63e0cc99707dcf",
+      "path": "skills/auto-editor",
+      "license": "Unlicense",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-02"
     }
   ]
 }

@@ -51,6 +51,14 @@
       "adopted-as": "inspired-by",
       "adopted-at": "2026-11-25",
       "notes": "Plugin 4.0.547 has 14 skills. It adds remotion-elements, which installs component source from an Element library into the project. remotion-best-practices no longer says to render only on explicit request, and remotion-render asks company users to pass --license-key."
+    },
+    {
+      "source": "https://github.com/remotion-dev/claude-code-plugin",
+      "commit": "31a89061933cb14e7ba69465f476a1b0937eb8fe",
+      "path": ".",
+      "license": "MIT",
+      "adopted-as": "inspired-by",
+      "adopted-at": "2026-12-02"
     }
   ]
 }

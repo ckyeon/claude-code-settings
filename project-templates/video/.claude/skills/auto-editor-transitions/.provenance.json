@@ -8,6 +8,14 @@
       "adopted-as": "copied",
       "adopted-at": "2026-11-25",
       "notes": "Needs auto-editor 31.9.0 or newer. auto-editor, auto-editor-effects, and auto-editor-export point to it."
+    },
+    {
+      "source": "https://github.com/WyattBlue/auto-editor",
+      "commit": "ed80cb2738e15eee751d931b5f63e0cc99707dcf",
+      "path": "skills/auto-editor-transitions",
+      "license": "Unlicense",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-02"
     }
   ]
 }

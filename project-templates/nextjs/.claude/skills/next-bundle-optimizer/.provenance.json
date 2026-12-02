@@ -1,0 +1,13 @@
+{
+  "provenance": [
+    {
+      "source": "https://github.com/vercel/next.js",
+      "commit": "bdd0d4f1415c0573ebabd89117d75ef9511ab90a",
+      "path": "skills/next-bundle-optimizer",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-02",
+      "notes": "Deferred in ADR 0069. Adopted with next-performance, whose browser branch hands off here (ADR 0165)"
+    }
+  ]
+}

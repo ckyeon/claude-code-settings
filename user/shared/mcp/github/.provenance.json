@@ -106,6 +106,14 @@
       "license": "MIT",
       "adopted-as": "inspired-by",
       "adopted-at": "2026-11-25"
+    },
+    {
+      "source": "https://github.com/github/github-mcp-server",
+      "commit": "9b7b2007fe2062f6ecc4e39b25404eac60f5f5da",
+      "path": ".",
+      "license": "MIT",
+      "adopted-as": "inspired-by",
+      "adopted-at": "2026-12-02"
     }
   ]
 }

@@ -9,6 +9,14 @@
       "adopted-as": "copied",
       "adopted-at": "2026-11-25",
       "notes": "Release tag v0.44.0. core lists it, and the agent-browser CLI also serves it through agent-browser skills get modern-web-guidance."
+    },
+    {
+      "source": "https://github.com/vercel-labs/agent-browser",
+      "commit": "f0a98351ec920bd826b22c98dacf8414f04b9832",
+      "path": "skill-data/modern-web-guidance",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-02"
     }
   ]
 }
