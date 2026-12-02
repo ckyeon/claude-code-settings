@@ -90,7 +90,7 @@ Six failure classes it catches:
 - **ADR prose** — from ADR 0116 on, an ADR's prose holds no arrow (`→`, `->`, `=>` and the like) and no semicolon. `user/shared/rules/korean-writing.md` asks for the relation in words. Tables, code, block quotes, and quoted text are exempt.
 - **Declared copies** — `claude-ai/copies.json` names each section that copies a file and where the copy differs, as trimmed or reworded text. With those differences applied, the source must equal the copy. `korean-review` holds the Korean rule this way (ADR 0149).
 
-**When adopting an item, adopt what it delegates to.** Upstream categories don't always match: `grilling` lives under `skills/productivity/` while the skills that call it are in `skills/engineering/`, which is all the original adoption walked. `bin/adopt` now runs this check itself and warns before you commit (suppress with `--no-check`). The rule is enforced by the tool, not by remembering it.
+**When adopting an item, adopt what it delegates to.** Upstream categories don't always match: `grilling` lives under `skills/productivity/` while the skills that call it are in `skills/engineering/`, which is all the original adoption walked. `bin/adopt` now runs this check itself and warns before you commit (suppress with `--no-check`). The check sees only references worded as one, so `bin/adopt` and `bin/re-pin` also warn when a copied item names, in backticks alone, an upstream skill or plugin that is not installed here (ADR 0170). The rule is enforced by the tool, not by remembering it.
 
 A warning mid-chain is expected: adopting the first of three dependencies leaves the other two unresolved. Finish the chain, then confirm `bin/check-integrity` is clean.
 

@@ -2,11 +2,13 @@
 
 bin/adopt records an item for the first time. bin/re-pin moves the pin of
 items already recorded. Both go through here: one clone per source, the same
-copy and prune, the same sidecar entry, the same structure warning.
+copy and prune, the same sidecar entry, the same structure warning, the same
+warning about upstream skills a copy names but this repo lacks.
 """
 import datetime
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -180,6 +182,58 @@ def record(dest, source, sha, path, license, mode, notes=""):
     return sidecar
 
 
+# A name in backticks, as in "`next-bundle-optimizer` in audit mode".
+MENTION = re.compile(r"`([a-z][a-z0-9-]*)`")
+
+
+def _names_in(d, marker):
+    if not os.path.isdir(d):
+        return set()
+    return {n for n in os.listdir(d) if os.path.exists(os.path.join(d, n, marker))}
+
+
+def unadopted_mentions(upstream, sha, dest, repo_root):
+    """Upstream skills and plugins that the copy at dest names in backticks but
+    this repo does not have, as a sorted list.
+
+    bin/check-integrity resolves a reference only when it is worded as one (a
+    slash, the noun "skill", the Skill tool), so a delegation written as
+    "`name` in audit mode" passes unseen. The clone knows every skill and
+    plugin the upstream has at sha, so a backticked name equal to one of them
+    is likely a delegation (ADR 0170). Installed means a skill in
+    user/shared/skills or in dest's own parent directory (a template's
+    .claude/skills for a template item), or a plugin declared under
+    user/shared/plugins.
+    """
+    dirs = structure.marker_dirs(upstream.git, sha)
+    if not dirs:
+        return []
+    upstream_names = {os.path.basename(d) for d in dirs}
+    dest = os.path.abspath(dest)
+    installed = (_names_in(os.path.join(repo_root, "user", "shared", "skills"), "SKILL.md")
+                 | _names_in(os.path.dirname(dest), "SKILL.md")
+                 | _names_in(os.path.join(repo_root, "user", "shared", "plugins"), "README.md"))
+    if os.path.isdir(dest):
+        files = [os.path.join(root, f) for root, _dirs, fs in os.walk(dest) for f in fs if f.endswith(".md")]
+    else:
+        files = [dest] if dest.endswith(".md") else []
+    found = set()
+    for path in files:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            found.update(MENTION.findall(f.read()))
+    own = os.path.basename(dest)
+    return sorted(n for n in found & upstream_names if n not in installed and n != own)
+
+
+def mention_lines(local, names):
+    """The warning a tool prints for unadopted_mentions(), or no lines."""
+    if not names:
+        return []
+    return [f"{local} names upstream skills or plugins that are not installed here: "
+            + ", ".join(f"`{n}`" for n in names),
+            "Adopt what it delegates to, or confirm the mention is not a delegation."]
+
+
 def structure_lines(records):
     """The lines a tool prints for structure.changes() records."""
     lines = []
@@ -330,3 +384,7 @@ def _re_pin_source(repo_root, upstream, group, items, resolver, commit, notes,
                 results[item.local] = Result(item.local, "failed", str(e))
                 continue
             results[item.local] = Result(item.local, "moved", f"{old[:8]} → {new[:8]}")
+            if pin.get("adopted-as") == "copied":
+                lines = mention_lines(item.local, unadopted_mentions(upstream, new, dest, repo_root))
+                for prefix, line in zip(("  ⚠ ", "    "), lines):
+                    say(prefix + line)

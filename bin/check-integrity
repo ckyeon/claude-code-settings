@@ -78,10 +78,14 @@ def parse_frontmatter(text):
         fields[fm.group(1)] = fm.group(2).strip()
     return fields, text[m.end():]
 
+# The end of the noun "skill". Not \b: Python counts Hangul as word characters,
+# so \b fails before a Korean particle written against it ("`x` skill을").
+# ADR 0170.
+AFTER_SKILL = r"(?![A-Za-z0-9_])"
 # A reference is a skill reference when the noun "skill"/"skills" follows the
 # backticked token(s). High precision: prose like `/tmp` never matches.
 SKILL_REF = re.compile(
-    r"((?:`/[a-z][a-z0-9-]*`(?:\s*(?:,|and)\s*)?)+)\s+skills?\b"
+    r"((?:`/[a-z][a-z0-9-]*`(?:\s*(?:,|and)\s*)?)+)\s+skills?" + AFTER_SKILL
 )
 ANY_REF = re.compile(r"`/([a-z][a-z0-9-]*)`")
 # Second phrasing in the wild (mattpocock/skills since d28dfdc): cross-skill
@@ -96,7 +100,7 @@ QUOTED_NAME = re.compile(r"[\"`]([a-z][a-z0-9-]*)[\"`]")
 # the noun "skill", as in `**auto-editor-transitions** skill` (auto-editor) and
 # "the `next-dev-loop` skill" (vercel/next.js). ADR 0147.
 NAMED_REF = re.compile(
-    r"((?:(?:\*\*`?[a-z][a-z0-9-]*`?\*\*|`[a-z][a-z0-9-]*`)(?:\s*(?:,|and)\s*)?)+)\s+skills?\b"
+    r"((?:(?:\*\*`?[a-z][a-z0-9-]*`?\*\*|`[a-z][a-z0-9-]*`)(?:\s*(?:,|and)\s*)?)+)\s+skills?" + AFTER_SKILL
 )
 NAMED_NAME = re.compile(r"(?:\*\*`?|`)([a-z][a-z0-9-]*)(?:`?\*\*|`)")
 # Documentation placeholders, not real skill names.

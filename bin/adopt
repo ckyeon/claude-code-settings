@@ -51,6 +51,8 @@ Outputs:
   - Refreshes SOURCES.md (unless --no-index)
   - Runs bin/check-integrity and warns if the adopted item references
     skills that are not installed (unless --no-check)
+  - In copied mode, warns when the copy names in backticks an upstream skill
+    or plugin that is not installed here
   - On a re-pin, warns when upstream added/removed entries next to --path
     since the previous pin (new/deleted sibling skills) or added a skill or
     plugin elsewhere in the repo, and in inspired-by mode when --path itself
@@ -284,6 +286,11 @@ with upstream:
         if pruned:
             print(f"Pruned {dest} (kept .provenance.json)")
         print(f"Copied {kind} {path} → {dest}")
+        lines = adoption.mention_lines(dest, adoption.unadopted_mentions(upstream, sha, dest, repo_root))
+        if lines:
+            warn("")
+            for prefix, line in zip(("⚠  ", "   "), lines):
+                warn(prefix + line)
 
     if not os.path.lexists(dest):
         warn(f"ERROR: destination '{dest}' does not exist.")

@@ -207,6 +207,10 @@ caller 'Use the `/ghost` skill first.'
 out="$(run bin/check-integrity)"; rc=$?
 eq "an unresolved /name skill reference exits 1" "$rc" "1"
 
+caller '먼저 `ghost` skill을 부른다.'
+out="$(run bin/check-integrity)"; rc=$?
+eq "an unresolved name followed by skill and a Korean particle exits 1" "$rc" "1"
+
 caller 'Run `/ghost` first.'
 out="$(run bin/check-integrity)"; rc=$?
 eq "a bare unresolved /token only warns" "$rc" "0"

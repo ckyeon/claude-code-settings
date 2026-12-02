@@ -119,6 +119,24 @@ class CopyIn(AdoptionCase):
         self.assertEqual(self.read("skills/a/mine.txt"), "local work")
 
 
+class UnadoptedMentions(AdoptionCase):
+    def mentions(self):
+        self.write("user/shared/skills/a/SKILL.md",
+                   "Hand off to `b` in audit mode, then `z`. Run `git` and `a` itself.\n")
+        with adoption.Upstream(self.up.url()) as clone:
+            return adoption.unadopted_mentions(clone, self.c["c1"],
+                                               os.path.join(self.root, "user/shared/skills/a"), self.root)
+
+    def test_an_upstream_skill_named_in_backticks_but_not_installed_is_reported(self):
+        self.write("user/shared/skills/z/SKILL.md", "installed\n")
+        self.assertEqual(self.mentions(), ["b"])
+
+    def test_nothing_is_reported_once_every_named_skill_is_installed(self):
+        self.write("user/shared/skills/z/SKILL.md", "installed\n")
+        self.write("user/shared/skills/b/SKILL.md", "installed\n")
+        self.assertEqual(self.mentions(), [])
+
+
 class LocalDrift(AdoptionCase):
     def drift(self, local, path, at="c1"):
         with adoption.Upstream(self.up.url()) as clone:
