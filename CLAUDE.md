@@ -73,7 +73,7 @@ A kind of path `install.sh` does not link yet also goes into `list_owned_links` 
 
 ### Check for upstream updates
 
-Run `bin/check-updates` or use the `/check-updates` skill in a Claude Code session. The script compares pinned commits against upstream HEAD, or against the newest stable release or the marketplace's pinned sha when a sidecar sets a top-level `track` (see `docs/PROVENANCE.md`). In `--deep` mode it also reports the skills and plugins each source repo added or removed since the pin (ADR 0037, ADR 0070). The skill layers judgment on top: whether tracked paths actually changed, and what the structural changes mean.
+Run `bin/check-updates` or use the `/check-updates` skill in a Claude Code session. The script compares pinned commits against upstream HEAD, or against the newest stable release or the marketplace's pinned sha when a sidecar sets a top-level `track` (see `docs/PROVENANCE.md`). In `--deep` mode it also reports the skills and plugins each source repo added or removed since the pin (ADR 0037, ADR 0070). An entry whose adoption is put off goes into `docs/deferred-upstream.json`, which every run lists, because the scan stops reporting it once the pins move past it (ADR 0169). The skill layers judgment on top: whether tracked paths actually changed, and what the structural changes mean.
 
 ### Check that adopted items still work
 

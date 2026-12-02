@@ -23,7 +23,7 @@ This compares pinned commits against upstream HEAD via `git ls-remote`, without 
 
 Items whose sidecar sets a top-level `track` are compared against a different target, labeled on their line: `[release vX.Y.Z]` for the newest stable tag, `[<marketplace> pin]` for the sha their marketplace pins (see `docs/PROVENANCE.md`). A `?` line means the target could not be found, and the line gives the reason. Report it as unresolved, not as up to date.
 
-If everything is up to date, report that and stop.
+When `docs/deferred-upstream.json` holds entries, the output ends with a `Deferred upstream entries` list: upstream skills or plugins an earlier decision put off. If everything is up to date, report that, present any deferred entries as Step 4 describes, and stop.
 
 ### Step 2 — Deep scan (outdated items only)
 
@@ -47,6 +47,7 @@ The workdir path is printed at the end and contains the clones plus `deep.json`,
 
 - `items` — one record per outdated item: `local`, `source`, `commit` (the pin), `path`, `adopted_as`, `license`, `track`, `target` and `target_note` (the comparison target and which kind it is), `status` (`changed`, `pin-only`, or `error` with an `error` message), `commit_count`, and `item_dir` (where a changed item's `log.txt` and `upstream.diff` are).
 - `structure` — one record per scanned directory: `source`, `pin`, `target`, `root`, `scope` (`sibling` for the first pass, `elsewhere` for the second), `added`, `removed`, and `removed_tracked` (the removed entries adopted here).
+- `deferred` — the entries of `docs/deferred-upstream.json`: `source`, `path`, `adr` (the ADR that put the decision off), an optional `note`, and `adopted_at` (the local item already adopted from that path, or null).
 
 Do not re-derive any of this by hand in the main session — read `deep.json` for the facts.
 
@@ -69,11 +70,13 @@ Instruct each agent to:
 
 ### Step 4 — Present results
 
-Group findings into three categories:
+Group findings into four categories:
 
 **업데이트 필요** — changed items, enriched with the agents' verdicts (substantive vs cosmetic, risk flags). For `copied` items emphasize that local files are stale; for `inspired-by` items only the provenance pin needs updating.
 
 **upstream 구조 변경** — `NEW`/`REMOVED` entries, with the agents' one-line descriptions and verdicts. Lead with any `** adopted here **` removal — the local copy has lost its upstream and the user must decide what to do with it. Each `NEW` entry is its own adopt-or-skip decision: give it a line with the description and your recommendation, and ask the user about it directly, including when it matters only because an updated item routes to it. End the category with one line stating the scan's coverage, using the limits Step 2 describes.
+
+**미뤄 둔 upstream skill** — the `deferred` entries. Each is again its own adopt, skip, or keep-deferring decision: read the ADR it names for why it was put off, read the entry at upstream HEAD, give your recommendation, and ask the user. An entry with `adopted_at` set is already adopted: say so and remove it from the file.
 
 **pin만 뒤처짐 (실질 변경 없음)** — pin-only items. These can be re-pinned for accuracy, but there's no urgency.
 
@@ -90,5 +93,7 @@ bin/re-pin <local_path> [<local_path>...]
 Each item moves to its comparison target, the `target` value `deep.json` reports for it, so no SHA needs copying. For `copied` items this also pulls the new file contents. For `inspired-by` items it updates only the pin. `bin/re-pin` refuses a `copied` item whose local copy differs from upstream at the old pin and lists the difference. Report that to the user rather than passing `--overwrite-local` yourself.
 
 For `NEW` entries worth adopting, use `bin/adopt --from <source_url> --commit <sha> --path <upstream_path> --to <local_path> --mode copied --license <SPDX>`. For `REMOVED` entries that are adopted here, lay out the options: keep the local copy as an orphaned fork (the sidecar stays as history), delete it, or re-adopt from the renamed/moved path the agent found.
+
+When the user puts off a `NEW` entry, add it to `docs/deferred-upstream.json` in the commit of the ADR that records the decision: `source`, `path`, `adr`, and an optional `note`. The structure scan stops reporting an entry once the source's pins move past the commit that added it, so this file is what brings it back. When the user adopts or skips a deferred entry, remove it from the file.
 
 Wait for the user to decide which items to update. Run neither `bin/re-pin` nor `bin/adopt` before that. Once decisions are made (or the session moves on), clean up the workdir: `rm -rf <workdir>`.

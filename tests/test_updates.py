@@ -1,4 +1,5 @@
 """Tests for lib/updates.py: is a pin behind its target, and what moved upstream."""
+import json
 import os
 import sys
 import tempfile
@@ -165,6 +166,39 @@ class StructureAcrossPins(UpdatesCase):
         _, structure_records = self.investigate()
         reported = [p for r in structure_records for p in r["added"]]
         self.assertEqual(reported, ["docs/new"])
+
+
+class Deferred(UpdatesCase):
+    SOURCE = "https://github.com/owner/repo"
+
+    def write(self, data):
+        os.makedirs(os.path.join(self.root, "docs"), exist_ok=True)
+        with open(os.path.join(self.root, updates.DEFERRED), "w", encoding="utf-8") as f:
+            json.dump(data, f)
+
+    def deferred(self):
+        items, _ = sidecars.read(self.root)
+        return updates.deferred(self.root, items)
+
+    def test_a_missing_file_is_an_empty_list(self):
+        self.assertEqual(self.deferred(), [])
+
+    def test_an_entry_already_adopted_names_the_item(self):
+        self.pin("skills/a", self.SOURCE, "c" * 40, "skills/eng/a")
+        self.write({"deferred": [
+            {"source": self.SOURCE + ".git", "path": "skills/eng/a", "adr": "0001"},
+            {"source": self.SOURCE, "path": "skills/eng/b", "adr": "0002", "note": "wait"},
+        ]})
+        records = self.deferred()
+        self.assertEqual([(r["path"], r["adopted_at"]) for r in records],
+                         [("skills/eng/a", "skills/a"), ("skills/eng/b", None)])
+        self.assertEqual(records[1]["note"], "wait")
+
+    def test_a_malformed_file_raises(self):
+        for data in ([], {"deferred": {}}, {"deferred": [{"source": self.SOURCE, "path": "x"}]}):
+            self.write(data)
+            with self.assertRaises(ValueError):
+                self.deferred()
 
 
 if __name__ == "__main__":

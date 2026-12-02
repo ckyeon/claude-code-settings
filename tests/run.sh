@@ -124,6 +124,18 @@ adopt "$C3" skills/eng/z user/shared/skills/z >/dev/null
 rm -rf "$REPO/user/shared/skills/r"
 out="$(run bin/check-updates)"; rc=$?
 eq "fast check exits 0 when every pin matches" "$rc" "0"
+lacks "an absent deferred list prints nothing" "$out" "Deferred upstream entries"
+
+mkdir -p "$REPO/docs"
+printf '{"deferred":[{"source":"%s","path":"skills/eng/c","adr":"0001"},{"source":"%s","path":"skills/eng/a","adr":"0002"}]}\n' "$SRC" "$SRC" > "$REPO/docs/deferred-upstream.json"
+out="$(run bin/check-updates)"; rc=$?
+eq "deferred entries leave the exit code alone" "$rc" "0"
+has "a deferred entry is listed with its ADR" "$out" "skills/eng/c  (ADR 0001)"
+has "a deferred entry already adopted says so" "$out" "adopted at user/shared/skills/a"
+printf '{"deferred":{}}\n' > "$REPO/docs/deferred-upstream.json"
+out="$(run bin/check-updates 2>&1)"; rc=$?
+eq "a malformed deferred list exits 2" "$rc" "2"
+rm -rf "$REPO/docs"
 
 mkdir -p "$REPO/misc/unreachable"
 printf '{"provenance":[{"source":"file://%s/nowhere","commit":"%s","path":"x","license":"MIT","adopted-as":"inspired-by","adopted-at":"2026-01-01"}]}\n' "$TMP" "$C1" > "$REPO/misc/unreachable/.provenance.json"

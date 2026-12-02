@@ -3,12 +3,14 @@
 check() is the fast answer: one record per current pin, with its target and
 whether the pin is behind it. investigate() is the deep answer for the pins
 that are behind: did the tracked path's content change, and how did the
-upstream's structure change around it.
+upstream's structure change around it. deferred() lists the upstream entries
+a decision put off, which no pin comparison reports again.
 
-Both return plain records. bin/check-updates renders them as text and writes
+All three return plain records. bin/check-updates renders them as text and writes
 the deep ones to deep.json, which the check-updates skill reads. The record
 fields are therefore an interface: change them here and in that skill together.
 """
+import json
 import os
 import re
 import subprocess
@@ -207,3 +209,46 @@ def investigate(pins, items, workdir):
             })
 
     return {"items": records, "structure": structure_records}
+
+
+DEFERRED = os.path.join("docs", "deferred-upstream.json")
+
+
+def deferred(repo_root, items):
+    """The upstream entries a decision put off, read from DEFERRED.
+
+    The structure scan compares a pin with its target, so an entry left
+    unadopted stops showing as NEW once its source's pins move past the commit
+    that added it. This list keeps such entries in front of every check
+    (ADR 0169).
+
+    Each record is the file's entry ("source", "path", "adr", and an optional
+    "note") plus adopted_at: the local path of an item whose current pin has
+    the same source and path, or None. A missing file is an empty list. A
+    malformed one raises ValueError.
+    """
+    path = os.path.join(repo_root, DEFERRED)
+    if not os.path.isfile(path):
+        return []
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except ValueError as e:
+        raise ValueError(f"{DEFERRED}: {e}") from None
+    entries = data.get("deferred") if isinstance(data, dict) else None
+    if not isinstance(entries, list):
+        raise ValueError(f'{DEFERRED}: expected {{"deferred": [...]}}')
+
+    adopted = {}
+    for item in items:
+        for pin in item.current_pins():
+            adopted.setdefault((sidecars.normalize(pin["source"]), pin.get("path", "")), item.local)
+    records = []
+    for i, entry in enumerate(entries):
+        if not isinstance(entry, dict) or not all(
+                isinstance(entry.get(k), str) and entry[k] for k in ("source", "path", "adr")):
+            raise ValueError(f"{DEFERRED}: entry {i} needs non-empty source, path and adr strings")
+        rec = dict(entry)
+        rec["adopted_at"] = adopted.get((sidecars.normalize(entry["source"]), entry["path"]))
+        records.append(rec)
+    return records

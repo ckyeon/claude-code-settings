@@ -12,6 +12,9 @@
 #                              Leaves clones + per-item logs/diffs in a temp
 #                              workdir (printed at the end); caller is
 #                              responsible for cleanup.
+#
+# Both modes also list the upstream entries docs/deferred-upstream.json holds:
+# ones a decision put off, which the pin comparison no longer reports.
 
 set -euo pipefail
 
@@ -23,7 +26,7 @@ for arg in "$@"; do
   case "$arg" in
     --deep) DEEP=1 ;;
     -h|--help)
-      sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *) echo "unknown argument: $arg" >&2; exit 2 ;;
@@ -48,6 +51,11 @@ deep = os.environ.get("DEEP") == "1"
 items, unreadable = sidecars.read(repo_root)
 for rel, reason in unreadable:
     print(f"WARN: skipping unreadable sidecar {rel}: {reason}", file=sys.stderr)
+try:
+    deferred = updates.deferred(repo_root, items)
+except ValueError as e:
+    print(f"ERROR: {e}", file=sys.stderr)
+    sys.exit(2)
 
 sources = sorted({pin["source"] for item in items for pin in item.current_pins()})
 if not sources:
@@ -84,6 +92,14 @@ for (source, pinned, target, note), group in sorted(groups.items(), key=lambda k
 
 print(f"\n{counts['current']} up to date, {counts['outdated']} outdated" +
       (f", {counts['unreachable']} unreachable" if counts["unreachable"] else ""))
+
+if deferred:
+    print(f"\nDeferred upstream entries ({updates.DEFERRED}), each waiting for a decision:")
+    for d in deferred:
+        line = f"  {updates.label_of(d['source'])}  {d['path']}  (ADR {d['adr']})"
+        if d["adopted_at"]:
+            line += f"  adopted at {d['adopted_at']}: remove it from {updates.DEFERRED}"
+        print(line)
 
 exit_code = 2 if counts["unreachable"] else (1 if counts["outdated"] else 0)
 outdated = [p for p in pins if p["state"] == "outdated"]
@@ -131,7 +147,8 @@ for src in sorted(by_source):
 
 summary_path = os.path.join(workdir, "deep.json")
 with open(summary_path, "w") as f:
-    json.dump({"workdir": workdir, "items": records, "structure": structure_records}, f, indent=2)
+    json.dump({"workdir": workdir, "items": records, "structure": structure_records,
+               "deferred": deferred}, f, indent=2)
     f.write("\n")
 
 total = lambda status: sum(1 for r in records if r["status"] == status)
