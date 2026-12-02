@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import tempfile
 
+import gitclone
 import sidecars
 import structure
 
@@ -26,10 +27,7 @@ class Upstream:
         self.source = source
         self._tmp = tempfile.mkdtemp(prefix="adoption-")
         self.dir = os.path.join(self._tmp, "clone")
-        res = subprocess.run(
-            ["git", "clone", "--quiet", "--filter=blob:none", "--no-checkout", source, self.dir],
-            capture_output=True, text=True)
-        if res.returncode != 0:
+        if gitclone.clone(source, self.dir, "--filter=blob:none", "--no-checkout") is not None:
             self.close()
             raise AdoptionError(f"failed to clone {source}")
 

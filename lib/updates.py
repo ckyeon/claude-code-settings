@@ -14,6 +14,7 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
+import gitclone
 import sidecars
 import structure
 
@@ -105,15 +106,8 @@ def investigate(pins, items, workdir):
         to_clone.setdefault(d, src)
 
     def clone(src):
-        try:
-            subprocess.run(
-                ["git", "clone", "--filter=blob:none", "--no-checkout", "--quiet", src, clone_dirs[src]],
-                check=True, capture_output=True, text=True, timeout=600)
-            return src, None
-        except subprocess.TimeoutExpired:
-            return src, "clone timed out"
-        except subprocess.CalledProcessError as e:
-            return src, (e.stderr or "clone failed").strip().splitlines()[-1]
+        return src, gitclone.clone(src, clone_dirs[src], "--filter=blob:none", "--no-checkout",
+                                   timeout=600)
 
     clone_errors = {}  # clone dir -> error
     if to_clone:

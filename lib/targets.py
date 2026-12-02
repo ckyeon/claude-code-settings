@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 
 import declarations
+import gitclone
 
 STABLE_TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 # Built-in marketplaces have no extraKnownMarketplaces entry to read a repo from.
@@ -118,14 +119,14 @@ class Targets:
     def _read_marketplace(url):
         try:
             with tempfile.TemporaryDirectory() as tmp:
-                clone = subprocess.run(
-                    ["git", "clone", "--depth", "1", "--filter=blob:none", "--no-checkout",
-                     "--quiet", url, tmp],
-                    capture_output=True, text=True, timeout=120)
-                if clone.returncode != 0:
+                # A subdirectory, because a failed attempt removes the clone's
+                # directory before the next one.
+                dest = os.path.join(tmp, "clone")
+                if gitclone.clone(url, dest, "--depth", "1", "--filter=blob:none", "--no-checkout",
+                                  timeout=120) is not None:
                     return None
                 show = subprocess.run(
-                    ["git", "-C", tmp, "show", "HEAD:.claude-plugin/marketplace.json"],
+                    ["git", "-C", dest, "show", "HEAD:.claude-plugin/marketplace.json"],
                     capture_output=True, text=True, timeout=60)
                 return json.loads(show.stdout) if show.returncode == 0 else None
         except (subprocess.TimeoutExpired, ValueError):

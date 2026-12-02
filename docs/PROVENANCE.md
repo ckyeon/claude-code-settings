@@ -198,6 +198,7 @@ Each provenance entry records the upstream `license`. The auto-generated `SOURCE
 | `bin/sources-index` | Regenerate `SOURCES.md` |
 | `bin/check-integrity` | Static validation of sidecars and skill cross-references |
 | `lib/sidecars.py` | Reads, appends to, and validates sidecars. Every tool goes through it |
+| `lib/gitclone.py` | Clones an upstream, trying again after a failure. Every tool that clones goes through it |
 | `SOURCES.md` | Auto-generated index, committed alongside content |
 | `docs/PROVENANCE.md` | This document |
 

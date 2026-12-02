@@ -5,11 +5,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "lib"))
 sys.path.insert(0, HERE)
 import adoption
+import gitclone
 import sidecars
 import targets
 import upstream
@@ -87,7 +89,7 @@ class UpstreamClone(AdoptionCase):
             self.assertTrue(clone.has(self.c["c2"], "."))
 
     def test_a_source_that_cannot_be_cloned_raises(self):
-        with self.assertRaises(adoption.AdoptionError):
+        with mock.patch.object(gitclone, "PAUSES", (0, 0)), self.assertRaises(adoption.AdoptionError):
             adoption.Upstream("file:///nonexistent/repo")
 
 
