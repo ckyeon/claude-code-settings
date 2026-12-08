@@ -35,6 +35,8 @@ digest는 조정자가 행동할 변화만 한 줄로 알리는 Monitor다. 다�
 - 상태 파일의 요청이나 막힘, 또는 "진행: 끝남"
 - herdr 상태가 `blocked`인 agent
 - herdr 상태는 `idle`이나 `done`인데 상태 파일은 "진행: 진행 중"인 agent. 보고 없이 멈춘 agent다.
+- 상태 파일은 "진행: 끝남"이 아닌데 herdr 목록에 이름이 없는 agent. 보고 없이 끝난 agent다. herdr는 agent가 끝나면 그 이름을 목록에서 지운다.
+- `herdr agent list`를 읽지 못함. 이때는 herdr 상태를 쓰는 위의 세 검사를 건너뛴다.
 
 ```bash
 F=<fleet 디렉터리>
@@ -46,16 +48,20 @@ d = os.path.join(sys.argv[1], "status")
 try:
     st = {a["name"]: a["agent_status"] for a in json.load(sys.stdin)["result"]["agents"] if "name" in a}
 except Exception:
-    st = {}
-out = []
+    st = None
+out = [] if st is not None else ["herdr agent list 실패"]
 for f in sorted(os.listdir(d)):
     n = f[:-3]
     head = open(os.path.join(d, f)).read().splitlines()[:4]
     out += [n + " " + l for l in head if l == "진행: 끝남" or (l.startswith(("막힌 것:", "요청:")) and not l.endswith(": 없음"))]
+    if st is None:
+        continue
     if st.get(n) == "blocked":
         out.append(n + " herdr blocked")
     elif st.get(n) in ("idle", "done") and "진행: 진행 중" in head:
         out.append(n + " 보고 없이 멈춤")
+    elif n not in st and "진행: 끝남" not in head:
+        out.append(n + " herdr 목록에 없음")
 print("; ".join(out))
 ' "$F")
   [ "$cur" != "$prev" ] && echo "fleet: ${cur:-요청, 막힘, 끝남, 멈춤 없음}"
@@ -64,7 +70,7 @@ print("; ".join(out))
 done
 ```
 
-`timeout_ms`는 최대값인 1800000으로 둔다. 만료 알림이 오면 § 정기 보고를 한 다음 다시 띄운다.
+`timeout_ms`는 최대값인 1800000으로 둔다. 만료 알림이 오면 § 정기 보고를 하고, 닫지 않은 agent가 남아 있으면 다시 띄운다.
 
 알림을 받아 행동했으면 board의 해당 문제 현황도 고친다.
 
@@ -74,4 +80,4 @@ digest가 만료될 때마다, 곧 30분마다 공통 § 정기 보고를 한다
 
 ## 닫기
 
-결과를 받은 agent는 바로 `herdr pane close <pane_id>`로 닫고, 공통 § 닫기대로 상태 파일을 옮긴다.
+결과를 받은 agent는 바로 `herdr pane close <pane_id>`로 닫고, 공통 § 닫기대로 상태 파일을 옮긴다. agent를 모두 닫았으면 digest를 멈추고, 공통 § 끝내기대로 마지막 보고를 한다.

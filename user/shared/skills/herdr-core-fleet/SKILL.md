@@ -65,4 +65,4 @@ python3 ~/.claude/skills/herdr-fleet-common/fleet_status.py hc <fleet 디렉터�
 
 ## 닫기
 
-결과를 받은 agent는 바로 `hc kill <이름>`과 `hc rm <이름>`으로 닫고, 공통 § 닫기대로 상태 파일을 옮긴다. agent를 모두 닫았으면 § 알림 받기의 wait와 정기 보고의 타이머도 멈춘다.
+결과를 받은 agent는 바로 `hc kill <이름>`과 `hc rm <이름>`으로 닫고, 공통 § 닫기대로 상태 파일을 옮긴다. agent를 모두 닫았으면 § 알림 받기의 wait와 정기 보고의 타이머도 멈추고, 공통 § 끝내기대로 마지막 보고를 한다.
