@@ -379,8 +379,7 @@ def _cache_dir(src: pathlib.Path, tcfg: dict) -> pathlib.Path:
     return CACHE_ROOT / f"{src.stem}-{hashlib.sha256(ident.encode()).hexdigest()[:12]}"
 
 
-def _resume_hint(src: pathlib.Path, tcfg: dict) -> str:
-    cache = _cache_dir(src, tcfg)
+def _resume_hint(cache: pathlib.Path) -> str:
     done = len(list(cache.glob("chunk*.json"))) if cache.is_dir() else 0
     if not done:
         return ""
@@ -390,19 +389,18 @@ def _resume_hint(src: pathlib.Path, tcfg: dict) -> str:
 
 # ---------- 전사 ----------
 
-def transcribe(src: pathlib.Path, anchors_sec: int | None, tcfg: dict,
+def transcribe(src: pathlib.Path, anchors_sec: int | None, tcfg: dict, cache: pathlib.Path,
                speakers: bool = False, dump_dir: str | None = None) -> str:
     """파일 → 본문 문자열. 앵커도 화자 구분도 없으면 청크 본문을 그대로 이어 붙인다.
     화자 label은 요청마다 등장 순서로 새로 매겨진다(실측 2026-09-21: 같은 두 목소리의
     순서를 뒤집은 클립에서 먼저 말한 쪽이 spk:0이 됐다). 그래서 청크가 둘 이상이면
     label에 c1-, c2- 접두어를 붙여 서로 다른 번호 체계임을 드러낸다.
     dump_dir은 개발용: 청크별 응답 JSON을 보존해 파서를 재전사 비용 없이 반복한다.
-    끝낸 청크의 응답은 _cache_dir에 남기고, 다시 실행하면 그 청크는 요청하지 않는다.
+    끝낸 청크의 응답은 cache에 남기고, 다시 실행하면 그 청크는 요청하지 않는다.
     캐시는 main()이 출력을 다 쓴 뒤 지운다.
     실측 2026-11-01, 2026-11-23: 뒤 청크의 오류 하나로 앞 청크의 결과까지 잃었다."""
     key = _gemini_key()
     use_segs = anchors_sec is not None or speakers
-    cache = _cache_dir(src, tcfg)
     with tempfile.TemporaryDirectory() as td:
         audio = _ensure_audio(src, td)
         mime = AUDIO_MIME.get(audio.suffix.lower(), "audio/mpeg")
@@ -522,6 +520,9 @@ def main() -> None:
     dest = pathlib.Path(args.out).expanduser() if args.out else None
     if dest and dest.exists():
         die(f"{dest} 가 이미 있다 — 덮어쓰지 않는다.")
+    # 캐시 위치는 원본의 경로와 mtime으로 정해지므로 여기서 한 번만 구한다.
+    # 전사 중에 원본 이름이 바뀌어도 오류 안내와 마지막 정리가 같은 캐시를 가리킨다.
+    cache = _cache_dir(src, tcfg)
     try:
         _gemini_key()  # 작업 전에 확인
         duration = None
@@ -531,9 +532,9 @@ def main() -> None:
             log(f"경고: {e}")
         log(f"Gemini API 전사 중 ({GEMINI_MODEL}"
             f"{'' if duration is None else f', {int(duration // 60)}분'} — 길이에 따라 수 분)...")
-        body = transcribe(src, args.anchors, tcfg, args.speakers)
+        body = transcribe(src, args.anchors, tcfg, cache, args.speakers)
     except RuntimeError as e:
-        die(f"{e}{_resume_hint(src, tcfg)}")
+        die(f"{e}{_resume_hint(cache)}")
     text = ("" if args.plain
             else frontmatter(src, args.anchors, duration, tcfg, args.speakers)) + body + "\n"
     if dest:
@@ -544,7 +545,7 @@ def main() -> None:
         sys.stdout.write(text)
         sys.stdout.flush()  # broken pipe가 여기서 나면 아래 삭제 전에 끝난다
     # 결과를 다 쓴 뒤에만 지운다. 쓰기가 실패하면 캐시가 남아 다시 실행할 수 있다.
-    shutil.rmtree(_cache_dir(src, tcfg), ignore_errors=True)
+    shutil.rmtree(cache, ignore_errors=True)
 
 
 if __name__ == "__main__":
