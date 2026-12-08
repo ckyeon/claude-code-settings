@@ -18,6 +18,7 @@ This repo manages Claude Code settings across User and Project scopes, with prov
 - `evals/`. Runs fixed tasks with and without parts of the user-scope settings, to judge whether each part still changes behavior on a given model. Run it when a new model ships. It spends the subscription's usage limit, so it never runs from a hook. See `evals/README.md`. Its `probe` command runs one session in a given directory, the way to check what a project template's settings allow.
 - `docs/PROVENANCE.md`. Schema and edge cases for provenance.
 - `docs/adr/`. Architecture Decision Records for this repo's own operational decisions.
+- `docs/research/`. Research done to decide whether to change a setting, with a source for each claim. The ADR that makes the decision points to its file (ADR 0171).
 
 ## Scope
 
