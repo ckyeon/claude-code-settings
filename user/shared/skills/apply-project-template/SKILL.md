@@ -38,7 +38,7 @@ template은 이 skill 디렉터리의 `apply-template`이 복사한다. 이 파�
 
 ## 3. scaffolder를 먼저 돌린다
 
-요청에 scaffolder가 필요하면 template보다 먼저 돌린다. template의 `CLAUDE.md`가 먼저 있으면 create-next-app이 실행을 거부하고, HyperFrames는 그 파일을 덮어쓴다.
+요청에 scaffolder가 필요하면 template보다 먼저 돌린다. template의 `CLAUDE.md`가 먼저 있으면 create-next-app이 실행을 거부하고, HyperFrames는 그 파일을 덮어쓴다. `CLAUDE.md`나 `.claude/`가 이미 있는데 scaffolder가 필요해졌으면, scaffolder를 돌리기 전에 멈추고 사용자에게 어떻게 할지 묻는다.
 
 - **create-next-app**: `--no-agents-md`를 주지 않는다. `AGENTS.md`는 4단계에서 `CLAUDE.md`가 불러온다.
 - **HyperFrames `init`**: 언제나 `HYPERFRAMES_SKIP_SKILLS=1`을 붙인다. 이 변수가 없으면 skill이 `~/.claude/skills`에 복사되는데, 그곳은 설정 repo의 `user/shared/skills`다. HyperFrames는 template이 켜는 plugin으로 project scope에서만 쓴다.
