@@ -102,6 +102,7 @@ Out of scope:
 - **Skills, plugins, and connectors synced from claude.ai**, plus Claude in Chrome and computer use. They follow the account on sign-in. The skills under `claude-ai/skills/` are the exception: they are declared.
 - **Each project's own `.claude/` and `CLAUDE.md`**, including a project copied from a template. That project's repo owns them.
 - **`settings.local.json`.** It is the per-machine override by design.
+- **Skill eval work** (`.eval-work/`). Drafts and eval workspaces kept out of the session scratchpad, which gets cleaned. It is gitignored, and nothing in it is needed to reproduce a machine.
 - **The suggestion inbox** (`inbox/`). Sessions in other projects write it through `bin/suggest-setting`, and it is gitignored. A suggestion lasts until it is processed here, and the change it leads to is recorded in an ADR.
 - **Codex configuration.**
 

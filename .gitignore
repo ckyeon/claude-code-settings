@@ -33,6 +33,10 @@ user/shared/skills/ego-browser
 # suggestion may quote another project, and this repo is public.
 inbox/
 
+# Skill drafts and eval workspaces (ADR 0175). The session scratchpad gets
+# cleaned, and a draft under user/shared/skills would already be live.
+.eval-work/
+
 # Codex project files generated at Codex install by copying this repo's
 # Claude config (CLAUDE.md, check-updates skill, Stop hook). Machine-local.
 AGENTS.md
