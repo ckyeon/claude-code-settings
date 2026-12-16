@@ -38,7 +38,7 @@ To pick up later changes on a machine that is already set up: `git pull && ./ins
 
 ## Scope
 
-This repo covers Claude Code, plus the claude.ai skills whose source lives in `claude-ai/skills/`, which sync into Claude Code. Every item sits at one of three levels, defined in [`GLOSSARY.md`](GLOSSARY.md):
+This repo covers Claude Code, plus the claude.ai skills whose source lives in `claude-ai/skills/`, which sync into Claude Code, and the claude.ai personal instructions in `claude-ai/instructions.md`. Every item sits at one of three levels, defined in [`GLOSSARY.md`](GLOSSARY.md):
 
 - **Owned**: the file in this repo is the setting that applies. `install.sh` symlinks it into `~/.claude/`.
 - **Declared**: this repo lists the item and the command that creates it. You run that command on each machine.
@@ -58,6 +58,7 @@ This section is the single list of what sits at which level. The rule for classi
 | Plugins | declared | `user/shared/plugins/<name>/`, `enabledPlugins` in `settings.json` | `/plugin install` |
 | MCP servers | declared | `user/shared/mcp/<name>/README.md` | `claude mcp add` |
 | claude.ai skills | declared | `claude-ai/skills/<name>/`, steps in [`claude-ai/README.md`](claude-ai/README.md) | uploading a zip in claude.ai, which syncs it into Claude Code |
+| claude.ai personal instructions | declared | `claude-ai/instructions.md`, steps in [`claude-ai/README.md`](claude-ai/README.md) | pasting it into claude.ai's account settings |
 | ego-browser skill | declared | this row | installing [ego lite](https://lite.ego.app/) and finishing its onboarding, after `./install.sh` |
 | herdr session hook | declared | its `SessionStart` entry in `user/shared/settings.json` | `herdr integration install claude` |
 | Slides preview tools | declared | the Slides paragraph below | its commands, once per machine |
@@ -161,6 +162,7 @@ OS-specific files live under `user/mac/` or `user/linux/`. `install.sh` detects 
 │       ├── subagent-statusline.sh
 │       └── hooks/              # → ~/.claude/hooks/os (when on Linux)
 ├── claude-ai/skills/           # claude.ai skills, uploaded by hand and synced back (not symlinked; see Scope)
+├── claude-ai/instructions.md   # claude.ai personal instructions, pasted by hand (see Scope)
 └── project-templates/          # copied into a project by bin/apply-template
     ├── _base/                  # shared by every template
     ├── nodejs/
