@@ -282,6 +282,8 @@ unified Claude에서는 작업이 cloud에서 돈다([Cowork 기기 문서][cd-c
 
 `git log`를 돌릴 수 있는지는 문서가 말하지 않는다. shell 명령은 cloud에서 돌고 로컬 파일은 하나씩 사본으로 온다고 적혀 있으므로, `.git` 디렉터리 전체가 필요한 `git log`는 이 길로 되지 않을 가능성이 크다(추론). 같은 문서는 "For new tasks that run only on your computer, use Claude Code in the desktop app."이라고 적는다.
 
+**정정(2026-12-17):** 6.1절의 추론은 틀렸다. 사용자가 claude.ai 대화의 tool 단계에서, claude.ai가 연결 folder에서 git 명령을 실행한 것을 확인했다. 그 대화는 `STATUS.md`에 없는 commit과 아직 commit되지 않은 `STATUS.md` 수정을 정확히 말했다. 명령이 어디서 도는지는 확인하지 못했다(ADR 0183).
+
 옛 방식, 즉 내 컴퓨터에서 도는 Cowork task는 shell 명령을 로컬 VM에서 돌린다([Cowork network 문서][cd-cowork-net], 1차). Cowork project 문서는 "You can't make hard links in a folder connected to a Cowork session, so `ln` without `-s`, `cp -l`, and `git clone --local` fail there."라고 적는다([Cowork project 문서][cd-cowork-proj], 1차). 연결 folder에서 git 명령이 돈다는 전제로 읽히지만, `git log`를 직접 언급하지는 않는다(추론). Pro, Max, Ultra에서는 이 방식으로 새 task를 시작할 수 없다. Cowork project 문서의 "Projects live on your computer."와 기기 문서의 "if you created a project from a folder on your computer, it moves to your Claude account automatically"는 서로 다른 시기의 동작을 적은 것으로 보인다(추론).
 
 ### 6.2 desktop extension과 로컬 MCP server
@@ -333,7 +335,7 @@ cloud session의 folder 연결은 "Connect your Mac or Linux computer to a cloud
 ### 7.3 "지난 일은 git history에 있다"
 
 - Claude Code는 로컬과 cloud 모두 git을 쓸 수 있고, 시작 때 최근 commit 목록도 받는다.
-- claude.ai chat은 내장 GitHub integration, upload, desktop folder 연결로는 git history를 보지 못한다. GitHub MCP connector는 GitHub remote가 있는 repo에서만 history를 준다.
+- claude.ai chat은 내장 GitHub integration, upload, desktop folder 연결로는 git history를 보지 못한다. GitHub MCP connector는 GitHub remote가 있는 repo에서만 history를 준다. 이 가운데 desktop folder 연결은 틀렸다. 6.1절의 정정을 본다.
 - 그러므로 이 문장은 Claude Code 독자에게만 맞다. chat이 주 독자라면 최근 진행과 현재 상태를 파일 안에 직접 적어야 하고, "더 오래된 일은 git history에 있다"는 문장은 Claude Code를 위한 안내로 한정해 쓰는 편이 정확하다.
 
 ## 확인하지 못한 것

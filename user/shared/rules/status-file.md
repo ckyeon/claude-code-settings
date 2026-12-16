@@ -2,7 +2,7 @@
 
 **적용:** 작업하는 git repo의 root에 `# 상태` 줄로 시작하는 `STATUS.md`가 있거나 그 파일을 새로 만들 때 이 규칙을 따른다. 첫 줄이 다른 `STATUS.md`는 이 규칙의 파일이 아니다.
 
-`STATUS.md`는 프로젝트의 지금 상태를 적은 파일이다. Claude Code가 고치고, claude.ai는 데스크톱 앱의 folder 연결로 읽기만 한다. claude.ai는 git log를 보지 못하므로, 다른 agent가 알아야 할 상태는 이 파일에 있어야 한다.
+`STATUS.md`는 프로젝트의 지금 상태를 적은 파일이다. Claude Code가 고치고, claude.ai는 데스크톱 앱의 folder 연결로 읽기만 한다. git log에는 한 일만 남으므로, 지금 상태와 다음 할 일처럼 다른 agent가 알아야 할 것은 이 파일에 있어야 한다.
 
 ## 읽기
 
