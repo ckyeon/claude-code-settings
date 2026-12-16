@@ -77,5 +77,6 @@ claude plugin install <plugin>@<marketplace> --scope project
 - 적용한 template과 복사한 파일 수. 파일은 commit하지 않은 상태로 남아 있다.
 - plugin을 설치했으면, `/reload-plugins`를 실행하거나 세션을 새로 열어야 plugin이 켜진다는 것.
 - `CLAUDE.md`의 Architecture, Commands, Conventions 절은 template 문구 그대로이니 채워 넣어야 한다는 것.
+- `STATUS.md`에는 절 제목만 있다는 것. 목표와 할 일이 정해지면 Claude가 `~/.claude/rules/status-file.md`에 따라 채운다.
 
 그다음 요청받은 일을 이어서 한다.

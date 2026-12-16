@@ -4,6 +4,7 @@
 The `_base` template goes in first and the kind's template on top of it, so a
 path both have keeps the kind's file. Provenance sidecars stay in this repo,
 and `.gitignore.snippet` is appended to `.gitignore` instead of being copied.
+`{{TODAY}}` in `STATUS.md` becomes the date the template is applied (ADR 0179).
 
 Nothing is copied when any file the template would write already exists, or
 when a directory on the way to one is a symlink. The skill
@@ -14,6 +15,7 @@ so the repo is found from this file's resolved path, not from `$0`.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import shutil
@@ -24,6 +26,7 @@ TEMPLATES = Path(__file__).resolve().parent.parent / "project-templates"
 SNIPPET = ".gitignore.snippet"
 NOT_COPIED = {".provenance.json", SNIPPET}
 PLACEHOLDER = "{{PROJECT_NAME}}"
+TODAY = "{{TODAY}}"
 
 
 def kinds() -> list[str]:
@@ -110,6 +113,11 @@ def main() -> int:
         if os.path.lexists(target / "AGENTS.md"):
             text = "@AGENTS.md\n\n" + text
         claude_md.write_text(text)
+
+    status = target / "STATUS.md"
+    if "STATUS.md" in files:
+        text = status.read_text(encoding="utf-8").replace(TODAY, datetime.date.today().isoformat())
+        status.write_text(text, encoding="utf-8")
 
     snippet = TEMPLATES / args.kind / SNIPPET
     added = append_gitignore(target, snippet if snippet.exists() else TEMPLATES / "_base" / SNIPPET)
