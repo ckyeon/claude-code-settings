@@ -5,7 +5,7 @@
 - "갱신" 날짜가 오래되었으면 그렇다고 말한다.
 - 자세한 내용은 "자세한 문서" 절에 적힌 경로를 따라가 읽는다.
 - STATUS.md가 code나 다른 문서와 다르면 code와 문서를 따르고, 다른 점을 말한다.
-- STATUS.md는 고치지 않는다. 바꿀 내용이 생기면 사용자에게 말하고, 사용자가 원하면 handoff skill로 HANDOFF.md에 정리한다.
+- STATUS.md는 Claude Code만 고친다. 고치는 쪽이 하나여야 두 agent의 수정이 충돌하지 않는다. 사용자가 고쳐 달라고 해도 파일은 그대로 두고, 바꿀 문장을 보여 준 뒤 Claude Code에서 고치게 안내한다. 사용자가 원하면 handoff skill로 HANDOFF.md에 정리한다.
 
 # 한국어 글쓰기
 
