@@ -1,6 +1,6 @@
 # 0178 — 2026-12-17 STATUS.md의 갱신과 모양을 user scope Stop hook으로 확인함
 
-ADR 0176의 규칙만으로는 갱신을 놓칠 수 있다. 옮기기 전의 상태 파일 하나는 27 commit 동안 고쳐지지 않아서, 이미 풀린 일이 열린 일로 남아 있었다. 그래서 `user/shared/hooks/status-file-stop.py`를 user scope Stop hook으로 둔다. 이 hook은 cwd가 git repo 안이고, root에 `STATUS.md`가 있고, 현재 branch가 main이나 master일 때만 동작한다. 그 밖의 세션에서는 아무것도 하지 않는다.
+ADR 0176의 규칙만으로는 갱신을 놓칠 수 있다. 옮기기 전의 HANDOFF.md 하나는 27 commit 동안 고쳐지지 않아서, 이미 풀린 일이 열린 일로 남아 있었다. 그래서 `user/shared/hooks/status-file-stop.py`를 user scope Stop hook으로 둔다. 이 hook은 cwd가 git repo 안이고, root에 `STATUS.md`가 있고, 현재 branch가 main이나 master일 때만 동작한다. 그 밖의 세션에서는 아무것도 하지 않는다.
 
 - 갱신: `STATUS.md`를 마지막으로 바꾼 commit 뒤에 commit이 있으면, 반영할 것이 있는지 Claude에게 묻는다. 묻는 내용은 오류가 아니므로 `additionalContext`로 보낸다. 같은 HEAD에서는 한 번만 묻는다. 물어본 HEAD는 git 디렉터리 안의 `status-file-asked` 파일에 적고, 이 파일은 commit되지 않는다. `STATUS.md`가 working tree에서 고쳐져 있거나 아직 commit되지 않았으면 묻지 않는다.
 - 모양: 제목, "갱신" 줄, 여섯 절의 이름과 순서, 한 단계 목록, "최근 끝낸 일" 줄의 형식과 10줄 상한, 4,000자 상한을 본다. 틀리면 `decision: "block"`으로 고칠 때까지 막는다. 같은 응답 안에서 이미 한 번 막았으면(`stop_hook_active`) 사용자에게 알리기만 하고 끝내게 둔다.

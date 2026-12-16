@@ -4,6 +4,7 @@ import os
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOK = os.path.join(HERE, "..", "user", "shared", "hooks", "status-file-stop.py")
@@ -50,6 +51,12 @@ class Shape(unittest.TestCase):
     def test_the_title_and_date_line_are_fixed(self):
         self.assertTrue(hook.problems(GOOD.replace("# 상태", "# Status")))
         self.assertTrue(hook.problems(GOOD.replace("갱신: 2026-12-17", "갱신: 2026-13-40")))
+
+    def test_a_bad_date_line_is_reported_once(self):
+        self.assertEqual(len(hook.problems(GOOD.replace("갱신: 2026-12-17", "갱신 2026-12-17"))), 1)
+
+    def test_a_missing_title_is_reported_once(self):
+        self.assertEqual(len(hook.problems(GOOD.replace("# 상태\n\n", ""))), 1)
 
     def test_sections_keep_their_names_and_order(self):
         swapped = GOOD.replace("## 목표", "## TMP").replace("## 지금 상태", "## 목표").replace("## TMP", "## 지금 상태")
@@ -131,6 +138,42 @@ class Decision(unittest.TestCase):
         self.commit("work")
         self.write(GOOD.replace("- 되는 것.", "- 바뀐 것."))
         self.assertIsNone(self.decide())
+
+    def test_a_status_file_in_another_format_is_left_alone(self):
+        self.write("# Status\n\nnot ours\n")
+        self.commit("status", "STATUS.md")
+        self.commit("work")
+        self.assertIsNone(self.decide())
+
+    def test_an_uncommitted_status_file_is_not_asked_about(self):
+        self.commit("work")
+        self.write()
+        self.commit("more work")
+        self.assertIsNone(self.decide())
+
+    def test_an_edit_older_than_head_is_asked_about(self):
+        self.write()
+        self.commit("status", "STATUS.md")
+        self.write(GOOD.replace("- 되는 것.", "- 바뀐 것."))
+        os.utime(os.path.join(self.dir, "STATUS.md"), (1, 1))
+        self.commit("work after the edit")
+        self.assertIn("work after the edit", self.decide()["hookSpecificOutput"]["additionalContext"])
+
+    def test_master_counts_as_main(self):
+        self.write()
+        self.commit("status", "STATUS.md")
+        self.commit("work")
+        self.git("branch", "-m", "master")
+        self.assertIsNotNone(self.decide())
+
+    def test_without_a_place_to_remember_it_does_not_ask(self):
+        self.write()
+        self.commit("status", "STATUS.md")
+        self.commit("work")
+        real = hook.git
+        no_git_dir = lambda root, *args: None if "--absolute-git-dir" in args else real(root, *args)
+        with mock.patch.object(hook, "git", side_effect=no_git_dir):
+            self.assertIsNone(self.decide())
 
     def test_other_branches_are_left_alone(self):
         self.write("broken")
