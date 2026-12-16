@@ -80,3 +80,13 @@ _Avoid_: 요청, issue, ticket
 **inbox**:
 처리하지 않은 건의를 모아 두는 `inbox/` 디렉터리. Memory처럼 기기마다 쌓이는 작업 상태이므로 범위 밖이고, commit하지 않는다.
 _Avoid_: 큐, backlog
+
+### Agent 사이의 맥락
+
+**맥락 파일(context file)**:
+프로젝트 하나의 지금 상태를 적고 계속 갱신하는 Markdown 파일로, 여러 agent가 읽고 같은 상황에서 일을 이어받게 한다. 상태만 담고, agent에게 주는 작업 지시는 담지 않는다.
+_Avoid_: 공유 메모리, 상태 문서, HANDOFF.md
+
+**handoff 문서(handoff document)**:
+한 세션에서 세운 계획이나 하던 일을 다른 세션에 한 번 넘기는 문서. 넘긴 뒤에는 갱신하지 않고, 받은 쪽이 필요한 내용을 **맥락 파일**과 결정 문서로 옮긴다.
+_Avoid_: 맥락 파일을 뜻하는 HANDOFF
