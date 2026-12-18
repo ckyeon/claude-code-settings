@@ -6,7 +6,8 @@
 #
 # Errors:   an owned path is not symlinked into this repo, a plugin enabled at
 #           user scope is not installed, a declared MCP server is not registered,
-#           a declared claude.ai skill has not synced into ~/.claude/skills/synced/.
+#           a declared claude.ai skill has not synced into ~/.claude/plugins/synced/
+#           or ~/.claude/skills/synced/.
 # Warnings: a plugin installed at user scope or an MCP server on the machine
 #           has no declaration, a synced claude.ai skill differs from its source
 #           in claude-ai/skills/, the repo has uncommitted changes, commits are
@@ -22,7 +23,7 @@ STRICT=0
 for arg in "$@"; do
   case "$arg" in
     --strict) STRICT=1 ;;
-    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "ERROR: unknown argument: $arg" >&2; exit 2 ;;
   esac
 done
@@ -44,6 +45,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 - <<'PYEOF'
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -120,9 +122,14 @@ for name in sorted(registered - set(declared_mcp)):
     warnings.append(f"MCP server {name} is registered but not declared under user/shared/mcp/")
 
 # --- Declared claude.ai skills: each has synced back and matches its source ---
-# An uploaded skill syncs into ~/.claude/skills/synced/<account>/<name>/. The
-# comparison follows symlinks and skips evals/, as the upload zip does. Files the
-# synced copy holds beyond the source are not compared.
+# Claude Code syncs an uploaded skill as a plugin, into
+# ~/.claude/plugins/synced/<account>/<name>/skills/<name>/. Each upload adds a
+# generation, <name>~g2, <name>~g3 and so on, and older generations stay while
+# running sessions use them, so only the newest one per account is compared.
+# Older Claude Code versions sync into ~/.claude/skills/synced/<account>/<name>/,
+# which is read when the plugin layout holds no copy. The comparison follows
+# symlinks and skips evals/, as the upload zip does. Files the synced copy holds
+# beyond the source are not compared.
 ai_src = os.path.join(repo_root, "claude-ai", "skills")
 declared_ai = sorted(n for n in os.listdir(ai_src)
                      if os.path.isfile(os.path.join(ai_src, n, "SKILL.md"))) if os.path.isdir(ai_src) else []
@@ -152,16 +159,36 @@ def read_bytes(path):
     except OSError:
         return None
 
-synced_root = os.path.join(claude_dir, "skills", "synced")
+plugin_root = os.path.join(claude_dir, "plugins", "synced")
+skill_root = os.path.join(claude_dir, "skills", "synced")
+
+def synced_copies(name):
+    """The newest generation of the skill in each account, else its copies in the older layout."""
+    generation = re.compile(re.escape(name) + r"(?:~g(\d+))?")
+    copies = []
+    for account in sorted(glob.glob(os.path.join(plugin_root, "*", ""))):
+        found = []
+        for entry in os.listdir(account):
+            m = generation.fullmatch(entry)
+            copy = os.path.join(account, entry, "skills", name)
+            if m and os.path.isfile(os.path.join(copy, "SKILL.md")):
+                found.append((int(m.group(1) or 1), copy))
+        if found:
+            copies.append(max(found)[1])
+    if copies:
+        return copies
+    return sorted(os.path.dirname(p) for p in glob.glob(os.path.join(skill_root, "*", name, "SKILL.md")))
+
 for name in declared_ai:
     source = skill_files(os.path.join(ai_src, name))
     broken = sorted(rel for rel, data in source.items() if data is None)
     for rel in broken:
         errors.append(f"claude-ai/skills/{name}/{rel} is a broken link")
-    copies = sorted(os.path.dirname(p) for p in glob.glob(os.path.join(synced_root, "*", name, "SKILL.md")))
+    copies = synced_copies(name)
     if not copies:
-        errors.append(f"claude.ai skill {name} is declared but has not synced into {show(synced_root)} "
-                      f"(upload it, see claude-ai/README.md)")
+        errors.append(f"claude.ai skill {name} is declared but has not synced into {show(plugin_root)} "
+                      f"or {show(skill_root)} (upload it and start a Claude Code session, "
+                      f"see claude-ai/README.md)")
         continue
     stale = []
     for copy in copies:

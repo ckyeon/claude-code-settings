@@ -601,6 +601,23 @@ has "the differing file is named through the symlink" "$out" "claude.ai skill re
 cp "$REPO/user/shared/rules/r.md" "$synced/references/r.md"
 out="$(run bin/check-machine)"
 lacks "a matching synced skill passes, and evals/ is not compared" "$out" "claude.ai skill rev"
+# Newer Claude Code syncs an upload as a plugin, adding a generation per upload.
+plugin="$TMP/home/.claude/plugins/synced/acct"
+for gen in rev 'rev~g2' 'rev~g10'; do mkdir -p "$plugin/$gen/skills/rev/references"; done
+for gen in rev 'rev~g2'; do
+  cp "$REPO/claude-ai/skills/rev/SKILL.md" "$plugin/$gen/skills/rev/"
+done
+cp "$REPO/user/shared/rules/r.md" "$plugin/rev/skills/rev/references/r.md"
+printf 'old rule\n' > "$plugin/rev~g2/skills/rev/references/r.md"
+out="$(run bin/check-machine)"
+has "the newest plugin generation is compared, not an older one or the older layout" "$out" "claude.ai skill rev differs from its source in references/r.md"
+cp "$REPO/claude-ai/skills/rev/SKILL.md" "$plugin/rev~g10/skills/rev/"
+cp "$REPO/user/shared/rules/r.md" "$plugin/rev~g10/skills/rev/references/r.md"
+mkdir -p "$plugin/rev-old~g99/skills/rev"
+printf 'other\n' > "$plugin/rev-old~g99/skills/rev/SKILL.md"
+out="$(run bin/check-machine)"
+lacks "generations order by number, and another plugin's name is not a generation" "$out" "claude.ai skill rev"
+rm -rf "$TMP/home/.claude/plugins/synced"
 rm "$REPO/user/shared/rules/r.md"
 out="$(run bin/check-machine)"; rc=$?
 eq "a broken link in a claude.ai skill exits 1" "$rc" "1"

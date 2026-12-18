@@ -28,7 +28,9 @@ zip -r ~/Downloads/korean-review.zip korean-review -x 'korean-review/evals/*'
 
 Upload the zip in claude.ai under [Customize > Skills](https://claude.ai/customize/skills). The archive holds the skill folder at its root, the layout claude.ai expects.
 
-Once a Claude Code session has synced it, `bin/check-machine` compares the synced copy under `~/.claude/skills/synced/` with the source here. A declared skill that has not synced is an error. A synced copy that differs is a warning to upload again.
+The upload reaches this machine when the next Claude Code session starts. Claude Code syncs it as a plugin into `~/.claude/plugins/synced/<account>/<name>/`, and each later upload adds a generation beside it (`<name>~g2`, `<name>~g3`). Sessions that were already running keep the generation they started with. Older Claude Code versions synced into `~/.claude/skills/synced/` instead.
+
+Once synced, `bin/check-machine` compares the newest generation with the source here, or the copy in the older layout when there is no plugin copy. A declared skill that has not synced is an error. A synced copy that differs is a warning to upload again.
 
 ## Test a skill
 
