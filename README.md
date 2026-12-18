@@ -38,7 +38,7 @@ To pick up later changes on a machine that is already set up: `git pull && ./ins
 
 ## Scope
 
-This repo covers Claude Code, plus the claude.ai skills whose source lives in `claude-ai/skills/`, which sync into Claude Code, and the claude.ai personal instructions in `claude-ai/instructions.md`. Every item sits at one of three levels, defined in [`GLOSSARY.md`](GLOSSARY.md):
+This repo covers Claude Code, on a machine and in cloud sessions such as a Claude Project's threads, plus the claude.ai skills whose source lives in `claude-ai/skills/`, which sync into Claude Code, and the claude.ai personal instructions in `claude-ai/instructions.md`. Every item sits at one of three levels, defined in [`GLOSSARY.md`](GLOSSARY.md):
 
 - **Owned**: the file in this repo is the setting that applies. `install.sh` symlinks it into `~/.claude/`.
 - **Declared**: this repo lists the item and the command that creates it. You run that command on each machine.
@@ -101,6 +101,7 @@ Out of scope:
 - **Memory** (`~/.claude/projects/*/memory/`). It is per-machine working state. A lesson that must survive a machine change belongs in an owned file such as `CLAUDE.md` or a rule.
 - **History, caches, sessions, telemetry**, and the plugin CLI's state under `~/.claude/plugins/`.
 - **Skills, plugins, and connectors synced from claude.ai**, plus Claude in Chrome and computer use. They follow the account on sign-in. The skills under `claude-ai/skills/` are the exception: they are declared.
+- **Claude Duet.** It runs on the claude.ai account and uses the account's memory, skills, and connectors, so the skills under `claude-ai/skills/` already reach it. Its own "Rules and instructions" setting holds which steps it may take without asking.
 - **Each project's own `.claude/` and `CLAUDE.md`**, including a project copied from a template. That project's repo owns them.
 - **`settings.local.json`.** It is the per-machine override by design.
 - **Skill eval work** (`.eval-work/`). Drafts and eval workspaces kept out of the session scratchpad, which gets cleaned. It is gitignored, and nothing in it is needed to reproduce a machine.

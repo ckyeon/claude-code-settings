@@ -7,8 +7,18 @@
 ### 목적
 
 **재현(reproduce)**:
-새 기기에서 이 repo와 그 안의 문서만으로 같은 Claude Code 환경을 만드는 일. 어떤 항목을 제대로 관리하는지 가르는 기준이다.
+새 기기나 cloud 세션에서 이 repo와 그 안의 문서만으로 같은 Claude Code 환경을 만드는 일. 어떤 항목을 제대로 관리하는지 가르는 기준이다.
 _Avoid_: 이주, 백업
+
+### Surface
+
+**surface**:
+사용자가 Claude를 쓰는 곳 가운데 설정이 따로 적용되는 단위. 기기의 Claude Code, claude.ai의 대화, claude.ai/code의 Claude Project, Claude Duet이 각각 하나다.
+_Avoid_: agent, client, 제품
+
+**역할(role)**:
+Claude Project 하나 안에서 Claude 세션이 맡는 일. coordinator와 thread가 있다.
+_Avoid_: agent
 
 ### 관리 수준
 
@@ -81,10 +91,10 @@ _Avoid_: 요청, issue, ticket
 처리하지 않은 건의를 모아 두는 `inbox/` 디렉터리. Memory처럼 기기마다 쌓이는 작업 상태이므로 범위 밖이고, commit하지 않는다.
 _Avoid_: 큐, backlog
 
-### Agent 사이의 맥락
+### 세션 사이의 맥락
 
 **맥락 파일(context file)**:
-프로젝트 하나의 지금 상태를 적고 계속 갱신하는 Markdown 파일로, 여러 agent가 읽고 같은 상황에서 일을 이어받게 한다. 상태만 담고, agent에게 주는 작업 지시는 담지 않는다.
+프로젝트 하나의 지금 상태를 적고 계속 갱신하는 Markdown 파일로, 여러 세션이 읽고 같은 상황에서 일을 이어받게 한다. 상태만 담고, 세션에 주는 작업 지시는 담지 않는다.
 _Avoid_: 공유 메모리, 상태 문서, HANDOFF.md
 
 **handoff 문서(handoff document)**:

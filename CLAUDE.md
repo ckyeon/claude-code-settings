@@ -23,13 +23,13 @@ This repo manages Claude Code settings across User and Project scopes, with prov
 
 ## Scope
 
-The goal is reproduction: a new machine reaches the same Claude Code environment from this repo and its docs alone. Classify anything new by this rule:
+The goal is reproduction: a new machine or a cloud session reaches the same Claude Code environment from this repo and its docs alone. Classify anything new by this rule:
 
 1. A setting file a person writes, holding no secret, is **owned**: it lives here and `install.sh` symlinks it.
 2. Anything a command creates on the machine is **declared**: record the item together with the command that creates it.
 3. State that Claude Code or the account writes, and every secret value, is **out of scope**.
 
-`README.md` § "Scope" lists every item's level. Update it when an item's level changes. `GLOSSARY.md` defines the terms. This repo covers Claude Code, plus the claude.ai skills under `claude-ai/skills/`, which sync into Claude Code, and the claude.ai personal instructions in `claude-ai/instructions.md`.
+`README.md` § "Scope" lists every item's level. Update it when an item's level changes. `GLOSSARY.md` defines the terms. This repo covers Claude Code, on a machine and in cloud sessions, plus the claude.ai skills under `claude-ai/skills/`, which sync into Claude Code, and the claude.ai personal instructions in `claude-ai/instructions.md`.
 
 ## Workflows
 
