@@ -9,6 +9,20 @@
 3. **한 개념에는 한 용어만 쓴다** — 같은 것을 두 용어로 부르지 않는다. 한 용어가 두 개념을 지칭하면 개념별로 쪼갠다.
 4. **용어는 원어로, 용어를 잇는 산문은 자연스러운 한국어로 쓴다** — 둘이 충돌하면 뜻이 정확한 쪽을 선택한다. 아래 안티패턴을 피한다.
 
+## 사전 확인
+
+원칙 2의 확인은 국립국어원 사전의 open API로 한다. 표준국어대사전을 먼저 찾고, 표제어가 없으면 우리말샘을 찾는다. 낱말이 맞는지 묻는 질문에 답할 때도 같은 방법으로 찾는다.
+
+```sh
+curl -sG https://kdict.korean.go.kr/standard/api/search.do --data-urlencode "key=$STDICT_API_KEY" --data-urlencode "q=<낱말>"
+curl -sG https://opendict.korean.go.kr/api/search --data-urlencode "key=$OPENDICT_API_KEY" --data-urlencode "q=<낱말>" -d advanced=y -d method=exact
+```
+
+- 응답은 XML이다. `<total>`이 1 이상이면 그 낱말이 표제어로 있다. 원칙 2의 (b)는 `<definition>`의 뜻풀이로 판단한다.
+- `req_type=json`은 붙이지 않는다. 표준국어대사전은 JSON으로 답할 때 결과 없음과 키 오류를 똑같이 빈 응답으로 돌려준다.
+- 우리말샘에서 `advanced=y`와 `method=exact`를 빼면 그 낱말이 들어간 구까지 세므로, `<total>`만으로 판단할 수 없다.
+- 두 사전에 모두 없는 낱말은 만들지 않는다. 키가 없거나 `<error_code>`가 와서 확인하지 못한 낱말도 만들지 말고 풀어 쓴다.
+
 ## 번역투 안티패턴
 
 | 유형 | 잘못된 예 | 고친 예 |

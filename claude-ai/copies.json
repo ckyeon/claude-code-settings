@@ -3,7 +3,7 @@
     "source": "user/shared/rules/korean-writing.md",
     "copy": "claude-ai/skills/korean-review/SKILL.md",
     "section": "한국어 글쓰기 규칙",
-    "drop_sections": ["프로젝트 용어집 컨벤션"],
+    "drop_sections": ["프로젝트 용어집 컨벤션", "사전 확인"],
     "replace": [
       [" 영어로 쓸 때는 \"언어 무관 규칙\"만 적용하고 나머지는 무시한다.", ""],
       ["(전례: llm-wiki 용어 교정 8건, 2026-08-18)", ""],
@@ -15,7 +15,7 @@
     "source": "user/shared/rules/korean-writing.md",
     "copy": "claude-ai/instructions.md",
     "section": "한국어 글쓰기",
-    "drop_sections": ["프로젝트 용어집 컨벤션"],
+    "drop_sections": ["프로젝트 용어집 컨벤션", "사전 확인"],
     "replace": [
       ["(전례: llm-wiki 용어 교정 8건, 2026-08-18)", ""]
     ]
