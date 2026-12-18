@@ -10,8 +10,8 @@
 #           or ~/.claude/skills/synced/.
 # Warnings: a plugin installed at user scope or an MCP server on the machine
 #           has no declaration, a synced claude.ai skill differs from its source
-#           in claude-ai/skills/, the repo has uncommitted changes, commits are
-#           missing from the remote.
+#           in claude-ai/skills/ or its newest generation has no SKILL.md, the
+#           repo has uncommitted changes, commits are missing from the remote.
 #
 # Exit: 0 no errors, 1 errors found (or warnings under --strict).
 # Unlike bin/check-integrity this reads machine state, so its result differs
@@ -125,9 +125,10 @@ for name in sorted(registered - set(declared_mcp)):
 # Claude Code syncs an uploaded skill as a plugin, into
 # ~/.claude/plugins/synced/<account>/<name>/skills/<name>/. Each upload adds a
 # generation, <name>~g2, <name>~g3 and so on, and older generations stay while
-# running sessions use them, so only the newest one per account is compared.
+# running sessions use them, so only the newest one per account is compared. A
+# newest generation without SKILL.md is reported, not passed over for an older one.
 # Older Claude Code versions sync into ~/.claude/skills/synced/<account>/<name>/,
-# which is read when the plugin layout holds no copy. The comparison follows
+# which is read when the plugin layout holds no generation. The comparison follows
 # symlinks and skips evals/, as the upload zip does. Files the synced copy holds
 # beyond the source are not compared.
 ai_src = os.path.join(repo_root, "claude-ai", "skills")
@@ -160,35 +161,40 @@ def read_bytes(path):
         return None
 
 plugin_root = os.path.join(claude_dir, "plugins", "synced")
-skill_root = os.path.join(claude_dir, "skills", "synced")
+legacy_root = os.path.join(claude_dir, "skills", "synced")
 
 def synced_copies(name):
-    """The newest generation of the skill in each account, else its copies in the older layout."""
+    """Copies to compare, and newest generations that hold no SKILL.md."""
     generation = re.compile(re.escape(name) + r"(?:~g(\d+))?")
-    copies = []
+    copies, incomplete = [], []
     for account in sorted(glob.glob(os.path.join(plugin_root, "*", ""))):
         found = []
         for entry in os.listdir(account):
             m = generation.fullmatch(entry)
-            copy = os.path.join(account, entry, "skills", name)
-            if m and os.path.isfile(os.path.join(copy, "SKILL.md")):
-                found.append((int(m.group(1) or 1), copy))
-        if found:
-            copies.append(max(found)[1])
-    if copies:
-        return copies
-    return sorted(os.path.dirname(p) for p in glob.glob(os.path.join(skill_root, "*", name, "SKILL.md")))
+            if m and os.path.isdir(os.path.join(account, entry)):
+                found.append((int(m.group(1) or 1), entry))
+        if not found:
+            continue
+        copy = os.path.join(account, max(found)[1], "skills", name)
+        (copies if os.path.isfile(os.path.join(copy, "SKILL.md")) else incomplete).append(copy)
+    if copies or incomplete:
+        return copies, incomplete
+    return sorted(os.path.dirname(p) for p in glob.glob(os.path.join(legacy_root, "*", name, "SKILL.md"))), []
 
 for name in declared_ai:
     source = skill_files(os.path.join(ai_src, name))
     broken = sorted(rel for rel, data in source.items() if data is None)
     for rel in broken:
         errors.append(f"claude-ai/skills/{name}/{rel} is a broken link")
-    copies = synced_copies(name)
-    if not copies:
+    copies, incomplete = synced_copies(name)
+    for copy in incomplete:
+        warnings.append(f"claude.ai skill {name} has no SKILL.md in its newest synced generation "
+                        f"{show(copy)}: run this again after the next Claude Code session starts")
+    if not copies and not incomplete:
         errors.append(f"claude.ai skill {name} is declared but has not synced into {show(plugin_root)} "
-                      f"or {show(skill_root)} (upload it and start a Claude Code session, "
+                      f"or {show(legacy_root)} (upload it and start a Claude Code session, "
                       f"see claude-ai/README.md)")
+    if not copies:
         continue
     stale = []
     for copy in copies:

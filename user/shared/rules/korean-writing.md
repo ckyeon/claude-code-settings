@@ -15,13 +15,14 @@
 
 ```sh
 curl -sG https://kdict.korean.go.kr/standard/api/search.do --data-urlencode "key=$STDICT_API_KEY" --data-urlencode "q=<낱말>"
-curl -sG https://opendict.korean.go.kr/api/search --data-urlencode "key=$OPENDICT_API_KEY" --data-urlencode "q=<낱말>" -d advanced=y -d method=exact
+curl -sG https://opendict.korean.go.kr/api/search --data-urlencode "key=$OPENDICT_API_KEY" --data-urlencode "q=<낱말>" -d advanced=y -d method=exact -d type3=general
 ```
 
 - 응답은 XML이다. `<total>`이 1 이상이면 그 낱말이 표제어로 있다. 원칙 2의 (b)는 `<definition>`의 뜻풀이로 판단한다.
 - `req_type=json`은 붙이지 않는다. 표준국어대사전은 JSON으로 답할 때 결과 없음과 키 오류를 똑같이 빈 응답으로 돌려준다.
-- 우리말샘에서 `advanced=y`와 `method=exact`를 빼면 그 낱말이 들어간 구까지 세므로, `<total>`만으로 판단할 수 없다.
+- 우리말샘 명령의 옵션은 빼지 않는다. `advanced=y`와 `method=exact`가 없으면 그 낱말이 들어간 구까지 세고, `type3=general`이 없으면 방언, 북한어, 옛말로만 실린 낱말까지 센다.
 - 두 사전에 모두 없는 낱말은 만들지 않는다. 키가 없거나 `<error_code>`가 와서 확인하지 못한 낱말도 만들지 말고 풀어 쓴다.
+- 낱말이 맞는지 묻는 질문에 답할 때 사전으로 확인하지 못했으면, 확인하지 못했다고 밝히고 답한다.
 
 ## 번역투 안티패턴
 

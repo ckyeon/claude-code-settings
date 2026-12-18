@@ -30,7 +30,7 @@ Upload the zip in claude.ai under [Customize > Skills](https://claude.ai/customi
 
 The upload reaches this machine when the next Claude Code session starts. Claude Code syncs it as a plugin into `~/.claude/plugins/synced/<account>/<name>/`, and each later upload adds a generation beside it (`<name>~g2`, `<name>~g3`). Sessions that were already running keep the generation they started with. Older Claude Code versions synced into `~/.claude/skills/synced/` instead.
 
-Once synced, `bin/check-machine` compares the newest generation with the source here, or the copy in the older layout when there is no plugin copy. A declared skill that has not synced is an error. A synced copy that differs is a warning to upload again.
+Once synced, `bin/check-machine` compares the newest generation with the source here, or the copy in the older layout when the plugin layout has no generation of the skill. A declared skill that has not synced is an error. A synced copy that differs is a warning to upload again. A newest generation without `SKILL.md` is a warning to check again after the next session starts.
 
 ## Test a skill
 
