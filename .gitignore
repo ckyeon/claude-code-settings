@@ -25,6 +25,10 @@ __pycache__/
 # user/shared/skills, so the sync lands inside the repo.
 user/shared/skills/synced/
 
+# Where Claude Code moves skills it takes out of ~/.claude/skills, such as the
+# old synced copies once claude.ai skills began syncing as plugins (ADR 0188).
+user/shared/skills/.trash/
+
 # The ego lite app links its skill into ~/.claude/skills, so the link lands
 # inside the repo. It points at an absolute path on this machine (ADR 0103).
 user/shared/skills/ego-browser
