@@ -14,6 +14,7 @@
 
 ## 다음 할 일
 
+- 2026-12-24에 `bin/check-updates --deep`으로 찾은 upstream 변경 가운데 `mattpocock/skills`를 뺀 출처 10곳의 검토가 남았다.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - `code-review` skill이 파일 수십 개짜리 diff에서 파일을 건너뛰거나 줄 위치를 틀리면: open-code-review와의 비교 시험이 남았다. 방법은 ADR 0191에 있다.
@@ -25,6 +26,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-24 `mattpocock/skills`에서 들인 27개를 새 commit으로 옮김 `47fe7fb`
 - 2026-12-24 user scope skill의 참고 파일을 묻지 않고 읽게 허용함 `fe79806`
 - 2026-12-24 `implicit-state-machines` skill을 리뷰해 고치고 2단계를 시험함 `f8a8642`
 - 2026-12-24 `implicit-state-machines` skill을 시험하고 설치함 `cef70e2`
@@ -34,7 +36,6 @@
 - 2026-12-23 `uninstall.sh`가 디렉터리 백업을 복원하고, 가장 나중에 만든 백업을 고르게 고침 `6956569`
 - 2026-12-23 cloud setup script를 리뷰하고, 기기에서 실행하면 원본을 덮어쓰던 결함을 고침 `d3778c5`
 - 2026-12-23 cloud 세션에서 읽히는 파일을 실험하고, 지시문을 복사하는 script를 만듦 `68c297d`
-- 2026-12-23 `STATUS.md`가 상한을 넘을 때 조건부 할 일을 옮길 곳을 규칙에 정함 `e07fd67`
 
 ## 자세한 문서
 
