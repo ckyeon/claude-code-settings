@@ -12,6 +12,7 @@ This repo manages Claude Code settings across User and Project scopes, with prov
 - `.claude/settings.json`, `.claude/hooks/`. Project-scope config. A `Stop` hook runs `bin/check-integrity` when a session here ends and asks Claude to fix any errors before stopping. A `SessionStart` hook reports how many suggestions wait in `inbox/`. Only active in this repo.
 - `project-templates/`. Templates copied into a project once by `bin/apply-template`. In a session, the user-scope skill `apply-project-template` runs it, and a `SessionStart` hook (`user/shared/hooks/suggest-project-template.py`) tells Claude when a directory looks like a new project (ADR 0097).
 - `.eval-work/`. Skill drafts and eval workspaces, kept here because the session scratchpad gets cleaned and a draft under `user/shared/skills` would already be live. Gitignored and machine-local. Create it with `mkdir .eval-work`. Nothing in it is needed to reproduce a machine (ADR 0175).
+- `STATUS.md`. What works now, what is left to do, and recent work, in the form `user/shared/rules/status-file.md` sets (ADR 0191).
 - `inbox/`. Suggestions that sessions in other projects leave for this repo through the user-scope skill `suggest-setting` and `bin/suggest-setting`. Gitignored and machine-local. See § "Process suggestions" (ADR 0098).
 - `bin/adopt`, `bin/re-pin`, `bin/sources-index`, `bin/check-updates`. Provenance tooling. JSON sidecars plus an auto-generated `SOURCES.md`. `bin/adopt` records an item for the first time, and `bin/re-pin` moves the pin of one already recorded.
 - `bin/check-integrity`. Static validation. Catches items whose dependencies were never adopted. Complements `check-updates` (freshness) with a function check.
@@ -104,7 +105,7 @@ Run `bin/check-machine` after setting up a machine, and after adding or removing
 
 ### Record a decision
 
-Record an ADR in `docs/adr/` for **every** change to this repo. The user wants a complete history of decision records, not a selective log. When in doubt, write one. Never delete an ADR, even one the code no longer follows and even where the `domain-modeling` skill says to. When a decision changes, write a new ADR and name in it the number of the ADR it replaces (ADR 0166). Scale the depth to the decision: a trivial change gets a one-line ADR, a consequential one gets the optional sections below.
+Record an ADR in `docs/adr/` for **every** change to this repo. The user wants a complete history of decision records, not a selective log. When in doubt, write one. Never delete an ADR, even one the code no longer follows and even where the `domain-modeling` skill says to. When a decision changes, write a new ADR and name in it the number of the ADR it replaces (ADR 0166). The one exception is a commit that changes only `STATUS.md`, which gets no ADR (ADR 0191). Scale the depth to the decision: a trivial change gets a one-line ADR, a consequential one gets the optional sections below.
 
 Steps:
 
@@ -131,7 +132,8 @@ Process the files in `inbox/` when the user asks:
 
 ## Guardrails
 
-- **Commit per ADR.** When the work one ADR covers is finished and `bin/check-integrity` is clean, commit it without asking. Stage only that work's files.
+- **Commit per ADR.** When the work one ADR covers is finished and `bin/check-integrity` is clean, commit it without asking. Stage only that work's files. Then update `STATUS.md` with that commit's hash and commit it by itself, also without asking.
+- **`/teach` runs outside this repo.** Its learning records would mix with the settings and need an ADR for every change. The skill uses the directory it runs in, so ask the user to start it in a directory elsewhere.
 - **`./install.sh` needs explicit confirmation.** It backs up existing `~/.claude/` content (including `skills/`, which the user has many of) before symlinking. Always explain the impact and confirm before running.
 - **No `git config` changes** through tooling, including `--set-upstream`. The user manages remote configuration themselves.
 - **No `git push` without an explicit request.**
