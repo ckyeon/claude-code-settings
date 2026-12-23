@@ -11,11 +11,11 @@
 - 2026-12-23에 이 기기에서 `bin/check-integrity`와 `bin/check-machine`에 오류가 없었다.
 - cloud environment의 setup script가 전역 지시문을 cloud 세션에 넣는다. 2026-12-23에 Project의 cloud thread가 세 파일을 모두 읽는 것을 확인했다. 이 environment를 고르지 않은 세션과 Project에는 닿지 않고, 한 번 시험했을 때 Project의 coordinator에도 닿지 않았다.
 - 기본 모델은 Opus 5.6, effort는 `medium`이다. 이 모델의 eval에서 해롭다고 볼 설정은 나오지 않았다.
-- `implicit-state-machines` skill은 초안이고 설치하지 않았다. 비교 시험은 끝났고 description 시험이 남았다.
+- `implicit-state-machines` skill은 초안이고 설치하지 않았다. 비교 시험과 description 시험이 끝났다.
 
 ## 다음 할 일
 
-- `implicit-state-machines`의 description 시험이 남았다. 절차는 이 기기의 `.eval-work/implicit-state-machines/NEXT.md`에 있다.
+- `implicit-state-machines`를 설치할지 정하고 ADR을 쓰는 일이 남았다. ADR에 적을 내용은 이 기기의 `.eval-work/implicit-state-machines/NEXT.md`에 있다.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - `code-review` skill이 파일 수십 개짜리 diff에서 파일을 건너뛰거나 줄 위치를 틀리면: open-code-review와의 비교 시험이 남았다. 방법은 ADR 0191에 있다.
