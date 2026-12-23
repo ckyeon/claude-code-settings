@@ -59,6 +59,7 @@ This section is the single list of what sits at which level. The rule for classi
 | MCP servers | declared | `user/shared/mcp/<name>/README.md` | `claude mcp add` |
 | claude.ai skills | declared | `claude-ai/skills/<name>/`, steps in [`claude-ai/README.md`](claude-ai/README.md) | uploading a zip in claude.ai, which syncs it into Claude Code |
 | claude.ai personal instructions | declared | `claude-ai/instructions.md`, steps in [`claude-ai/README.md`](claude-ai/README.md) | pasting it into claude.ai's account settings |
+| Global instructions in cloud sessions | declared | `cloud/`, steps in [`cloud/README.md`](cloud/README.md) | pasting `cloud/environment-setup.sh` into a cloud environment, which copies the files into each session |
 | ego-browser skill | declared | this row | installing [ego lite](https://lite.ego.app/) and finishing its onboarding, after `./install.sh` |
 | herdr session hook | declared | its `SessionStart` entry in `user/shared/settings.json` | `herdr integration install claude` |
 | Slides preview tools | declared | the Slides paragraph below | its commands, once per machine |

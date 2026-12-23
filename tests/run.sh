@@ -795,6 +795,44 @@ done
 printf 'again\n' | suggest --title "Taken" >/dev/null
 eq "a name already taken gets a number" "$(find "$REPO/inbox" -name '*-taken-2.md' | wc -l | tr -d ' ')" "1"
 
+# ----- cloud/ ----------------------------------------------------------------
+echo "cloud/"
+
+# The pasted script clones from GitHub, so a git config rewrites that URL to a local repo.
+CLOUD="$TMP/cloud-repo"
+mkdir -p "$CLOUD/user/shared/rules"
+cp -R "$ROOT/cloud" "$CLOUD/"
+cp "$ROOT/user/shared/CLAUDE.md" "$CLOUD/user/shared/"
+cp "$ROOT"/user/shared/rules/*.md "$CLOUD/user/shared/rules/"
+git_clean -C "$CLOUD" init -q -b main
+git_clean -C "$CLOUD" add -A
+git_clean -C "$CLOUD" commit -q -m cloud
+cloud_setup() { # cloud_setup <home> <repo-url>
+  mkdir -p "$1"
+  HOME="$1" TMPDIR="$TMP/tmp" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_COUNT=1 \
+    GIT_CONFIG_KEY_0="url.$2.insteadOf" \
+    GIT_CONFIG_VALUE_0="https://github.com/ckyeon/claude-code-settings.git" \
+    bash "$ROOT/cloud/environment-setup.sh" 2>&1
+}
+cloud_setup "$TMP/cloud-home" "file://$CLOUD" >/dev/null; rc=$?
+eq "the setup script exits 0" "$rc" "0"
+eq "it copies exactly the listed files" \
+  "$(cd "$TMP/cloud-home/.claude" && find . -type f | sort | tr '\n' ' ')" \
+  "./CLAUDE.md ./rules/korean-writing.md ./rules/status-file.md "
+if cmp -s "$ROOT/user/shared/CLAUDE.md" "$TMP/cloud-home/.claude/CLAUDE.md"; then
+  ok "the copy equals its source"
+else
+  bad "the copy equals its source"
+fi
+cloud_setup "$TMP/cloud-fail" "file://$TMP/no-such-repo" >/dev/null; rc=$?
+eq "a failed clone still exits 0" "$rc" "0"
+has "a failed clone leaves a notice" "$(cat "$TMP/cloud-fail/.claude/CLAUDE.md")" "could not be installed"
+mkdir -p "$TMP/cloud-linked/.claude"
+ln -s "$CLOUD/user/shared/CLAUDE.md" "$TMP/cloud-linked/.claude/CLAUDE.md"
+out="$(HOME="$TMP/cloud-linked" bash "$ROOT/cloud/install.sh" 2>&1)"; rc=$?
+eq "a machine linked by install.sh is refused" "$rc" "1"
+has "the refusal says why" "$out" "for cloud sessions only"
+
 # ----- Summary ---------------------------------------------------------------
 echo ""
 echo "$PASS passed, $FAIL failed"

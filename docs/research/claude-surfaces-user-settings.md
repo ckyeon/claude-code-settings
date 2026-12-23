@@ -459,6 +459,8 @@ support 문서(수정 2026-12-18)의 첫 문장은 "Claude Duet is an app where 
 
 ## 확인하지 못한 것
 
+2026-12-23에 이 가운데 thread가 읽는 파일과 연결하지 않은 public repo의 clone을 실험했다. 결과는 ADR 0196에 있다. 아래는 조사일의 기록 그대로다.
+
 - coordinator가 Claude Code session인지, 어디서 도는지, environment와 setup script를 쓰는지, repo의 `CLAUDE.md`, connector, account skill, account plugin, Instructions for Claude를 읽는지. 어느 문서에도 없다.
 - claude.ai의 Instructions for Claude가 cloud session, cloud thread, coordinator, Duet에 들어가는지.
 - setup script로 쓴 `~/.claude/CLAUDE.md`를 Project의 cloud thread가 읽는지. 독립 cloud session에 대해서만 문서가 있다.
