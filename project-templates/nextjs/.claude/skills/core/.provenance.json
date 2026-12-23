@@ -106,6 +106,14 @@
       "license": "MIT",
       "adopted-as": "copied",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/vercel-labs/agent-browser",
+      "commit": "d0f06133e8e30f699c6ac7d435e4dd04c899beea",
+      "path": "skill-data/core",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-24"
     }
   ]
 }

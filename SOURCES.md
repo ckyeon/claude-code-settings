@@ -13,6 +13,7 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/composition-patterns` | https://github.com/vercel-labs/agent-skills | `063bee94` | `skills/composition-patterns` | copied | MIT | 2026-09-01 |
 | `project-templates/nextjs/.claude/skills/composition-patterns` | https://github.com/vercel-labs/agent-skills | `1a2c79d4` | `skills/composition-patterns` | copied | MIT | 2026-10-29 |
 | `project-templates/nextjs/.claude/skills/composition-patterns` | https://github.com/vercel-labs/agent-skills | `5a37a632` | `skills/composition-patterns` | copied | MIT | 2026-11-25 |
+| `project-templates/nextjs/.claude/skills/composition-patterns` | https://github.com/vercel-labs/agent-skills | `18e8440f` | `skills/composition-patterns` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/core` | https://github.com/vercel-labs/agent-browser | `4ad28489` | `skill-data/core` | copied | MIT | 2026-05-25 |
 | `project-templates/nextjs/.claude/skills/core` | https://github.com/vercel-labs/agent-browser | `328ce8a9` | `skill-data/core` | copied | MIT | 2026-06-09 |
 | `project-templates/nextjs/.claude/skills/core` | https://github.com/vercel-labs/agent-browser | `e40e62d7` | `skill-data/core` | copied | MIT | 2026-07-16 |
@@ -26,12 +27,14 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/core` | https://github.com/vercel-labs/agent-browser | `e7519957` | `skill-data/core` | copied | MIT | 2026-11-11 |
 | `project-templates/nextjs/.claude/skills/core` | https://github.com/vercel-labs/agent-browser | `0a923358` | `skill-data/core` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/core` | https://github.com/vercel-labs/agent-browser | `f0a98351` | `skill-data/core` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/core` | https://github.com/vercel-labs/agent-browser | `d0f06133` | `skill-data/core` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/deploy-to-vercel` | https://github.com/vercel-labs/agent-skills | `18a24346` | `skills/deploy-to-vercel` | copied | MIT | 2026-05-25 |
 | `project-templates/nextjs/.claude/skills/deploy-to-vercel` | https://github.com/vercel-labs/agent-skills | `f8a72b96` | `skills/deploy-to-vercel` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/deploy-to-vercel` | https://github.com/vercel-labs/agent-skills | `7c180d90` | `skills/deploy-to-vercel` | copied | MIT | 2026-08-05 |
 | `project-templates/nextjs/.claude/skills/deploy-to-vercel` | https://github.com/vercel-labs/agent-skills | `063bee94` | `skills/deploy-to-vercel` | copied | MIT | 2026-09-01 |
 | `project-templates/nextjs/.claude/skills/deploy-to-vercel` | https://github.com/vercel-labs/agent-skills | `1a2c79d4` | `skills/deploy-to-vercel` | copied | MIT | 2026-10-29 |
 | `project-templates/nextjs/.claude/skills/deploy-to-vercel` | https://github.com/vercel-labs/agent-skills | `5a37a632` | `skills/deploy-to-vercel` | copied | MIT | 2026-11-25 |
+| `project-templates/nextjs/.claude/skills/deploy-to-vercel` | https://github.com/vercel-labs/agent-skills | `18e8440f` | `skills/deploy-to-vercel` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/dogfood` | https://github.com/vercel-labs/agent-browser | `4ad28489` | `skill-data/dogfood` | copied | MIT | 2026-05-25 |
 | `project-templates/nextjs/.claude/skills/dogfood` | https://github.com/vercel-labs/agent-browser | `e40e62d7` | `skill-data/dogfood` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/dogfood` | https://github.com/vercel-labs/agent-browser | `acbc22bd` | `skill-data/dogfood` | copied | MIT | 2026-08-05 |
@@ -44,9 +47,12 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/dogfood` | https://github.com/vercel-labs/agent-browser | `e7519957` | `skill-data/dogfood` | copied | MIT | 2026-11-11 |
 | `project-templates/nextjs/.claude/skills/dogfood` | https://github.com/vercel-labs/agent-browser | `0a923358` | `skill-data/dogfood` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/dogfood` | https://github.com/vercel-labs/agent-browser | `f0a98351` | `skill-data/dogfood` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/dogfood` | https://github.com/vercel-labs/agent-browser | `d0f06133` | `skill-data/dogfood` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/modern-web-guidance` | https://github.com/vercel-labs/agent-browser | `0a923358` | `skill-data/modern-web-guidance` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/modern-web-guidance` | https://github.com/vercel-labs/agent-browser | `f0a98351` | `skill-data/modern-web-guidance` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/modern-web-guidance` | https://github.com/vercel-labs/agent-browser | `d0f06133` | `skill-data/modern-web-guidance` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/next-bundle-optimizer` | https://github.com/vercel/next.js | `bdd0d4f1` | `skills/next-bundle-optimizer` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/next-bundle-optimizer` | https://github.com/vercel/next.js | `ea005de3` | `skills/next-bundle-optimizer` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-adoption` | https://github.com/vercel/next.js | `50925bb8` | `skills/next-cache-components-adoption` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-adoption` | https://github.com/vercel/next.js | `ab09c1f4` | `skills/next-cache-components-adoption` | copied | MIT | 2026-08-05 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-adoption` | https://github.com/vercel/next.js | `1076c474` | `skills/next-cache-components-adoption` | copied | MIT | 2026-09-01 |
@@ -60,6 +66,7 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/next-cache-components-adoption` | https://github.com/vercel/next.js | `9464bf78` | `skills/next-cache-components-adoption` | copied | MIT | 2026-11-11 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-adoption` | https://github.com/vercel/next.js | `bd020231` | `skills/next-cache-components-adoption` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-adoption` | https://github.com/vercel/next.js | `bdd0d4f1` | `skills/next-cache-components-adoption` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/next-cache-components-adoption` | https://github.com/vercel/next.js | `ea005de3` | `skills/next-cache-components-adoption` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` | https://github.com/vercel/next.js | `50925bb8` | `skills/next-cache-components-optimizer` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` | https://github.com/vercel/next.js | `ab09c1f4` | `skills/next-cache-components-optimizer` | copied | MIT | 2026-08-05 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` | https://github.com/vercel/next.js | `1076c474` | `skills/next-cache-components-optimizer` | copied | MIT | 2026-09-01 |
@@ -73,6 +80,7 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` | https://github.com/vercel/next.js | `9464bf78` | `skills/next-cache-components-optimizer` | copied | MIT | 2026-11-11 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` | https://github.com/vercel/next.js | `bd020231` | `skills/next-cache-components-optimizer` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` | https://github.com/vercel/next.js | `bdd0d4f1` | `skills/next-cache-components-optimizer` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` | https://github.com/vercel/next.js | `ea005de3` | `skills/next-cache-components-optimizer` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/next-dev-loop` | https://github.com/vercel/next.js | `50925bb8` | `skills/next-dev-loop` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/next-dev-loop` | https://github.com/vercel/next.js | `ab09c1f4` | `skills/next-dev-loop` | copied | MIT | 2026-08-05 |
 | `project-templates/nextjs/.claude/skills/next-dev-loop` | https://github.com/vercel/next.js | `1076c474` | `skills/next-dev-loop` | copied | MIT | 2026-09-01 |
@@ -86,6 +94,7 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/next-dev-loop` | https://github.com/vercel/next.js | `9464bf78` | `skills/next-dev-loop` | copied | MIT | 2026-11-11 |
 | `project-templates/nextjs/.claude/skills/next-dev-loop` | https://github.com/vercel/next.js | `bd020231` | `skills/next-dev-loop` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/next-dev-loop` | https://github.com/vercel/next.js | `bdd0d4f1` | `skills/next-dev-loop` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/next-dev-loop` | https://github.com/vercel/next.js | `ea005de3` | `skills/next-dev-loop` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` | https://github.com/vercel/next.js | `50925bb8` | `skills/next-partial-prefetching-adoption` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` | https://github.com/vercel/next.js | `ab09c1f4` | `skills/next-partial-prefetching-adoption` | copied | MIT | 2026-08-05 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` | https://github.com/vercel/next.js | `1076c474` | `skills/next-partial-prefetching-adoption` | copied | MIT | 2026-09-01 |
@@ -99,6 +108,7 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` | https://github.com/vercel/next.js | `9464bf78` | `skills/next-partial-prefetching-adoption` | copied | MIT | 2026-11-11 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` | https://github.com/vercel/next.js | `bd020231` | `skills/next-partial-prefetching-adoption` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` | https://github.com/vercel/next.js | `bdd0d4f1` | `skills/next-partial-prefetching-adoption` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` | https://github.com/vercel/next.js | `ea005de3` | `skills/next-partial-prefetching-adoption` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` | https://github.com/vercel/next.js | `bf13ab8a` | `skills/next-partial-prefetching-optimizer` | copied | MIT | 2026-09-17 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` | https://github.com/vercel/next.js | `63bb9d6a` | `skills/next-partial-prefetching-optimizer` | copied | MIT | 2026-09-29 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` | https://github.com/vercel/next.js | `5da8ef12` | `skills/next-partial-prefetching-optimizer` | copied | MIT | 2026-10-09 |
@@ -107,19 +117,23 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` | https://github.com/vercel/next.js | `9464bf78` | `skills/next-partial-prefetching-optimizer` | copied | MIT | 2026-11-11 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` | https://github.com/vercel/next.js | `bd020231` | `skills/next-partial-prefetching-optimizer` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` | https://github.com/vercel/next.js | `bdd0d4f1` | `skills/next-partial-prefetching-optimizer` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` | https://github.com/vercel/next.js | `ea005de3` | `skills/next-partial-prefetching-optimizer` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/next-performance` | https://github.com/vercel/next.js | `bdd0d4f1` | `skills/next-performance` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/next-performance` | https://github.com/vercel/next.js | `ea005de3` | `skills/next-performance` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/react-best-practices` | https://github.com/vercel-labs/agent-skills | `18a24346` | `skills/react-best-practices` | copied | MIT | 2026-05-25 |
 | `project-templates/nextjs/.claude/skills/react-best-practices` | https://github.com/vercel-labs/agent-skills | `f8a72b96` | `skills/react-best-practices` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/react-best-practices` | https://github.com/vercel-labs/agent-skills | `7c180d90` | `skills/react-best-practices` | copied | MIT | 2026-08-05 |
 | `project-templates/nextjs/.claude/skills/react-best-practices` | https://github.com/vercel-labs/agent-skills | `063bee94` | `skills/react-best-practices` | copied | MIT | 2026-09-01 |
 | `project-templates/nextjs/.claude/skills/react-best-practices` | https://github.com/vercel-labs/agent-skills | `1a2c79d4` | `skills/react-best-practices` | copied | MIT | 2026-10-29 |
 | `project-templates/nextjs/.claude/skills/react-best-practices` | https://github.com/vercel-labs/agent-skills | `5a37a632` | `skills/react-best-practices` | copied | MIT | 2026-11-25 |
+| `project-templates/nextjs/.claude/skills/react-best-practices` | https://github.com/vercel-labs/agent-skills | `18e8440f` | `skills/react-best-practices` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/react-view-transitions` | https://github.com/vercel-labs/agent-skills | `18a24346` | `skills/react-view-transitions` | copied | MIT | 2026-05-25 |
 | `project-templates/nextjs/.claude/skills/react-view-transitions` | https://github.com/vercel-labs/agent-skills | `f8a72b96` | `skills/react-view-transitions` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/react-view-transitions` | https://github.com/vercel-labs/agent-skills | `7c180d90` | `skills/react-view-transitions` | copied | MIT | 2026-08-05 |
 | `project-templates/nextjs/.claude/skills/react-view-transitions` | https://github.com/vercel-labs/agent-skills | `063bee94` | `skills/react-view-transitions` | copied | MIT | 2026-09-01 |
 | `project-templates/nextjs/.claude/skills/react-view-transitions` | https://github.com/vercel-labs/agent-skills | `1a2c79d4` | `skills/react-view-transitions` | copied | MIT | 2026-10-29 |
 | `project-templates/nextjs/.claude/skills/react-view-transitions` | https://github.com/vercel-labs/agent-skills | `5a37a632` | `skills/react-view-transitions` | copied | MIT | 2026-11-25 |
+| `project-templates/nextjs/.claude/skills/react-view-transitions` | https://github.com/vercel-labs/agent-skills | `18e8440f` | `skills/react-view-transitions` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/vercel-optimize` | https://github.com/vercel-labs/agent-skills | `18a24346` | `skills/vercel-optimize` | copied | MIT | 2026-05-25 |
 | `project-templates/nextjs/.claude/skills/vercel-optimize` | https://github.com/vercel-labs/agent-skills | `18011566` | `skills/vercel-optimize` | copied | MIT | 2026-05-28 |
 | `project-templates/nextjs/.claude/skills/vercel-optimize` | https://github.com/vercel-labs/agent-skills | `f8a72b96` | `skills/vercel-optimize` | copied | MIT | 2026-07-16 |
@@ -127,14 +141,17 @@ _Last generated: 2026-12-24_
 | `project-templates/nextjs/.claude/skills/vercel-optimize` | https://github.com/vercel-labs/agent-skills | `063bee94` | `skills/vercel-optimize` | copied | MIT | 2026-09-01 |
 | `project-templates/nextjs/.claude/skills/vercel-optimize` | https://github.com/vercel-labs/agent-skills | `1a2c79d4` | `skills/vercel-optimize` | copied | MIT | 2026-10-29 |
 | `project-templates/nextjs/.claude/skills/vercel-optimize` | https://github.com/vercel-labs/agent-skills | `5a37a632` | `skills/vercel-optimize` | copied | MIT | 2026-11-25 |
+| `project-templates/nextjs/.claude/skills/vercel-optimize` | https://github.com/vercel-labs/agent-skills | `18e8440f` | `skills/vercel-optimize` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/vercel` | https://github.com/vercel-labs/agent-browser | `0a923358` | `skill-data/vercel` | copied | MIT | 2026-11-25 |
 | `project-templates/nextjs/.claude/skills/vercel` | https://github.com/vercel-labs/agent-browser | `f0a98351` | `skill-data/vercel` | copied | MIT | 2026-12-02 |
+| `project-templates/nextjs/.claude/skills/vercel` | https://github.com/vercel-labs/agent-browser | `d0f06133` | `skill-data/vercel` | copied | MIT | 2026-12-24 |
 | `project-templates/nextjs/.claude/skills/web-design-guidelines` | https://github.com/vercel-labs/agent-skills | `18a24346` | `skills/web-design-guidelines` | copied | MIT | 2026-05-25 |
 | `project-templates/nextjs/.claude/skills/web-design-guidelines` | https://github.com/vercel-labs/agent-skills | `f8a72b96` | `skills/web-design-guidelines` | copied | MIT | 2026-07-16 |
 | `project-templates/nextjs/.claude/skills/web-design-guidelines` | https://github.com/vercel-labs/agent-skills | `7c180d90` | `skills/web-design-guidelines` | copied | MIT | 2026-08-05 |
 | `project-templates/nextjs/.claude/skills/web-design-guidelines` | https://github.com/vercel-labs/agent-skills | `063bee94` | `skills/web-design-guidelines` | copied | MIT | 2026-09-01 |
 | `project-templates/nextjs/.claude/skills/web-design-guidelines` | https://github.com/vercel-labs/agent-skills | `1a2c79d4` | `skills/web-design-guidelines` | copied | MIT | 2026-10-29 |
 | `project-templates/nextjs/.claude/skills/web-design-guidelines` | https://github.com/vercel-labs/agent-skills | `5a37a632` | `skills/web-design-guidelines` | copied | MIT | 2026-11-25 |
+| `project-templates/nextjs/.claude/skills/web-design-guidelines` | https://github.com/vercel-labs/agent-skills | `18e8440f` | `skills/web-design-guidelines` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/actions-and-utilities` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/actions-and-utilities` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/actions-and-utilities` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/actions-and-utilities` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/actions-and-utilities` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/actions-and-utilities` | copied | MIT | 2026-07-16 |
@@ -1386,6 +1403,7 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/core` (copied @ `e7519957`, MIT)
 - `project-templates/nextjs/.claude/skills/core` (copied @ `0a923358`, MIT)
 - `project-templates/nextjs/.claude/skills/core` (copied @ `f0a98351`, MIT)
+- `project-templates/nextjs/.claude/skills/core` (copied @ `d0f06133`, MIT)
 - `project-templates/nextjs/.claude/skills/dogfood` (copied @ `4ad28489`, MIT)
 - `project-templates/nextjs/.claude/skills/dogfood` (copied @ `e40e62d7`, MIT)
 - `project-templates/nextjs/.claude/skills/dogfood` (copied @ `acbc22bd`, MIT)
@@ -1398,10 +1416,13 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/dogfood` (copied @ `e7519957`, MIT)
 - `project-templates/nextjs/.claude/skills/dogfood` (copied @ `0a923358`, MIT)
 - `project-templates/nextjs/.claude/skills/dogfood` (copied @ `f0a98351`, MIT)
+- `project-templates/nextjs/.claude/skills/dogfood` (copied @ `d0f06133`, MIT)
 - `project-templates/nextjs/.claude/skills/modern-web-guidance` (copied @ `0a923358`, MIT)
 - `project-templates/nextjs/.claude/skills/modern-web-guidance` (copied @ `f0a98351`, MIT)
+- `project-templates/nextjs/.claude/skills/modern-web-guidance` (copied @ `d0f06133`, MIT)
 - `project-templates/nextjs/.claude/skills/vercel` (copied @ `0a923358`, MIT)
 - `project-templates/nextjs/.claude/skills/vercel` (copied @ `f0a98351`, MIT)
+- `project-templates/nextjs/.claude/skills/vercel` (copied @ `d0f06133`, MIT)
 
 ### https://github.com/vercel-labs/agent-skills
 
@@ -1411,24 +1432,28 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/composition-patterns` (copied @ `063bee94`, MIT)
 - `project-templates/nextjs/.claude/skills/composition-patterns` (copied @ `1a2c79d4`, MIT)
 - `project-templates/nextjs/.claude/skills/composition-patterns` (copied @ `5a37a632`, MIT)
+- `project-templates/nextjs/.claude/skills/composition-patterns` (copied @ `18e8440f`, MIT)
 - `project-templates/nextjs/.claude/skills/deploy-to-vercel` (copied @ `18a24346`, MIT)
 - `project-templates/nextjs/.claude/skills/deploy-to-vercel` (copied @ `f8a72b96`, MIT)
 - `project-templates/nextjs/.claude/skills/deploy-to-vercel` (copied @ `7c180d90`, MIT)
 - `project-templates/nextjs/.claude/skills/deploy-to-vercel` (copied @ `063bee94`, MIT)
 - `project-templates/nextjs/.claude/skills/deploy-to-vercel` (copied @ `1a2c79d4`, MIT)
 - `project-templates/nextjs/.claude/skills/deploy-to-vercel` (copied @ `5a37a632`, MIT)
+- `project-templates/nextjs/.claude/skills/deploy-to-vercel` (copied @ `18e8440f`, MIT)
 - `project-templates/nextjs/.claude/skills/react-best-practices` (copied @ `18a24346`, MIT)
 - `project-templates/nextjs/.claude/skills/react-best-practices` (copied @ `f8a72b96`, MIT)
 - `project-templates/nextjs/.claude/skills/react-best-practices` (copied @ `7c180d90`, MIT)
 - `project-templates/nextjs/.claude/skills/react-best-practices` (copied @ `063bee94`, MIT)
 - `project-templates/nextjs/.claude/skills/react-best-practices` (copied @ `1a2c79d4`, MIT)
 - `project-templates/nextjs/.claude/skills/react-best-practices` (copied @ `5a37a632`, MIT)
+- `project-templates/nextjs/.claude/skills/react-best-practices` (copied @ `18e8440f`, MIT)
 - `project-templates/nextjs/.claude/skills/react-view-transitions` (copied @ `18a24346`, MIT)
 - `project-templates/nextjs/.claude/skills/react-view-transitions` (copied @ `f8a72b96`, MIT)
 - `project-templates/nextjs/.claude/skills/react-view-transitions` (copied @ `7c180d90`, MIT)
 - `project-templates/nextjs/.claude/skills/react-view-transitions` (copied @ `063bee94`, MIT)
 - `project-templates/nextjs/.claude/skills/react-view-transitions` (copied @ `1a2c79d4`, MIT)
 - `project-templates/nextjs/.claude/skills/react-view-transitions` (copied @ `5a37a632`, MIT)
+- `project-templates/nextjs/.claude/skills/react-view-transitions` (copied @ `18e8440f`, MIT)
 - `project-templates/nextjs/.claude/skills/vercel-optimize` (copied @ `18a24346`, MIT)
 - `project-templates/nextjs/.claude/skills/vercel-optimize` (copied @ `18011566`, MIT)
 - `project-templates/nextjs/.claude/skills/vercel-optimize` (copied @ `f8a72b96`, MIT)
@@ -1436,16 +1461,19 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/vercel-optimize` (copied @ `063bee94`, MIT)
 - `project-templates/nextjs/.claude/skills/vercel-optimize` (copied @ `1a2c79d4`, MIT)
 - `project-templates/nextjs/.claude/skills/vercel-optimize` (copied @ `5a37a632`, MIT)
+- `project-templates/nextjs/.claude/skills/vercel-optimize` (copied @ `18e8440f`, MIT)
 - `project-templates/nextjs/.claude/skills/web-design-guidelines` (copied @ `18a24346`, MIT)
 - `project-templates/nextjs/.claude/skills/web-design-guidelines` (copied @ `f8a72b96`, MIT)
 - `project-templates/nextjs/.claude/skills/web-design-guidelines` (copied @ `7c180d90`, MIT)
 - `project-templates/nextjs/.claude/skills/web-design-guidelines` (copied @ `063bee94`, MIT)
 - `project-templates/nextjs/.claude/skills/web-design-guidelines` (copied @ `1a2c79d4`, MIT)
 - `project-templates/nextjs/.claude/skills/web-design-guidelines` (copied @ `5a37a632`, MIT)
+- `project-templates/nextjs/.claude/skills/web-design-guidelines` (copied @ `18e8440f`, MIT)
 
 ### https://github.com/vercel/next.js
 
 - `project-templates/nextjs/.claude/skills/next-bundle-optimizer` (copied @ `bdd0d4f1`, MIT)
+- `project-templates/nextjs/.claude/skills/next-bundle-optimizer` (copied @ `ea005de3`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-adoption` (copied @ `50925bb8`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-adoption` (copied @ `ab09c1f4`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-adoption` (copied @ `1076c474`, MIT)
@@ -1459,6 +1487,7 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/next-cache-components-adoption` (copied @ `9464bf78`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-adoption` (copied @ `bd020231`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-adoption` (copied @ `bdd0d4f1`, MIT)
+- `project-templates/nextjs/.claude/skills/next-cache-components-adoption` (copied @ `ea005de3`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` (copied @ `50925bb8`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` (copied @ `ab09c1f4`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` (copied @ `1076c474`, MIT)
@@ -1472,6 +1501,7 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` (copied @ `9464bf78`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` (copied @ `bd020231`, MIT)
 - `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` (copied @ `bdd0d4f1`, MIT)
+- `project-templates/nextjs/.claude/skills/next-cache-components-optimizer` (copied @ `ea005de3`, MIT)
 - `project-templates/nextjs/.claude/skills/next-dev-loop` (copied @ `50925bb8`, MIT)
 - `project-templates/nextjs/.claude/skills/next-dev-loop` (copied @ `ab09c1f4`, MIT)
 - `project-templates/nextjs/.claude/skills/next-dev-loop` (copied @ `1076c474`, MIT)
@@ -1485,6 +1515,7 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/next-dev-loop` (copied @ `9464bf78`, MIT)
 - `project-templates/nextjs/.claude/skills/next-dev-loop` (copied @ `bd020231`, MIT)
 - `project-templates/nextjs/.claude/skills/next-dev-loop` (copied @ `bdd0d4f1`, MIT)
+- `project-templates/nextjs/.claude/skills/next-dev-loop` (copied @ `ea005de3`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` (copied @ `50925bb8`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` (copied @ `ab09c1f4`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` (copied @ `1076c474`, MIT)
@@ -1498,6 +1529,7 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` (copied @ `9464bf78`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` (copied @ `bd020231`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` (copied @ `bdd0d4f1`, MIT)
+- `project-templates/nextjs/.claude/skills/next-partial-prefetching-adoption` (copied @ `ea005de3`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` (copied @ `bf13ab8a`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` (copied @ `63bb9d6a`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` (copied @ `5da8ef12`, MIT)
@@ -1506,7 +1538,9 @@ _Last generated: 2026-12-24_
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` (copied @ `9464bf78`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` (copied @ `bd020231`, MIT)
 - `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` (copied @ `bdd0d4f1`, MIT)
+- `project-templates/nextjs/.claude/skills/next-partial-prefetching-optimizer` (copied @ `ea005de3`, MIT)
 - `project-templates/nextjs/.claude/skills/next-performance` (copied @ `bdd0d4f1`, MIT)
+- `project-templates/nextjs/.claude/skills/next-performance` (copied @ `ea005de3`, MIT)
 
 ### self
 

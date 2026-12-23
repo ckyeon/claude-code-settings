@@ -104,6 +104,14 @@
       "license": "MIT",
       "adopted-as": "copied",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/vercel/next.js",
+      "commit": "ea005de391da49ee74bd514e298f0aa986b4b069",
+      "path": "skills/next-partial-prefetching-adoption",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-24"
     }
   ]
 }

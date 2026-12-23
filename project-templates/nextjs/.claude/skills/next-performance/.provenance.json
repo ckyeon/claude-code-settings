@@ -8,6 +8,14 @@
       "adopted-as": "copied",
       "adopted-at": "2026-12-02",
       "notes": "Hands browser-side causes to next-bundle-optimizer, adopted with it (ADR 0165)"
+    },
+    {
+      "source": "https://github.com/vercel/next.js",
+      "commit": "ea005de391da49ee74bd514e298f0aa986b4b069",
+      "path": "skills/next-performance",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-24"
     }
   ]
 }
