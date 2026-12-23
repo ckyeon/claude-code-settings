@@ -157,142 +157,175 @@ _Last generated: 2026-12-24_
 | `project-templates/phaser/.claude/skills/actions-and-utilities` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/actions-and-utilities` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/actions-and-utilities` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/actions-and-utilities` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/actions-and-utilities` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/actions-and-utilities` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/actions-and-utilities` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/actions-and-utilities` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/animations` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/animations` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/animations` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/animations` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/animations` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/animations` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/animations` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/animations` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/animations` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/animations` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/animations` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/animations` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/audio-and-sound` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/audio-and-sound` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/audio-and-sound` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/audio-and-sound` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/audio-and-sound` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/audio-and-sound` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/audio-and-sound` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/audio-and-sound` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/audio-and-sound` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/audio-and-sound` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/audio-and-sound` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/audio-and-sound` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/cameras` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/cameras` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/cameras` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/cameras` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/cameras` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/cameras` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/cameras` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/cameras` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/cameras` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/cameras` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/cameras` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/cameras` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/curves-and-paths` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/curves-and-paths` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/curves-and-paths` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/curves-and-paths` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/curves-and-paths` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/curves-and-paths` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/curves-and-paths` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/curves-and-paths` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/curves-and-paths` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/curves-and-paths` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/curves-and-paths` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/curves-and-paths` | copied | MIT | 2026-12-24 |
+| `project-templates/phaser/.claude/skills/custom-rendering` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/custom-rendering` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/data-manager` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/data-manager` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/data-manager` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/data-manager` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/data-manager` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/data-manager` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/data-manager` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/data-manager` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/data-manager` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/data-manager` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/data-manager` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/data-manager` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/events-system` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/events-system` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/events-system` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/events-system` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/events-system` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/events-system` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/events-system` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/events-system` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/events-system` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/events-system` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/events-system` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/events-system` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/filters-and-postfx` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/filters-and-postfx` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/filters-and-postfx` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/filters-and-postfx` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/filters-and-postfx` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/filters-and-postfx` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/filters-and-postfx` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/filters-and-postfx` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/filters-and-postfx` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/filters-and-postfx` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/filters-and-postfx` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/filters-and-postfx` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/game-object-components` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/game-object-components` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/game-object-components` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/game-object-components` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/game-object-components` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/game-object-components` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/game-object-components` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/game-object-components` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/game-object-components` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/game-object-components` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/game-object-components` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/game-object-components` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/game-setup-and-config` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/game-setup-and-config` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/game-setup-and-config` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/game-setup-and-config` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/game-setup-and-config` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/game-setup-and-config` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/game-setup-and-config` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/game-setup-and-config` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/game-setup-and-config` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/game-setup-and-config` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/game-setup-and-config` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/game-setup-and-config` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/geometry-and-math` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/geometry-and-math` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/geometry-and-math` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/geometry-and-math` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/geometry-and-math` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/geometry-and-math` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/geometry-and-math` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/geometry-and-math` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/geometry-and-math` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/geometry-and-math` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/geometry-and-math` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/geometry-and-math` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/graphics-and-shapes` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/graphics-and-shapes` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/graphics-and-shapes` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/graphics-and-shapes` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/graphics-and-shapes` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/graphics-and-shapes` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/graphics-and-shapes` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/graphics-and-shapes` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/graphics-and-shapes` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/graphics-and-shapes` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/graphics-and-shapes` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/graphics-and-shapes` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/groups-and-containers` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/groups-and-containers` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/groups-and-containers` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/groups-and-containers` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/groups-and-containers` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/groups-and-containers` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/groups-and-containers` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/groups-and-containers` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/groups-and-containers` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/groups-and-containers` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/groups-and-containers` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/groups-and-containers` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/input-keyboard-mouse-touch` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/input-keyboard-mouse-touch` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/input-keyboard-mouse-touch` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/input-keyboard-mouse-touch` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/input-keyboard-mouse-touch` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/input-keyboard-mouse-touch` | copied | MIT | 2026-12-24 |
+| `project-templates/phaser/.claude/skills/lighting` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/lighting` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/loading-assets` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/loading-assets` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/loading-assets` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/loading-assets` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/loading-assets` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/loading-assets` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/loading-assets` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/loading-assets` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/loading-assets` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/loading-assets` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/loading-assets` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/loading-assets` | copied | MIT | 2026-12-24 |
+| `project-templates/phaser/.claude/skills/masks-and-stencils` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/masks-and-stencils` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/particles` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/particles` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/particles` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/particles` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/particles` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/particles` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/particles` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/particles` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/particles` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/particles` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/particles` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/particles` | copied | MIT | 2026-12-24 |
+| `project-templates/phaser/.claude/skills/phaser4-core` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/phaser4-core` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/physics-arcade` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/physics-arcade` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/physics-arcade` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/physics-arcade` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/physics-arcade` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/physics-arcade` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/physics-arcade` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/physics-arcade` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/physics-arcade` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/physics-arcade` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/physics-arcade` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/physics-arcade` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/physics-matter` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/physics-matter` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/physics-matter` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/physics-matter` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/physics-matter` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/physics-matter` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/physics-matter` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/physics-matter` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/physics-matter` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/physics-matter` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/physics-matter` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/physics-matter` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/render-textures` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/render-textures` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/render-textures` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/render-textures` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/render-textures` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/render-textures` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/render-textures` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/render-textures` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/render-textures` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/render-textures` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/render-textures` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/render-textures` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/scale-and-responsive` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/scale-and-responsive` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/scale-and-responsive` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/scale-and-responsive` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/scale-and-responsive` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/scale-and-responsive` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/scale-and-responsive` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/scale-and-responsive` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/scale-and-responsive` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/scale-and-responsive` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/scale-and-responsive` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/scale-and-responsive` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/scenes` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/scenes` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/scenes` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/scenes` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/scenes` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/scenes` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/scenes` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/scenes` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/scenes` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/scenes` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/scenes` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/scenes` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/sprites-and-images` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/sprites-and-images` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/sprites-and-images` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/sprites-and-images` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/sprites-and-images` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/sprites-and-images` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/sprites-and-images` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/sprites-and-images` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/sprites-and-images` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/sprites-and-images` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/sprites-and-images` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/sprites-and-images` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/text-and-bitmaptext` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/text-and-bitmaptext` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/text-and-bitmaptext` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/text-and-bitmaptext` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/text-and-bitmaptext` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/text-and-bitmaptext` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/text-and-bitmaptext` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/text-and-bitmaptext` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/text-and-bitmaptext` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/text-and-bitmaptext` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/text-and-bitmaptext` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/text-and-bitmaptext` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/tilemaps` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/tilemaps` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/tilemaps` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/tilemaps` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/tilemaps` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/tilemaps` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/tilemaps` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/tilemaps` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/tilemaps` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/tilemaps` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/tilemaps` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/tilemaps` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/time-and-timers` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/time-and-timers` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/time-and-timers` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/time-and-timers` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/time-and-timers` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/time-and-timers` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/time-and-timers` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/time-and-timers` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/time-and-timers` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/time-and-timers` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/time-and-timers` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/time-and-timers` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/tweens` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/tweens` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/tweens` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/tweens` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/tweens` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/tweens` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/tweens` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/tweens` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/tweens` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/tweens` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/tweens` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/tweens` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/v3-to-v4-migration` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/v3-to-v4-migration` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/v3-to-v4-migration` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/v3-to-v4-migration` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/v3-to-v4-migration` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/v3-to-v4-migration` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/v3-to-v4-migration` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/v3-to-v4-migration` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/v3-to-v4-migration` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/v3-to-v4-migration` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/v3-to-v4-migration` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/v3-to-v4-migration` | copied | MIT | 2026-12-24 |
 | `project-templates/phaser/.claude/skills/v4-new-features` | https://github.com/phaserjs/phaser | `7304c64e` | `skills/v4-new-features` | copied | MIT | 2026-05-21 |
 | `project-templates/phaser/.claude/skills/v4-new-features` | https://github.com/phaserjs/phaser | `3d6ad031` | `skills/v4-new-features` | copied | MIT | 2026-05-24 |
 | `project-templates/phaser/.claude/skills/v4-new-features` | https://github.com/phaserjs/phaser | `9e67ded9` | `skills/v4-new-features` | copied | MIT | 2026-06-09 |
 | `project-templates/phaser/.claude/skills/v4-new-features` | https://github.com/phaserjs/phaser | `41be1e46` | `skills/v4-new-features` | copied | MIT | 2026-07-16 |
 | `project-templates/phaser/.claude/skills/v4-new-features` | https://github.com/phaserjs/phaser | `02d8931b` | `skills/v4-new-features` | copied | MIT | 2026-09-01 |
 | `project-templates/phaser/.claude/skills/v4-new-features` | https://github.com/phaserjs/phaser | `0b1f27c2` | `skills/v4-new-features` | copied | MIT | 2026-12-02 |
+| `project-templates/phaser/.claude/skills/v4-new-features` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/v4-new-features` | copied | MIT | 2026-12-24 |
+| `project-templates/phaser/.claude/skills/world3d` | https://github.com/phaserjs/phaser | `f23171b8` | `skills/world3d` | copied | MIT | 2026-12-24 |
 | `project-templates/video/.claude/skills/auto-editor-effects` | https://github.com/WyattBlue/auto-editor | `77962221` | `skills/auto-editor-effects` | copied | Unlicense | 2026-09-27 |
 | `project-templates/video/.claude/skills/auto-editor-effects` | https://github.com/WyattBlue/auto-editor | `5ab59aba` | `skills/auto-editor-effects` | copied | Unlicense | 2026-10-09 |
 | `project-templates/video/.claude/skills/auto-editor-effects` | https://github.com/WyattBlue/auto-editor | `692cbbee` | `skills/auto-editor-effects` | copied | Unlicense | 2026-11-11 |
@@ -1221,142 +1254,175 @@ _Last generated: 2026-12-24_
 - `project-templates/phaser/.claude/skills/actions-and-utilities` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/actions-and-utilities` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/actions-and-utilities` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/actions-and-utilities` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/animations` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/animations` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/animations` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/animations` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/animations` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/animations` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/audio-and-sound` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/audio-and-sound` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/audio-and-sound` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/audio-and-sound` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/audio-and-sound` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/audio-and-sound` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/cameras` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/cameras` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/cameras` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/cameras` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/cameras` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/cameras` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/curves-and-paths` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/curves-and-paths` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/curves-and-paths` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/curves-and-paths` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/curves-and-paths` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/curves-and-paths` (copied @ `f23171b8`, MIT)
+- `project-templates/phaser/.claude/skills/custom-rendering` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/data-manager` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/data-manager` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/data-manager` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/data-manager` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/data-manager` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/data-manager` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/events-system` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/events-system` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/events-system` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/events-system` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/events-system` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/events-system` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/filters-and-postfx` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/filters-and-postfx` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/filters-and-postfx` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/filters-and-postfx` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/filters-and-postfx` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/filters-and-postfx` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/game-object-components` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/game-object-components` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/game-object-components` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/game-object-components` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/game-object-components` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/game-object-components` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/game-setup-and-config` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/game-setup-and-config` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/game-setup-and-config` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/game-setup-and-config` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/game-setup-and-config` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/game-setup-and-config` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/geometry-and-math` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/geometry-and-math` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/geometry-and-math` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/geometry-and-math` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/geometry-and-math` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/geometry-and-math` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/graphics-and-shapes` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/graphics-and-shapes` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/graphics-and-shapes` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/graphics-and-shapes` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/graphics-and-shapes` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/graphics-and-shapes` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/groups-and-containers` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/groups-and-containers` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/groups-and-containers` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/groups-and-containers` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/groups-and-containers` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/groups-and-containers` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/input-keyboard-mouse-touch` (copied @ `f23171b8`, MIT)
+- `project-templates/phaser/.claude/skills/lighting` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/loading-assets` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/loading-assets` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/loading-assets` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/loading-assets` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/loading-assets` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/loading-assets` (copied @ `f23171b8`, MIT)
+- `project-templates/phaser/.claude/skills/masks-and-stencils` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/particles` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/particles` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/particles` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/particles` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/particles` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/particles` (copied @ `f23171b8`, MIT)
+- `project-templates/phaser/.claude/skills/phaser4-core` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/physics-arcade` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/physics-arcade` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/physics-arcade` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/physics-arcade` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/physics-arcade` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/physics-arcade` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/physics-matter` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/physics-matter` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/physics-matter` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/physics-matter` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/physics-matter` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/physics-matter` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/render-textures` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/render-textures` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/render-textures` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/render-textures` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/render-textures` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/render-textures` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/scale-and-responsive` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/scale-and-responsive` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/scale-and-responsive` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/scale-and-responsive` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/scale-and-responsive` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/scale-and-responsive` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/scenes` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/scenes` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/scenes` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/scenes` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/scenes` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/scenes` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/sprites-and-images` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/sprites-and-images` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/sprites-and-images` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/sprites-and-images` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/sprites-and-images` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/sprites-and-images` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/text-and-bitmaptext` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/text-and-bitmaptext` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/text-and-bitmaptext` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/text-and-bitmaptext` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/text-and-bitmaptext` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/text-and-bitmaptext` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/tilemaps` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/tilemaps` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/tilemaps` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/tilemaps` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/tilemaps` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/tilemaps` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/time-and-timers` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/time-and-timers` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/time-and-timers` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/time-and-timers` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/time-and-timers` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/time-and-timers` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/tweens` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/tweens` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/tweens` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/tweens` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/tweens` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/tweens` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/v3-to-v4-migration` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/v3-to-v4-migration` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/v3-to-v4-migration` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/v3-to-v4-migration` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/v3-to-v4-migration` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/v3-to-v4-migration` (copied @ `f23171b8`, MIT)
 - `project-templates/phaser/.claude/skills/v4-new-features` (copied @ `7304c64e`, MIT)
 - `project-templates/phaser/.claude/skills/v4-new-features` (copied @ `3d6ad031`, MIT)
 - `project-templates/phaser/.claude/skills/v4-new-features` (copied @ `9e67ded9`, MIT)
 - `project-templates/phaser/.claude/skills/v4-new-features` (copied @ `41be1e46`, MIT)
 - `project-templates/phaser/.claude/skills/v4-new-features` (copied @ `02d8931b`, MIT)
 - `project-templates/phaser/.claude/skills/v4-new-features` (copied @ `0b1f27c2`, MIT)
+- `project-templates/phaser/.claude/skills/v4-new-features` (copied @ `f23171b8`, MIT)
+- `project-templates/phaser/.claude/skills/world3d` (copied @ `f23171b8`, MIT)
 
 ### https://github.com/remotion-dev/claude-code-plugin
 

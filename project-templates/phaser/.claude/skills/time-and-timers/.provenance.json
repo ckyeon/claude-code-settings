@@ -39,6 +39,14 @@
       "license": "MIT",
       "adopted-as": "copied",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/phaserjs/phaser",
+      "commit": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+      "path": "skills/time-and-timers",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-24"
     }
   ]
 }

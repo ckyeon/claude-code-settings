@@ -1,0 +1,13 @@
+{
+  "provenance": [
+    {
+      "source": "https://github.com/phaserjs/phaser",
+      "commit": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+      "path": "skills/masks-and-stencils",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-24",
+      "notes": "New in Phaser 4.3.0. The reworked skills link to it (ADR 0208)."
+    }
+  ]
+}

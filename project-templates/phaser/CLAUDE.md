@@ -16,5 +16,5 @@ Phaser 4 game project. Replace `{{PROJECT_NAME}}` and fill in the sections below
 ## Conventions
 
 - Phaser version: 4.x — see the `v3-to-v4-migration` skill if porting v3 code.
-- Phaser skills are pre-installed under `.claude/skills/` and trigger automatically from their descriptions. No manual invocation needed.
+- Phaser skills are pre-installed under `.claude/skills/`. Before any Phaser work, read the `phaser4-core` skill, then the skills its table names for the task. Don't wait for them to trigger: Claude Code can drop their descriptions from the skill listing.
 - Package manager: npm or pnpm (specify in lockfile).
