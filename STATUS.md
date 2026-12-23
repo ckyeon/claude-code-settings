@@ -9,7 +9,7 @@
 ## 지금 상태
 
 - 2026-12-23에 이 기기에서 `bin/check-integrity`와 `bin/check-machine`에 오류가 없었다.
-- cloud environment의 setup script가 전역 지시문을 cloud 세션에 넣는다. 2026-12-23에 Project의 cloud thread가 세 파일을 모두 읽는 것을 확인했다. 이 environment를 고르지 않은 세션과 Project에는 닿지 않는다.
+- cloud environment의 setup script가 전역 지시문을 cloud 세션에 넣는다. 2026-12-23에 Project의 cloud thread가 세 파일을 모두 읽는 것을 확인했다. 이 environment를 고르지 않은 세션과 Project에는 닿지 않고, 한 번 시험했을 때 Project의 coordinator에도 닿지 않았다.
 - 기본 모델은 Opus 5.6, effort는 `medium`이다. 이 모델의 eval에서 해롭다고 볼 설정은 나오지 않았다.
 - `implicit-state-machines` skill은 초안이고 설치하지 않았다. 비교 시험은 끝났고 description 시험이 남았다.
 - 알려진 버그: `uninstall.sh`는 백업이 디렉터리이면 복원하다 멈춘다.
@@ -32,6 +32,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-23 cloud setup script를 리뷰하고, 기기에서 실행하면 원본을 덮어쓰던 결함을 고침 `d3778c5`
 - 2026-12-23 cloud 세션에서 읽히는 파일을 실험하고, 지시문을 복사하는 script를 만듦 `68c297d`
 - 2026-12-23 `STATUS.md`가 상한을 넘을 때 조건부 할 일을 옮길 곳을 규칙에 정함 `e07fd67`
 - 2026-12-23 Opus 5.6 eval 기준선을 남기고, 설정은 그대로 두기로 함 `371c3c7`
