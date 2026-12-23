@@ -40,6 +40,14 @@
       "license": "MIT",
       "adopted-as": "copied",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/mattpocock/skills",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/pr",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-24"
     }
   ]
 }

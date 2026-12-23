@@ -93,6 +93,15 @@
       "adopted-as": "copied",
       "adopted-at": "2026-12-02",
       "notes": "Local edit at this pin: step 4b (review the ticket drafts in a fresh-context subagent before publishing) sits between steps 4 and 5. Move this item only with bin/re-pin, and follow docs/PROVENANCE.md, Edge cases, when it reports the local difference (ADR 0100)."
+    },
+    {
+      "source": "https://github.com/mattpocock/skills",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/to-tickets",
+      "license": "MIT",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-24",
+      "notes": "Local edit at this pin: step 4b (review the ticket drafts in a fresh-context subagent before publishing) sits between steps 4 and 5. Move this item only with bin/re-pin, and follow docs/PROVENANCE.md, Edge cases, when it reports the local difference (ADR 0100)."
     }
   ]
 }
