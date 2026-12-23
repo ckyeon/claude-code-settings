@@ -41,6 +41,7 @@ Adopt content from an external repo and record provenance.
   --no-check          Skip the automatic bin/check-integrity run at the end
   --commit-now        Create the suggested git commit automatically. Requires
                       the working tree to be clean apart from this adoption.
+                      Otherwise it refuses before writing anything.
   --allow-duplicate   Suppress the warning when --mode copied targets a plugin
                       that appears already installed via Claude Code's official
                       plugin marketplace.
@@ -208,6 +209,48 @@ PYEOF
 }
 check_duplicate_install
 
+# ----- Refuse --commit-now before anything is written -----
+# A refusal after the copy would leave a recorded adoption behind, and running
+# again would record it twice (ADR 0199).
+check_clean_for_commit() {
+  local expected unexpected
+  # The sidecar sits inside a folder, which --to covers, or beside a file.
+  expected="$TO"$'\n'"$TO.provenance.json"
+  [ "$NO_INDEX" -eq 1 ] || expected="$expected"$'\n'"SOURCES.md"
+
+  unexpected="$(
+    cd "$REPO_ROOT"
+    EXPECTED="$expected" python3 - <<'PYEOF'
+import os, subprocess
+
+expected = [os.path.relpath(os.path.abspath(p)) for p in os.environ["EXPECTED"].splitlines()]
+
+# -z keeps names unquoted, and --untracked-files=all lists each file of a new
+# directory instead of the directory alone.
+status = subprocess.run(["git", "status", "--porcelain", "-z", "--untracked-files=all"],
+                        check=True, stdout=subprocess.PIPE).stdout
+records = iter(os.fsdecode(status).split("\0"))
+for record in records:
+    if not record:
+        continue
+    paths = [record[3:]]
+    if "R" in record[:2] or "C" in record[:2]:
+        paths.append(next(records))  # the old name follows as its own field
+    for path in paths:
+        if not any(path == e or path.startswith(e + "/") for e in expected):
+            print(path)
+PYEOF
+  )"
+
+  [ -n "$unexpected" ] || return 0
+  echo "ERROR: --commit-now refused; working tree has unrelated changes:" >&2
+  echo "$unexpected" | sed 's/^/  /' >&2
+  echo "" >&2
+  echo "Nothing was adopted. Commit or stash those separately, then run this again." >&2
+  exit 1
+}
+[ "$COMMIT_NOW" -eq 0 ] || check_clean_for_commit
+
 # ----- Clone once, warn about structure, copy, record (lib/adoption.py) -----
 RESULT_FILE="$(mktemp)"
 trap 'rm -f "$RESULT_FILE"' EXIT
@@ -351,55 +394,6 @@ COMMIT_TITLE="Adopt $DEST_NAME from ${REPO_SLUG}@${SHORT_SHA}"
 
 # ----- Either commit, or print suggestion -----
 if [ "$COMMIT_NOW" -eq 1 ]; then
-  # Verify working tree has no unrelated dirty files
-  if [ "$NO_INDEX" -eq 0 ]; then
-    EXPECTED_PATHS="$TO"$'\n'"$SIDECAR"$'\n'"SOURCES.md"
-  else
-    EXPECTED_PATHS="$TO"$'\n'"$SIDECAR"
-  fi
-
-  UNEXPECTED="$(
-    cd "$REPO_ROOT"
-    DIRTY="$(git status --porcelain)" \
-    EXPECTED="$EXPECTED_PATHS" \
-    python3 - <<'PYEOF'
-import os, sys
-
-# Normalize each expected path to its repo-relative form.
-expected = set()
-for p in os.environ.get("EXPECTED", "").splitlines():
-    p = p.strip()
-    if not p:
-        continue
-    expected.add(os.path.relpath(os.path.abspath(p), os.getcwd()))
-
-unexpected = []
-for line in os.environ.get("DIRTY", "").splitlines():
-    # Porcelain v1: 'XY <path>' or 'XY <old> -> <new>' for renames.
-    if len(line) < 4:
-        continue
-    rest = line[3:]
-    if " -> " in rest:
-        rest = rest.split(" -> ", 1)[1]
-    path = rest.strip()
-    matched = any(path == e or path.startswith(e.rstrip("/") + "/") for e in expected)
-    if not matched:
-        unexpected.append(path)
-
-for p in unexpected:
-    print(p)
-PYEOF
-  )"
-
-  if [ -n "$UNEXPECTED" ]; then
-    echo "" >&2
-    echo "ERROR: --commit-now refused; working tree has unrelated changes:" >&2
-    echo "$UNEXPECTED" | sed 's/^/  /' >&2
-    echo "" >&2
-    echo "Commit or stash those separately, then re-run with --commit-now." >&2
-    exit 1
-  fi
-
   cd "$REPO_ROOT"
   git add "$TO" "$SIDECAR"
   [ "$NO_INDEX" -eq 0 ] && git add SOURCES.md

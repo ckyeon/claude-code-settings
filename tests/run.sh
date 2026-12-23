@@ -118,6 +118,46 @@ out="$(adopt "$C3" skills/eng/r user/shared/plugins/gone inspired-by)"
 has "inspired-by re-pin warns when the path vanished upstream" "$out" "does not exist upstream"
 rm -rf "$REPO/user/shared/plugins"
 
+echo "bin/adopt --commit-now"
+
+# A repo of its own, because the sandbox repo has no commits.
+NOW="$TMP/commit-now"
+mkdir -p "$NOW"
+cp -R "$ROOT/bin" "$ROOT/lib" "$NOW/"
+git_clean -C "$NOW" init -q -b main
+git_clean -C "$NOW" add -A
+git_clean -C "$NOW" commit -q -m base
+adopt_now() { # adopt_now <dest> <mode>
+  (cd "$NOW" && HOME="$TMP/home" GIT_CONFIG_NOSYSTEM=1 TMPDIR="$TMP/tmp" \
+    GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.invalid \
+    GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.invalid \
+    bin/adopt --from "$SRC" --commit "$C1" --path skills/eng/a --to "$1" \
+    --mode "$2" --license MIT --no-check --commit-now) 2>&1
+}
+now_status() { git_clean -C "$NOW" status --porcelain --untracked-files=all; }
+
+printf 'x\n' > "$NOW/stray"
+out="$(adopt_now user/shared/skills/a copied)"; rc=$?
+eq "an unrelated change is refused" "$rc" "1"
+has "the unrelated file is named" "$out" "  stray"
+eq "a refusal writes nothing" "$(now_status)" "?? stray"
+rm "$NOW/stray"
+out="$(adopt_now user/shared/skills/a copied)"; rc=$?
+eq "running again commits, in a folder that is all new" "$rc" "0"
+eq "the retry leaves one sidecar entry" "$(sidecar_entries "$NOW/user/shared/skills/a/.provenance.json" 2>&1)" "1"
+has "the commit carries the trailers" "$(git_clean -C "$NOW" log -1 --format=%B)" "Source-Commit: $C1"
+eq "the commit leaves the tree clean" "$(now_status)" ""
+
+mkdir -p "$NOW/docs"
+printf 'mine\n' > "$NOW/docs/한글 이름.md"
+out="$(adopt_now "docs/한글 이름.md" inspired-by)"; rc=$?
+eq "a file name git would quote is not unrelated" "$rc" "0"
+eq "its sidecar is committed too" "$(now_status)" ""
+git_clean -C "$NOW" mv "docs/한글 이름.md" docs/moved.md
+out="$(adopt_now docs/moved.md inspired-by)"; rc=$?
+eq "a rename from outside the item is refused" "$rc" "1"
+has "the old name is listed" "$out" "  docs/한글 이름.md"
+
 echo "bin/check-updates (after re-pin)"
 
 adopt "$C3" skills/eng/z user/shared/skills/z >/dev/null
