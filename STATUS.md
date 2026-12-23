@@ -24,6 +24,7 @@
 - cloud 세션에 지시문을 넣는 방법을 정할 실험이 남았다. 확인할 것 네 가지는 ADR 0189에 있다.
 - `implicit-state-machines`의 description 시험이 남았다. 절차는 이 기기의 `.eval-work/implicit-state-machines/NEXT.md`에 있다.
 - 알려진 버그 네 개의 수정이 남았다.
+- claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - `code-review` skill이 파일 수십 개짜리 diff에서 파일을 건너뛰거나 줄 위치를 틀리면: open-code-review와의 비교 시험이 남았다. 방법은 ADR 0191에 있다.
 
 ## 정한 것
