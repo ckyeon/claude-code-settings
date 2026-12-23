@@ -25,6 +25,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-24 `install.sh`가 기기별 설정 문서를 안내하고, template 복사 규칙을 `--help`로 옮김 `949cd81`
 - 2026-12-24 README를 줄이고 관리 범위와 기기별 설정을 `docs/`로 옮김 `caf9fb4`
 - 2026-12-24 video template의 `auto-editor` skill 5개의 pin을 옮겨 upstream 변경 검토를 마침 `8a2ab55`
 - 2026-12-24 Phaser template의 skill 28개를 4.3.0에 맞추고 새 skill 5개를 들임 `867be17`
@@ -34,7 +35,6 @@
 - 2026-12-24 user scope skill의 참고 파일을 묻지 않고 읽게 허용함 `fe79806`
 - 2026-12-24 `implicit-state-machines` skill을 리뷰해 고치고 2단계를 시험함 `f8a8642`
 - 2026-12-24 `implicit-state-machines` skill을 시험하고 설치함 `cef70e2`
-- 2026-12-24 `bin/apply-template`이 도중에 실패하면 복사한 것을 되돌리게 고침 `1e0fbca`
 
 ## 자세한 문서
 
