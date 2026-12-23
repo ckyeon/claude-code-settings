@@ -14,7 +14,7 @@
 
 ## 다음 할 일
 
-- 2026-12-24에 `bin/check-updates --deep`으로 찾은 upstream 변경 가운데 Next.js, phaser, video template에 쓰는 출처 5곳의 검토가 남았다.
+- 2026-12-24에 `bin/check-updates --deep`으로 찾은 upstream 변경 가운데 phaser, video template에 쓰는 출처 2곳의 검토가 남았다.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - `code-review` skill이 파일 수십 개짜리 diff에서 파일을 건너뛰거나 줄 위치를 틀리면: open-code-review와의 비교 시험이 남았다. 방법은 ADR 0191에 있다.
@@ -26,6 +26,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-24 Next.js template skill 17개의 pin을 옮김 `ac0c932`
 - 2026-12-24 전역 MCP server 4개와 plugin 8개의 pin을 옮김 `ea1fe2f`
 - 2026-12-24 `mattpocock/skills`에서 들인 27개를 새 commit으로 옮김 `47fe7fb`
 - 2026-12-24 user scope skill의 참고 파일을 묻지 않고 읽게 허용함 `fe79806`
@@ -35,7 +36,6 @@
 - 2026-12-23 `bin/re-pin`이 같은 항목을 한 번만 처리하게 고침 `b32aa79`
 - 2026-12-23 `bin/adopt --commit-now`가 파일을 쓰기 전에 거부하게 고침 `b327978`
 - 2026-12-23 `uninstall.sh`가 디렉터리 백업을 복원하고, 가장 나중에 만든 백업을 고르게 고침 `6956569`
-- 2026-12-23 cloud setup script를 리뷰하고, 기기에서 실행하면 원본을 덮어쓰던 결함을 고침 `d3778c5`
 
 ## 자세한 문서
 
