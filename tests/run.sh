@@ -547,6 +547,7 @@ has "a missing owned path is named" "$out" "~/.claude/settings.json is missing"
 out="$(run ./install.sh)"
 has "install.sh prints the command for a declared plugin" "$out" "  /plugin install good@market"
 has "install.sh lists a declared MCP server" "$out" "  - srv"
+has "install.sh points to the per-machine setup" "$out" "docs/machine-setup.md"
 out="$(run bin/check-machine)"; rc=$?
 lacks "install.sh links every owned path" "$out" "is missing"
 eq "missing plugins and MCP servers still exit 1" "$rc" "1"
@@ -839,6 +840,7 @@ rm -r "$T/broken"
 out="$("$TMP/skill/apply-template" _base "$TMP/projects/site" 2>&1)"; rc=$?
 eq "the base template is not a kind" "$rc" "2"
 has "the kinds are listed" "$out" "choose one of: t, web"
+has "--help gives the copy rules" "$("$TMP/skill/apply-template" --help)" "What it copies:"
 
 # ----- bin/suggest-setting ---------------------------------------------------
 echo "bin/suggest-setting"

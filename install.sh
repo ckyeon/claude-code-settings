@@ -61,6 +61,7 @@ fi
 PYTHONDONTWRITEBYTECODE=1 python3 "$REPO_ROOT/lib/declarations.py" install-hints "$REPO_ROOT"
 
 echo ""
+echo "Some tools are set up by hand on each machine: see docs/machine-setup.md."
 echo "Secrets are entered by hand: see docs/SECRETS.md."
 echo "When all of the above is done, run bin/check-machine. No errors means this"
 echo "machine matches what the repo owns and declares."

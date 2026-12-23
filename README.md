@@ -49,7 +49,7 @@ claude plugin install <plugin>@<marketplace> --scope project   # for each plugin
 
 Then fill in the sections of the new `CLAUDE.md` and commit `CLAUDE.md`, `.claude`, and `.gitignore`.
 
-The command copies `project-templates/_base` and then the kind's template over it, so the kind's `CLAUDE.md` replaces the base one. It fills in the project name, adds missing lines to `.gitignore`, and imports `AGENTS.md` into `CLAUDE.md` when the project has one. If a file it would write already exists, or a directory on the way is a symlink, it copies nothing and lists the paths.
+The command copies nothing if a file it would write already exists. `bin/apply-template --help` has the full copy rules.
 
 ## Uninstall
 

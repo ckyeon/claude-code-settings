@@ -28,6 +28,22 @@ SNIPPET = ".gitignore.snippet"
 NOT_COPIED = {".provenance.json", SNIPPET}
 PLACEHOLDER = "{{PROJECT_NAME}}"
 TODAY = "{{TODAY}}"
+RULES = """\
+What it copies:
+  - project-templates/_base goes in first, then the kind's template over it. A
+    file both have, such as CLAUDE.md, is the kind's file, not a merge.
+  - .provenance.json sidecars stay in the settings repo.
+  - .gitignore gets the kind's .gitignore.snippet, or the base one, without
+    the lines it already has.
+  - {{PROJECT_NAME}} in CLAUDE.md becomes the project's name, and {{TODAY}} in
+    STATUS.md becomes today's date.
+  - CLAUDE.md starts with @AGENTS.md when the project has an AGENTS.md.
+
+If a file it would write already exists, or a directory on the way is a
+symlink, it copies nothing and lists the paths.
+
+Exit: 0 applied, 1 nothing copied (a conflict, or a failure that was undone),
+2 usage error, 3 failed partway and some paths are left."""
 
 
 def kinds() -> list[str]:
@@ -143,8 +159,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(
         prog="apply-template",
         description="Copy a project template from this repo into a project directory.",
-        epilog="Exit: 0 applied, 1 nothing copied (a conflict, or a failure that was undone), 2 usage error, "
-               "3 failed partway and some paths are left.")
+        epilog=RULES, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("kind", help="one of: " + ", ".join(kinds()))
     ap.add_argument("dir", nargs="?", default=".", help="project directory (default: current directory)")
     ap.add_argument("--name", help="replaces %s in CLAUDE.md (default: the directory's name)" % PLACEHOLDER)
