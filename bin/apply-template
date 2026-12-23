@@ -7,7 +7,8 @@ and `.gitignore.snippet` is appended to `.gitignore` instead of being copied.
 `{{TODAY}}` in `STATUS.md` becomes the date the template is applied (ADR 0179).
 
 Nothing is copied when any file the template would write already exists, or
-when a directory on the way to one is a symlink. The skill
+when a directory on the way to one is a symlink. A run that fails partway
+removes what it wrote (ADR 0201). The skill
 `apply-project-template` reaches this script through a symlink in its folder,
 so the repo is found from this file's resolved path, not from `$0`.
 """
@@ -78,11 +79,72 @@ def append_gitignore(target: Path, snippet: Path) -> int:
     return len(new)
 
 
+def apply(target: Path, kind: str, files: dict[str, Path], name: str, created: list[Path]) -> tuple[int, list[str]]:
+    """Write the template. Each new path goes into `created` before it is made, so `undo` sees partial work.
+
+    Returns the number of `.gitignore` lines added and the plugins to install.
+    """
+    for rel, src in files.items():
+        dest = target / rel
+        for parent in reversed(list(dest.relative_to(target).parents)[:-1]):
+            if not (target / parent).is_dir():
+                created.append(target / parent)
+                (target / parent).mkdir()
+        created.append(dest)
+        shutil.copy(src, dest)
+
+    claude_md = target / "CLAUDE.md"
+    if claude_md.exists():
+        text = claude_md.read_text().replace(PLACEHOLDER, name)
+        if os.path.lexists(target / "AGENTS.md"):
+            text = "@AGENTS.md\n\n" + text
+        claude_md.write_text(text)
+
+    status = target / "STATUS.md"
+    if "STATUS.md" in files:
+        text = status.read_text(encoding="utf-8").replace(TODAY, datetime.date.today().isoformat())
+        status.write_text(text, encoding="utf-8")
+
+    snippet = TEMPLATES / kind / SNIPPET
+    added = append_gitignore(target, snippet if snippet.exists() else TEMPLATES / "_base" / SNIPPET)
+
+    settings = target / ".claude" / "settings.json"
+    plugins = [k for k, on in json.loads(settings.read_text()).get("enabledPlugins", {}).items() if on] \
+        if settings.exists() else []
+    return added, plugins
+
+
+def undo(created: list[Path], gitignore: Path, before: bytes | None) -> list[str]:
+    """Remove what `apply` made and restore `.gitignore`. Returns what could not be undone.
+
+    A directory is removed only when empty, so a file something else put there survives.
+    """
+    left = []
+    for path in reversed(created):
+        try:
+            if path.is_dir() and not path.is_symlink():
+                path.rmdir()
+            elif os.path.lexists(path):
+                path.unlink()
+        except OSError as e:
+            left.append("%s (%s)" % (path, e.strerror))
+    try:
+        if before is None:
+            if gitignore.is_file():
+                gitignore.unlink()
+        elif gitignore.read_bytes() != before:
+            gitignore.write_bytes(before)
+    except OSError as e:
+        left.append("%s (%s)" % (gitignore, e.strerror))
+    return left
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         prog="apply-template",
         description="Copy a project template from this repo into a project directory.",
-        epilog="Exit: 0 applied, 1 nothing copied because of a conflict, 2 usage error.")
+        epilog="Exit: 0 applied, 1 nothing copied (a conflict, or a failure that was undone), 2 usage error, "
+               "3 failed partway and some paths are left.")
     ap.add_argument("kind", help="one of: " + ", ".join(kinds()))
     ap.add_argument("dir", nargs="?", default=".", help="project directory (default: current directory)")
     ap.add_argument("--name", help="replaces %s in CLAUDE.md (default: the directory's name)" % PLACEHOLDER)
@@ -102,31 +164,25 @@ def main() -> int:
             print("  " + line, file=sys.stderr)
         return 1
 
-    for rel, src in files.items():
-        dest = target / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(src, dest)
-
-    claude_md = target / "CLAUDE.md"
-    if claude_md.exists():
-        text = claude_md.read_text().replace(PLACEHOLDER, args.name or target.resolve().name)
-        if os.path.lexists(target / "AGENTS.md"):
-            text = "@AGENTS.md\n\n" + text
-        claude_md.write_text(text)
-
-    status = target / "STATUS.md"
-    if "STATUS.md" in files:
-        text = status.read_text(encoding="utf-8").replace(TODAY, datetime.date.today().isoformat())
-        status.write_text(text, encoding="utf-8")
-
-    snippet = TEMPLATES / args.kind / SNIPPET
-    added = append_gitignore(target, snippet if snippet.exists() else TEMPLATES / "_base" / SNIPPET)
+    created: list[Path] = []
+    gitignore = (target / ".gitignore").resolve()
+    before = None
+    try:
+        before = gitignore.read_bytes() if gitignore.exists() else None
+        added, plugins = apply(target, args.kind, files, args.name or target.resolve().name, created)
+    except (Exception, KeyboardInterrupt) as e:
+        print("Failed: %s: %s" % (type(e).__name__, e), file=sys.stderr)
+        left = undo(created, gitignore, before)
+        if left:
+            print("Could not undo everything. These paths are left:", file=sys.stderr)
+            for line in left:
+                print("  " + line, file=sys.stderr)
+            return 3
+        print("Nothing copied. What this run had written is removed.", file=sys.stderr)
+        return 1
 
     print("Applied the %s template to %s: %d files, %d .gitignore lines."
           % (args.kind, target.resolve(), len(files), added))
-    settings = target / ".claude" / "settings.json"
-    plugins = [k for k, on in json.loads(settings.read_text()).get("enabledPlugins", {}).items() if on] \
-        if settings.exists() else []
     if plugins:
         print("Install these plugins at project scope: " + ", ".join(plugins))
     return 0

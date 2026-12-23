@@ -792,6 +792,54 @@ eq "a symlink on the way stops the copy with exit 1" "$rc" "1"
 has "the symlink is named" "$out" ".claude/skills is a symlink"
 eq "nothing is written through the symlink" "$(ls -A "$TMP/elsewhere-skills" | wc -l | tr -d ' ')" "0"
 
+# A failure partway is undone (ADR 0201).
+P="$TMP/projects/readonly"
+mkdir -p "$P/.claude/skills"
+printf 'mine\n' > "$P/.claude/mine"
+chmod 555 "$P/.claude/skills"
+out="$("$TMP/skill/apply-template" web "$P" 2>&1)"; rc=$?
+chmod 755 "$P/.claude/skills"
+eq "a failed copy that was undone exits 1" "$rc" "1"
+has "the reason for the failure is printed" "$out" "PermissionError"
+eq "only what was there before is left" "$(cd "$P" && find . | sort | tr '\n' ' ')" ". ./.claude ./.claude/mine ./.claude/skills "
+"$TMP/skill/apply-template" web "$P" >/dev/null 2>&1; rc=$?
+eq "after the cause is fixed, the same command applies" "$rc" "0"
+
+# Broken settings fail in the last step, after .gitignore is written.
+mkdir -p "$T/broken/.claude"
+printf '{\n' > "$T/broken/.claude/settings.json"
+P="$TMP/projects/late"
+mkdir -p "$P"
+printf 'mine' > "$P/.gitignore"
+"$TMP/skill/apply-template" broken "$P" >/dev/null 2>&1; rc=$?
+eq "a failure in the last step exits 1" "$rc" "1"
+eq "an existing .gitignore is restored" "$(cat "$P/.gitignore")" "mine"
+eq "nothing else is left after a late failure" "$(ls -A "$P")" ".gitignore"
+P="$TMP/projects/late-new"
+mkdir -p "$P"
+"$TMP/skill/apply-template" broken "$P" >/dev/null 2>&1
+eq "a .gitignore the run created is removed" "$(ls -A "$P" | wc -l | tr -d ' ')" "0"
+out="$(python3 - "$REPO/bin/apply-template" "$P" 2>&1 <<'PY'
+import importlib.machinery, importlib.util, pathlib, sys
+sys.dont_write_bytecode = True
+loader = importlib.machinery.SourceFileLoader("apply_template", sys.argv[1])
+mod = importlib.util.module_from_spec(importlib.util.spec_from_loader("apply_template", loader))
+loader.exec_module(mod)
+real = pathlib.Path.unlink
+def unlink(self, *a, **k):
+    if self.name == "STATUS.md":
+        raise PermissionError(13, "Permission denied")
+    return real(self, *a, **k)
+pathlib.Path.unlink = unlink
+sys.argv = ["apply-template", "broken", sys.argv[2]]
+sys.exit(mod.main())
+PY
+)"; rc=$?
+eq "an undo that fails exits 3" "$rc" "3"
+has "the path left behind is named" "$out" "STATUS.md (Permission denied)"
+eq "the rest is still undone" "$(ls -A "$P")" "STATUS.md"
+rm -r "$T/broken"
+
 out="$("$TMP/skill/apply-template" _base "$TMP/projects/site" 2>&1)"; rc=$?
 eq "the base template is not a kind" "$rc" "2"
 has "the kinds are listed" "$out" "choose one of: t, web"
