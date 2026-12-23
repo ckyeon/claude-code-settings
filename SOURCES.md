@@ -331,26 +331,31 @@ _Last generated: 2026-12-24_
 | `project-templates/video/.claude/skills/auto-editor-effects` | https://github.com/WyattBlue/auto-editor | `692cbbee` | `skills/auto-editor-effects` | copied | Unlicense | 2026-11-11 |
 | `project-templates/video/.claude/skills/auto-editor-effects` | https://github.com/WyattBlue/auto-editor | `980a2e6c` | `skills/auto-editor-effects` | copied | Unlicense | 2026-11-25 |
 | `project-templates/video/.claude/skills/auto-editor-effects` | https://github.com/WyattBlue/auto-editor | `ed80cb27` | `skills/auto-editor-effects` | copied | Unlicense | 2026-12-02 |
+| `project-templates/video/.claude/skills/auto-editor-effects` | https://github.com/WyattBlue/auto-editor | `bea88b27` | `skills/auto-editor-effects` | copied | Unlicense | 2026-12-24 |
 | `project-templates/video/.claude/skills/auto-editor-export` | https://github.com/WyattBlue/auto-editor | `77962221` | `skills/auto-editor-export` | copied | Unlicense | 2026-09-27 |
 | `project-templates/video/.claude/skills/auto-editor-export` | https://github.com/WyattBlue/auto-editor | `5ab59aba` | `skills/auto-editor-export` | copied | Unlicense | 2026-10-09 |
 | `project-templates/video/.claude/skills/auto-editor-export` | https://github.com/WyattBlue/auto-editor | `44bf4ec3` | `skills/auto-editor-export` | copied | Unlicense | 2026-10-15 |
 | `project-templates/video/.claude/skills/auto-editor-export` | https://github.com/WyattBlue/auto-editor | `008228ed` | `skills/auto-editor-export` | copied | Unlicense | 2026-10-29 |
 | `project-templates/video/.claude/skills/auto-editor-export` | https://github.com/WyattBlue/auto-editor | `980a2e6c` | `skills/auto-editor-export` | copied | Unlicense | 2026-11-25 |
 | `project-templates/video/.claude/skills/auto-editor-export` | https://github.com/WyattBlue/auto-editor | `ed80cb27` | `skills/auto-editor-export` | copied | Unlicense | 2026-12-02 |
+| `project-templates/video/.claude/skills/auto-editor-export` | https://github.com/WyattBlue/auto-editor | `bea88b27` | `skills/auto-editor-export` | copied | Unlicense | 2026-12-24 |
 | `project-templates/video/.claude/skills/auto-editor-transcribe` | https://github.com/WyattBlue/auto-editor | `77962221` | `skills/auto-editor-transcribe` | copied | Unlicense | 2026-09-27 |
 | `project-templates/video/.claude/skills/auto-editor-transcribe` | https://github.com/WyattBlue/auto-editor | `5ab59aba` | `skills/auto-editor-transcribe` | copied | Unlicense | 2026-10-09 |
 | `project-templates/video/.claude/skills/auto-editor-transcribe` | https://github.com/WyattBlue/auto-editor | `44bf4ec3` | `skills/auto-editor-transcribe` | copied | Unlicense | 2026-10-15 |
 | `project-templates/video/.claude/skills/auto-editor-transcribe` | https://github.com/WyattBlue/auto-editor | `008228ed` | `skills/auto-editor-transcribe` | copied | Unlicense | 2026-10-29 |
 | `project-templates/video/.claude/skills/auto-editor-transcribe` | https://github.com/WyattBlue/auto-editor | `6825c481` | `skills/auto-editor-transcribe` | copied | Unlicense | 2026-11-11 |
 | `project-templates/video/.claude/skills/auto-editor-transcribe` | https://github.com/WyattBlue/auto-editor | `ed80cb27` | `skills/auto-editor-transcribe` | copied | Unlicense | 2026-12-02 |
+| `project-templates/video/.claude/skills/auto-editor-transcribe` | https://github.com/WyattBlue/auto-editor | `bea88b27` | `skills/auto-editor-transcribe` | copied | Unlicense | 2026-12-24 |
 | `project-templates/video/.claude/skills/auto-editor-transitions` | https://github.com/WyattBlue/auto-editor | `980a2e6c` | `skills/auto-editor-transitions` | copied | Unlicense | 2026-11-25 |
 | `project-templates/video/.claude/skills/auto-editor-transitions` | https://github.com/WyattBlue/auto-editor | `ed80cb27` | `skills/auto-editor-transitions` | copied | Unlicense | 2026-12-02 |
+| `project-templates/video/.claude/skills/auto-editor-transitions` | https://github.com/WyattBlue/auto-editor | `bea88b27` | `skills/auto-editor-transitions` | copied | Unlicense | 2026-12-24 |
 | `project-templates/video/.claude/skills/auto-editor` | https://github.com/WyattBlue/auto-editor | `77962221` | `skills/auto-editor` | copied | Unlicense | 2026-09-27 |
 | `project-templates/video/.claude/skills/auto-editor` | https://github.com/WyattBlue/auto-editor | `5ab59aba` | `skills/auto-editor` | copied | Unlicense | 2026-10-09 |
 | `project-templates/video/.claude/skills/auto-editor` | https://github.com/WyattBlue/auto-editor | `44bf4ec3` | `skills/auto-editor` | copied | Unlicense | 2026-10-15 |
 | `project-templates/video/.claude/skills/auto-editor` | https://github.com/WyattBlue/auto-editor | `008228ed` | `skills/auto-editor` | copied | Unlicense | 2026-10-29 |
 | `project-templates/video/.claude/skills/auto-editor` | https://github.com/WyattBlue/auto-editor | `980a2e6c` | `skills/auto-editor` | copied | Unlicense | 2026-11-25 |
 | `project-templates/video/.claude/skills/auto-editor` | https://github.com/WyattBlue/auto-editor | `ed80cb27` | `skills/auto-editor` | copied | Unlicense | 2026-12-02 |
+| `project-templates/video/.claude/skills/auto-editor` | https://github.com/WyattBlue/auto-editor | `bea88b27` | `skills/auto-editor` | copied | Unlicense | 2026-12-24 |
 | `project-templates/video/.claude/skills/edit-by-transcript` | https://github.com/browser-use/video-use | `b8770638` | `.` | inspired-by | MIT | 2026-09-27 |
 | `project-templates/video/.claude/skills/edit-by-transcript` | https://github.com/browser-use/video-use | `43cfc566` | `.` | inspired-by | MIT | 2026-10-09 |
 | `user/shared/CLAUDE.md` | https://github.com/multica-ai/andrej-karpathy-skills.git | `2c606141` | `CLAUDE.md` | copied | MIT | 2026-05-21 |
@@ -794,25 +799,30 @@ _Last generated: 2026-12-24_
 - `project-templates/video/.claude/skills/auto-editor` (copied @ `008228ed`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor` (copied @ `980a2e6c`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor` (copied @ `ed80cb27`, Unlicense)
+- `project-templates/video/.claude/skills/auto-editor` (copied @ `bea88b27`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-effects` (copied @ `77962221`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-effects` (copied @ `5ab59aba`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-effects` (copied @ `692cbbee`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-effects` (copied @ `980a2e6c`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-effects` (copied @ `ed80cb27`, Unlicense)
+- `project-templates/video/.claude/skills/auto-editor-effects` (copied @ `bea88b27`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-export` (copied @ `77962221`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-export` (copied @ `5ab59aba`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-export` (copied @ `44bf4ec3`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-export` (copied @ `008228ed`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-export` (copied @ `980a2e6c`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-export` (copied @ `ed80cb27`, Unlicense)
+- `project-templates/video/.claude/skills/auto-editor-export` (copied @ `bea88b27`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-transcribe` (copied @ `77962221`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-transcribe` (copied @ `5ab59aba`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-transcribe` (copied @ `44bf4ec3`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-transcribe` (copied @ `008228ed`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-transcribe` (copied @ `6825c481`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-transcribe` (copied @ `ed80cb27`, Unlicense)
+- `project-templates/video/.claude/skills/auto-editor-transcribe` (copied @ `bea88b27`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-transitions` (copied @ `980a2e6c`, Unlicense)
 - `project-templates/video/.claude/skills/auto-editor-transitions` (copied @ `ed80cb27`, Unlicense)
+- `project-templates/video/.claude/skills/auto-editor-transitions` (copied @ `bea88b27`, Unlicense)
 
 ### https://github.com/anthropics/claude-plugins-official
 

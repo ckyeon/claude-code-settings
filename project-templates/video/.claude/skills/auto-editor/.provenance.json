@@ -48,6 +48,14 @@
       "license": "Unlicense",
       "adopted-as": "copied",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/WyattBlue/auto-editor",
+      "commit": "bea88b27e1408c196db0752a461e7fc57f4c0ead",
+      "path": "skills/auto-editor",
+      "license": "Unlicense",
+      "adopted-as": "copied",
+      "adopted-at": "2026-12-24"
     }
   ]
 }
