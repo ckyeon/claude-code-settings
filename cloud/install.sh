@@ -15,7 +15,7 @@ FILES="CLAUDE.md rules/korean-writing.md rules/status-file.md"
 
 for f in $FILES; do
   if [ -L "$DEST/$f" ] || [ -L "$(dirname "$DEST/$f")" ]; then
-    echo "error: $DEST/$f is linked by ./install.sh. This script is for cloud sessions only." >&2
+    echo "ERROR: $DEST/$f is linked by ./install.sh. This script is for cloud sessions only." >&2
     exit 1
   fi
 done

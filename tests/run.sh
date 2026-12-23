@@ -832,6 +832,27 @@ ln -s "$CLOUD/user/shared/CLAUDE.md" "$TMP/cloud-linked/.claude/CLAUDE.md"
 out="$(HOME="$TMP/cloud-linked" bash "$ROOT/cloud/install.sh" 2>&1)"; rc=$?
 eq "a machine linked by install.sh is refused" "$rc" "1"
 has "the refusal says why" "$out" "for cloud sessions only"
+out="$(cloud_setup "$TMP/cloud-linked" "file://$CLOUD")"; rc=$?
+eq "the setup script refuses a linked machine too" "$rc" "1"
+if cmp -s "$ROOT/user/shared/CLAUDE.md" "$CLOUD/user/shared/CLAUDE.md"; then
+  ok "it leaves the linked source as it was"
+else
+  bad "it leaves the linked source as it was"
+fi
+mkdir -p "$TMP/cloud-rules/.claude"
+ln -s "$CLOUD/user/shared/rules" "$TMP/cloud-rules/.claude/rules"
+HOME="$TMP/cloud-rules" bash "$ROOT/cloud/install.sh" >/dev/null 2>&1; rc=$?
+eq "a linked rules directory is refused" "$rc" "1"
+cloud_setup "$TMP/cloud-rules" "file://$CLOUD" >/dev/null; rc=$?
+eq "the setup script refuses a linked rules directory too" "$rc" "1"
+eq "it writes no notice there" "$(ls "$TMP/cloud-rules/.claude")" "rules"
+
+# The clone works, but a listed file is missing from it.
+git_clean -C "$CLOUD" rm -q user/shared/rules/status-file.md
+git_clean -C "$CLOUD" commit -q -m "drop a rule"
+cloud_setup "$TMP/cloud-partial" "file://$CLOUD" >/dev/null; rc=$?
+eq "a failed copy still exits 0" "$rc" "0"
+has "a failed copy leaves a notice" "$(cat "$TMP/cloud-partial/.claude/CLAUDE.md")" "could not be installed"
 
 # ----- Summary ---------------------------------------------------------------
 echo ""

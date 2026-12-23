@@ -19,8 +19,8 @@ To check, ask a new session which files under `~/.claude/` its instructions came
 
 ## After a change
 
-A change to the copied files needs a push and nothing else. The environment is cached for about two days, so a new session can start with the old files until then. To apply a change at once, edit any character of the setup script in the environment. Paste the script again only when `environment-setup.sh` itself changes.
+A change to the copied files needs a push and nothing else. The environment is cached for about two days, so a new session can start with the old files until then. A failed install is cached the same way. To apply a change or retry at once, edit any character of the setup script in the environment. Paste the script again only when `environment-setup.sh` itself changes.
 
 ## The Project coordinator
 
-In the one test made, the Project coordinator did not see files the setup script wrote. A rule it needs goes in **Project settings > General > Project instructions**, which also reaches every new thread.
+In the one test made, the Project coordinator did not see files the setup script wrote. Whether it had restarted after the environment was picked is unknown. A rule it needs goes in **Project settings > General > Project instructions**, which also reaches every new thread.
