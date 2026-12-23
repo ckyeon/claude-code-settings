@@ -14,7 +14,6 @@
 
 ## 다음 할 일
 
-- 2026-12-24에 `bin/check-updates --deep`으로 찾은 upstream 변경 가운데 phaser, video template에 쓰는 출처 2곳의 검토가 남았다.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - `code-review` skill이 파일 수십 개짜리 diff에서 파일을 건너뛰거나 줄 위치를 틀리면: open-code-review와의 비교 시험이 남았다. 방법은 ADR 0191에 있다.
@@ -26,6 +25,8 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-24 video template의 `auto-editor` skill 5개의 pin을 옮겨 upstream 변경 검토를 마침 `8a2ab55`
+- 2026-12-24 Phaser template의 skill 28개를 4.3.0에 맞추고 새 skill 5개를 들임 `867be17`
 - 2026-12-24 Next.js template skill 17개의 pin을 옮김 `ac0c932`
 - 2026-12-24 전역 MCP server 4개와 plugin 8개의 pin을 옮김 `ea1fe2f`
 - 2026-12-24 `mattpocock/skills`에서 들인 27개를 새 commit으로 옮김 `47fe7fb`
@@ -34,8 +35,6 @@
 - 2026-12-24 `implicit-state-machines` skill을 시험하고 설치함 `cef70e2`
 - 2026-12-24 `bin/apply-template`이 도중에 실패하면 복사한 것을 되돌리게 고침 `1e0fbca`
 - 2026-12-23 `bin/re-pin`이 같은 항목을 한 번만 처리하게 고침 `b32aa79`
-- 2026-12-23 `bin/adopt --commit-now`가 파일을 쓰기 전에 거부하게 고침 `b327978`
-- 2026-12-23 `uninstall.sh`가 디렉터리 백업을 복원하고, 가장 나중에 만든 백업을 고르게 고침 `6956569`
 
 ## 자세한 문서
 
