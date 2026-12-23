@@ -64,7 +64,8 @@ for raw in args.items:
     if rel.startswith(".."):
         print(f"ERROR: {raw} is outside this repo", file=sys.stderr)
         sys.exit(2)
-    locals_.append(rel)
+    if rel not in locals_:  # named twice, it would be recorded twice
+        locals_.append(rel)
 
 print(f"Re-pinning {len(locals_)} item{'' if len(locals_) == 1 else 's'}...")
 try:

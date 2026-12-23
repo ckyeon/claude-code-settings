@@ -195,6 +195,12 @@ has "re-pin reports an item already at its target" "$out" "current  user/shared/
 eq "re-pin appends a sidecar entry without being told the source" "$(sidecar_entries "$REPO/user/shared/skills/b/.provenance.json")" "2"
 has "re-pin ends with one integrity check" "$out" "Integrity check: clean."
 
+adopt "$C1" skills/eng/a user/shared/skills/twice >/dev/null
+out="$(run bin/re-pin user/shared/skills/twice ./user/shared/skills/twice/)"
+has "an item named twice, in two spellings, counts once" "$out" "1 moved, 0 already current"
+eq "it gets one new sidecar entry" "$(sidecar_entries "$REPO/user/shared/skills/twice/.provenance.json")" "2"
+rm -rf "$REPO/user/shared/skills/twice"
+
 adopt "$C2" skills/eng/c user/shared/skills/c >/dev/null
 printf 'edited here\n' >> "$REPO/user/shared/skills/c/SKILL.md"
 out="$(run bin/re-pin user/shared/skills/c)"; rc=$?
