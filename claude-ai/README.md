@@ -10,12 +10,7 @@ A copy does not follow its source. When `user/shared/rules/korean-writing.md` ch
 
 ## Personal instructions
 
-`instructions.md` is the whole text of the account-wide instructions claude.ai applies to every conversation. A person pastes it under Settings > Your Claude > Instructions ("Instructions for Claude" in the older Settings layout), replacing what is there, and pastes it again whenever the file changes. It has two parts:
-
-- "STATUS.md" has claude.ai read a connected project's `STATUS.md` first and leave it to Claude Code (ADR 0176, ADR 0180).
-- "한국어 글쓰기" is a copy of `user/shared/rules/korean-writing.md`, declared in `copies.json` like the `korean-review` copy. It leaves out the project glossary section, which points at a project's own files. It keeps the English and en-dash parts that `korean-review` drops, because claude.ai also writes English.
-
-So a change to `korean-writing.md` means changing both copies, uploading `korean-review`, and pasting `instructions.md` again.
+`instructions.md` is the whole text of the account-wide instructions claude.ai applies to every conversation. A person pastes it under Settings > Your Claude > Instructions ("Instructions for Claude" in the older Settings layout), replacing what is there, and pastes it again whenever the file changes. It has claude.ai read a connected project's `STATUS.md` first and leave it to Claude Code (ADR 0176, ADR 0180). It holds no copy of `korean-writing.md` (ADR 0193).
 
 ## Upload a skill
 
