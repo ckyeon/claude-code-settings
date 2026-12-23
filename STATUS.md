@@ -25,6 +25,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-24 README를 줄이고 관리 범위와 기기별 설정을 `docs/`로 옮김 `caf9fb4`
 - 2026-12-24 video template의 `auto-editor` skill 5개의 pin을 옮겨 upstream 변경 검토를 마침 `8a2ab55`
 - 2026-12-24 Phaser template의 skill 28개를 4.3.0에 맞추고 새 skill 5개를 들임 `867be17`
 - 2026-12-24 Next.js template skill 17개의 pin을 옮김 `ac0c932`
@@ -34,11 +35,12 @@
 - 2026-12-24 `implicit-state-machines` skill을 리뷰해 고치고 2단계를 시험함 `f8a8642`
 - 2026-12-24 `implicit-state-machines` skill을 시험하고 설치함 `cef70e2`
 - 2026-12-24 `bin/apply-template`이 도중에 실패하면 복사한 것을 되돌리게 고침 `1e0fbca`
-- 2026-12-23 `bin/re-pin`이 같은 항목을 한 번만 처리하게 고침 `b32aa79`
 
 ## 자세한 문서
 
-- `README.md`: 설치 방법과 항목별 관리 수준.
+- `README.md`: 설치, 설정 변경, template 사용 방법.
+- `docs/scope.md`: 항목별 관리 수준과 범위 밖 목록.
+- `docs/machine-setup.md`: 기기마다 따로 하는 설정.
 - `cloud/README.md`: cloud 세션에 지시문을 넣는 순서.
 - `docs/adr/`: 모든 결정 기록.
 - `docs/research/`: 결정에 쓴 조사와 출처.
