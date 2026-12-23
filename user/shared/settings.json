@@ -1,5 +1,11 @@
 {
   "model": "opus[1m]",
+  "permissions": {
+    "allow": [
+      "Read(~/.claude/skills/**)",
+      "Read(//**/claude-code-settings/user/shared/skills/**)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
