@@ -670,6 +670,22 @@ else
 fi
 if [ -f "$TMP/home/.claude/notes.txt" ]; then ok "uninstall.sh leaves other files alone"; else bad "uninstall.sh leaves other files alone"; fi
 
+# Directories are backed up too, and the newest backup is the one named last,
+# whatever its modification time.
+UN="$TMP/uninstall-home"
+mkdir -p "$UN/.claude/skills/mine" "$UN/.claude/agents"
+printf 'mine\n' > "$UN/.claude/skills/mine/SKILL.md"
+HOME="$UN" "$REPO/install.sh" >/dev/null 2>&1
+printf 'old\n' > "$UN/.claude/CLAUDE.md.backup-20250101-000000"
+printf 'new\n' > "$UN/.claude/CLAUDE.md.backup-20260101-000000"
+touch -t 202001010000 "$UN/.claude/CLAUDE.md.backup-20260101-000000"
+out="$(HOME="$UN" "$REPO/uninstall.sh" 2>&1)"; rc=$?
+eq "uninstall.sh finishes when a backup is a directory" "$rc" "0"
+has "it counts every backup it restored" "$out" "3 backups restored"
+eq "it restores a directory with its contents" "$(cat "$UN/.claude/skills/mine/SKILL.md" 2>&1)" "mine"
+if [ -d "$UN/.claude/agents" ] && [ ! -L "$UN/.claude/agents" ]; then ok "it restores an empty directory"; else bad "it restores an empty directory"; fi
+eq "it restores the backup made last" "$(cat "$UN/.claude/CLAUDE.md" 2>&1)" "new"
+
 # ----- bin/apply-template ----------------------------------------------------
 echo "bin/apply-template"
 

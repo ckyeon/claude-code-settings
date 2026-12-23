@@ -25,8 +25,12 @@ unlink_one() {
   if [ -L "$target" ] && [[ "$(readlink "$target")" == "$REPO_ROOT/"* ]]; then
     rm "$target"
     removed=$((removed + 1))
-    local latest
-    latest="$(ls -1t "$target".backup-* 2>/dev/null | head -n1 || true)"
+    # install.sh names a backup by the time it made it, so the last name is the
+    # newest. -L also keeps a backup that is a dangling symlink.
+    local latest="" backup
+    for backup in "$target".backup-[0-9]*; do
+      if [ -e "$backup" ] || [ -L "$backup" ]; then latest="$backup"; fi
+    done
     if [ -n "$latest" ]; then
       mv "$latest" "$target"
       restored=$((restored + 1))
