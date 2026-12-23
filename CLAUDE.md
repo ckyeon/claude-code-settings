@@ -31,7 +31,7 @@ The goal is reproduction: a new machine or a cloud session reaches the same Clau
 2. Anything a command creates on the machine is **declared**: record the item together with the command that creates it.
 3. State that Claude Code or the account writes, and every secret value, is **out of scope**.
 
-`README.md` § "Scope" lists every item's level. Update it when an item's level changes. `GLOSSARY.md` defines the terms. This repo covers Claude Code, on a machine and in cloud sessions, plus the claude.ai skills under `claude-ai/skills/`, which sync into Claude Code, and the claude.ai personal instructions in `claude-ai/instructions.md`.
+`docs/scope.md` lists every item's level. Update it when an item's level changes. `GLOSSARY.md` defines the terms. This repo covers Claude Code, on a machine and in cloud sessions, plus the claude.ai skills under `claude-ai/skills/`, which sync into Claude Code, and the claude.ai personal instructions in `claude-ai/instructions.md`.
 
 ## Workflows
 
@@ -90,7 +90,7 @@ Six failure classes it catches:
 - **Skill cross-references** — a `` `/name` ``, a bold `**name**`, or a backticked `` `name` `` written next to the noun "skill", or a quoted or backticked name near the phrase "Skill tool" (`call the Skill tool with "name"`), must resolve to an installed skill (this repo's `user/shared/skills/`, or one vendored in an installed plugin). Errors are high-precision. A second, softer pass warns on other unresolved `` `/token` `` refs. Template skills under `project-templates/*/.claude/skills/` get the cross-reference check only, and may also resolve to skills in the same template.
 - **Provenance sidecars** — valid JSON, non-empty `provenance[]`, required fields present, no top-level keys other than `provenance` and `track`, and a valid `track` value. `"source": "self"` entries are exempt from `commit`, `path`, and `license` (see `docs/PROVENANCE.md` § "Edge cases").
 - **Declarations** — every `user/shared/mcp/<name>/` README holds its `claude mcp add` command, and every `user/shared/plugins/<name>/` README its `plugin install` command. It warns when a declared plugin is enabled in no `settings.json`, or a plugin enabled at user scope has no declaration.
-- **Template kinds** — the kinds listed in the `apply-project-template` skill (description and table) and in `README.md` (the `apply-template` comment and the tree) match the directories under `project-templates/`. Adding a template means adding it to all four.
+- **Template kinds** — the kinds listed in the `apply-project-template` skill (description and table) and in `README.md` (the `apply-template` comment) match the directories under `project-templates/`. Adding a template means adding it to all three.
 - **ADR prose** — from ADR 0116 on, an ADR's prose holds no arrow (`→`, `->`, `=>` and the like) and no semicolon. `user/shared/rules/korean-writing.md` asks for the relation in words. Tables, code, block quotes, and quoted text are exempt.
 - **Declared copies** — `claude-ai/copies.json` names each section that copies a file and where the copy differs, as trimmed or reworded text. With those differences applied, the source must equal the copy. `korean-review` holds the Korean rule this way (ADR 0149).
 
@@ -146,7 +146,9 @@ Process the files in `inbox/` when the user asks:
 
 ## References
 
-- [`README.md`](README.md): install workflow, scope model, OS handling
+- [`README.md`](README.md): what a person reads first. Setup, changing a setting, using a template. Details go in `docs/` (ADR 0210)
+- [`docs/scope.md`](docs/scope.md): every item's level
+- [`docs/machine-setup.md`](docs/machine-setup.md): per-machine setup that `install.sh`, `/plugin install`, and `claude mcp add` do not cover
 - [`docs/PROVENANCE.md`](docs/PROVENANCE.md): provenance schema, conventions, edge cases
 - [`docs/adr/`](docs/adr/): decision records
 - `bin/adopt --help`: adoption CLI reference

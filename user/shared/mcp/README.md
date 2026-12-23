@@ -1,6 +1,6 @@
 # user/shared/mcp/ — declared MCP servers
 
-This directory records which Model Context Protocol (MCP) servers belong to the user-scope setup, **without** copying server source or storing any secrets. The actual server registration lives in `~/.claude.json` (or `~/.claude/mcp.json` on some setups), which is machine-local and out of scope. See the repo `README.md` § "Scope".
+This directory records which Model Context Protocol (MCP) servers belong to the user-scope setup, **without** copying server source or storing any secrets. The actual server registration lives in `~/.claude.json` (or `~/.claude/mcp.json` on some setups), which is machine-local and out of scope. See the repo's `docs/scope.md`.
 
 Mirrors the [`user/shared/plugins/`](../plugins/) pattern: one subdirectory per server, each containing a human-readable `README.md` and an optional `.provenance.json` sidecar when upstream git source exists.
 

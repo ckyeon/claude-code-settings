@@ -254,9 +254,6 @@ def kind_lists():
         text = open(readme, encoding="utf-8").read()
         m = re.search(r"apply-template \S+ +# one of: ([a-z0-9, -]+)", text)
         yield readme, line_of(text, m), "apply-template comment", comma_list(m)
-        m = re.search(r"── project-templates/.*\n((?:[ │]*[├└]── .*\n)+)", text)
-        tree = m and set(re.findall(r"[├└]── ([^/\s]+)/", m.group(1))) - {"_base"}
-        yield readme, line_of(text, m), "tree", tree or None
 
 for path, line, what, names in kind_lists():
     if names is None:
