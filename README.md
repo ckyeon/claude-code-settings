@@ -31,12 +31,16 @@ To pick up later changes on a machine that is already set up, run `git pull && .
 
 ## Change a setting
 
-Edit the files under `user/`. They are symlinked, so a change applies without running `install.sh` again.
+Edit the files under `user/`. They are symlinked, so a change applies without running `install.sh` again. The exceptions are `user/shared/plugins/` and `user/shared/mcp/`, which only declare what to install.
 
 - `user/shared/` holds what is the same on every machine: `CLAUDE.md`, `settings.json`, skills, hooks, rules, and so on.
-- `user/mac/` and `user/linux/` hold the status line scripts and hooks for one OS. `settings.json` refers to these hooks as `~/.claude/hooks/os/<name>`, which leads to the right OS's file.
+- `user/mac/` and `user/linux/` hold the status line scripts and hooks for one OS.
 
-To take a skill, plugin, or other item from another repo, use `bin/adopt`, which records where it came from. See [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
+To add a skill, create `user/shared/skills/<name>/SKILL.md`.
+
+To add a hook, put the script in `user/shared/hooks/`, or in `user/mac/hooks/` and `user/linux/hooks/` when it differs by OS, and make it executable with `chmod +x`. Then register it in `user/shared/settings.json` as `~/.claude/hooks/shared/<name>` or `~/.claude/hooks/os/<name>`. The `os` path leads to the right OS's file.
+
+To take a skill, plugin, or other item from another repo, use `bin/adopt`, which records where it came from. See [`docs/PROVENANCE.md`](docs/PROVENANCE.md). `bin/check-updates` tells whether such items are behind their source, and `bin/check-integrity` whether they still work. See [`CLAUDE.md`](CLAUDE.md) § "Workflows".
 
 ## Use a project template
 
@@ -47,7 +51,7 @@ In a new project, Claude offers the matching template by itself. For an existing
 claude plugin install <plugin>@<marketplace> --scope project   # for each plugin it lists
 ```
 
-Then fill in the sections of the new `CLAUDE.md` and commit `CLAUDE.md`, `.claude`, and `.gitignore`.
+Then fill in the sections of the new `CLAUDE.md` and commit `CLAUDE.md`, `STATUS.md`, `.claude`, and `.gitignore`.
 
 The command copies nothing if a file it would write already exists. `bin/apply-template --help` has the full copy rules.
 

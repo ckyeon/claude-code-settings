@@ -1,6 +1,6 @@
 # Per-machine setup
 
-`install.sh`, `/plugin install`, and `claude mcp add` do not cover the items below. Set up each one you use, after `./install.sh`. `bin/check-machine` does not check them.
+`install.sh`, `/plugin install`, and `claude mcp add` do not cover the items below. Set them up after `./install.sh`. Every Mac needs the herdr step, because its hook is in the shared `settings.json`. The others are needed only if you use them. `bin/check-machine` does not check them.
 
 ## ego lite
 
@@ -10,7 +10,7 @@ Install it after `./install.sh`, because `install.sh` moves an existing `~/.clau
 
 ## herdr
 
-Run this on each Mac. Without it, every session there starts with a hook error for the missing script.
+Run this on each Mac, even one where you don't use herdr. Without it, every session there starts with a hook error for the missing script.
 
 ```bash
 herdr integration install claude
