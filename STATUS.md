@@ -10,7 +10,7 @@
 
 - 2026-12-23에 이 기기에서 `bin/check-integrity`와 `bin/check-machine`에 오류가 없었다.
 - cloud 세션에 닿는 설정은 아직 없다.
-- 기본 모델은 Opus 5.6, effort는 `medium`이다. 이 모델의 eval 185회를 2026-12-23에 시작했고, 판정이 남았다.
+- 기본 모델은 Opus 5.6, effort는 `medium`이다. 이 모델의 eval에서 해롭다고 볼 설정은 나오지 않았다.
 - `implicit-state-machines` skill은 초안이고 설치하지 않았다. 비교 시험은 끝났고 description 시험이 남았다.
 - 알려진 버그: `uninstall.sh`는 백업이 디렉터리이면 복원하다 멈춘다.
 - 알려진 버그: `bin/adopt --commit-now`는 파일을 쓴 뒤에 거부해서, 다시 실행하면 sidecar 항목이 중복된다.
@@ -19,11 +19,11 @@
 
 ## 다음 할 일
 
-- Opus 5.6 eval의 기록 확인, Opus 5.5 결과와의 비교, `evals/history/` 요약과 ADR이 남았다.
 - inbox 건의 1건의 처리가 남았다. `STATUS.md`의 조건부 할 일을 둘 곳에 관한 것이다.
 - cloud 세션에 지시문을 넣는 방법을 정할 실험이 남았다. 확인할 것 네 가지는 ADR 0189에 있다.
 - `implicit-state-machines`의 description 시험이 남았다. 절차는 이 기기의 `.eval-work/implicit-state-machines/NEXT.md`에 있다.
 - 알려진 버그 네 개의 수정이 남았다.
+- 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - `code-review` skill이 파일 수십 개짜리 diff에서 파일을 건너뛰거나 줄 위치를 틀리면: open-code-review와의 비교 시험이 남았다. 방법은 ADR 0191에 있다.
 
@@ -34,6 +34,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-23 Opus 5.6 eval 기준선을 남기고, 설정은 그대로 두기로 함 `371c3c7`
 - 2026-12-23 claude.ai 개인 설정에서 한국어 규칙을 빼고, `STATUS.md` 절을 새 문구로 고침 `1678a79`
 - 2026-12-23 이 repo의 상태를 `STATUS.md`에 두기로 함 `4775b3f`
 - 2026-12-23 Opus 5.6의 effort를 정하고, eval이 실패한 실행을 채점하지 않게 고침 `7bac748`
