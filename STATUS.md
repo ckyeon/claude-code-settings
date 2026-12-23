@@ -25,6 +25,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-24 README를 나눈 변경을 리뷰해 찾은 문제를 고침 `e832274`
 - 2026-12-24 `install.sh`가 기기별 설정 문서를 안내하고, template 복사 규칙을 `--help`로 옮김 `949cd81`
 - 2026-12-24 README를 줄이고 관리 범위와 기기별 설정을 `docs/`로 옮김 `caf9fb4`
 - 2026-12-24 video template의 `auto-editor` skill 5개의 pin을 옮겨 upstream 변경 검토를 마침 `8a2ab55`
@@ -34,7 +35,6 @@
 - 2026-12-24 `mattpocock/skills`에서 들인 27개를 새 commit으로 옮김 `47fe7fb`
 - 2026-12-24 user scope skill의 참고 파일을 묻지 않고 읽게 허용함 `fe79806`
 - 2026-12-24 `implicit-state-machines` skill을 리뷰해 고치고 2단계를 시험함 `f8a8642`
-- 2026-12-24 `implicit-state-machines` skill을 시험하고 설치함 `cef70e2`
 
 ## 자세한 문서
 
