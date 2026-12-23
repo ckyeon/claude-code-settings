@@ -194,8 +194,11 @@ def judge(case, rec, args, cwd):
     cmd = ["claude", "-p", prompt, "--safe-mode", "--model", args.judge_model,
            "--output-format", "json", "--json-schema", json.dumps(JUDGE_SCHEMA),
            "--no-session-persistence", "--strict-mcp-config", "--max-turns", "3"]
-    proc = subprocess.run(cmd, cwd=cwd, env=CHILD_ENV, stdin=subprocess.DEVNULL, capture_output=True,
-                          text=True, timeout=300)
+    try:
+        proc = subprocess.run(cmd, cwd=cwd, env=CHILD_ENV, stdin=subprocess.DEVNULL, capture_output=True,
+                              text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        return {q["id"]: None for q in rubric}, {"error": "judge timeout"}
     try:
         answers = json.loads(proc.stdout)["structured_output"]["answers"]
     except (ValueError, KeyError, TypeError):
@@ -231,6 +234,7 @@ def run_one(case, arm, i, args, out):
         "effort": args.effort,
         "result": final.get("result"),
         "is_error": final.get("is_error", True),
+        "subtype": final.get("subtype"),
         "num_turns": final.get("num_turns"),
         "duration_ms": final.get("duration_ms"),
         "cost_usd": final.get("total_cost_usd"),
@@ -243,8 +247,15 @@ def run_one(case, arm, i, args, out):
         "stderr": stderr[-2000:],
     }
     rec["guard"] = case.get("guard", [])
+    # Reaching max_turns still shows what the model did. Any other error (usage limit,
+    # crash, timeout) leaves an empty run that would pass checks such as no_changes.
+    rec["failed"] = rec["is_error"] and rec["subtype"] != "error_max_turns"
     rec["checks"] = score_checks(case, rec)
-    rec["rubric"], rec["rubric_reasons"] = judge(case, rec, args, args.work_root)
+    if rec["failed"]:
+        rec["checks"] = {k: None for k in rec["checks"]}
+        rec["rubric"], rec["rubric_reasons"] = {q["id"]: None for q in case.get("rubric", [])}, {}
+    else:
+        rec["rubric"], rec["rubric_reasons"] = judge(case, rec, args, args.work_root)
     if not args.keep_work:
         shutil.rmtree(work, ignore_errors=True)
     dest = out / case["name"]
@@ -340,6 +351,12 @@ def summarize(out):
                 lines.append("| %s%s | %s | %s | %s |" % (
                     label, " (guard)" if key in guard else "", rate(on), rate(off), v))
                 summary[case].setdefault("verdicts", {}).setdefault(off_arm, {})[label] = v
+    failed = ["%s %s #%d" % (r["case"], r["arm"], r["run"]) for r in recs if r.get("failed")]
+    unjudged = ["%s %s #%d" % (r["case"], r["arm"], r["run"]) for r in recs
+                if not r.get("failed") and None in r["rubric"].values()]
+    for label, names in (("채점하지 않은 실패한 실행", failed), ("judge 채점이 빠진 실행", unjudged)):
+        if names:
+            lines.append("\n%s %d회: %s" % (label, len(names), ", ".join(names)))
     text = "\n".join(lines).strip() + "\n"
     (out / "summary.md").write_text(text)
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))

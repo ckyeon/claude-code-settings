@@ -93,4 +93,5 @@ evals/run.py probe <dir> '<prompt>' --trust
 - skill은 다른 skill과 plugin이 모두 켜진 실제 환경에서 잰다. `claude plugin eval`은 manifest가 있는 plugin만 대상으로 하고 개인 설정을 불러오지 않아서 이 목적에 맞지 않는다.
 - judge도 모델이라 틀릴 수 있다. 판정 전에 기록 일부를 직접 읽는다.
 - skill trigger case와 `no-skill-*` case는 `max_turns` 5에서 끊으므로 `is_error`로 끝나는 일이 많다. `summary.json`의 `errors`가 그만큼 나오는 것은 정상이다.
+- 사용 한도나 시간 초과처럼 `max_turns`가 아닌 이유로 실패한 실행은 채점하지 않고 `summary.md` 끝에 적는다. 그 실행은 통과율의 분모에서도 빠지므로, 많으면 다시 돌린다(ADR 0190).
 - Edit와 Write는 경로 제한 없이 허용한다. 모델이 repo 밖에 검증용 script를 쓰는 일이 있는데, 변경 집계는 repo 안만 보므로 지표에 잡히지 않는다.
