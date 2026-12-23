@@ -48,4 +48,4 @@ Third-party marketplaces do not auto-update by default, so installed copies stay
 
 ## Why a sidecar but no source
 
-Vendoring the skills would add about 2.3 MB and 280 files, most of them copies that `remotion-best-practices` embeds from `remotion-markup` and `remotion-maps`. The plugin keeps them out of this repo. See [[../hyperframes]] for the same choice.
+The plugin CLI installs and updates the skills on each machine, so a copy here would only have to be kept in step with it. See [[../hyperframes]] for the same choice.

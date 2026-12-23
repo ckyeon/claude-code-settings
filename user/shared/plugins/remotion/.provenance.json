@@ -59,6 +59,14 @@
       "license": "MIT",
       "adopted-as": "inspired-by",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/remotion-dev/claude-code-plugin",
+      "commit": "64def5e630b63ded243e90bbf5f93fa7f066c4fb",
+      "path": ".",
+      "license": "MIT",
+      "adopted-as": "inspired-by",
+      "adopted-at": "2026-12-24"
     }
   ]
 }

@@ -122,6 +122,14 @@
       "license": "MIT",
       "adopted-as": "inspired-by",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/upstash/context7",
+      "commit": "2c64c49ad2df86ee8977d9376e090c0d37e25bba",
+      "path": ".",
+      "license": "MIT",
+      "adopted-as": "inspired-by",
+      "adopted-at": "2026-12-24"
     }
   ]
 }

@@ -327,6 +327,7 @@ _Last generated: 2026-12-24_
 | `user/shared/mcp/context7` | https://github.com/upstash/context7 | `c5e34a01` | `.` | inspired-by | MIT | 2026-11-11 |
 | `user/shared/mcp/context7` | https://github.com/upstash/context7 | `41f538dd` | `.` | inspired-by | MIT | 2026-11-25 |
 | `user/shared/mcp/context7` | https://github.com/upstash/context7 | `41dfa8dd` | `.` | inspired-by | MIT | 2026-12-02 |
+| `user/shared/mcp/context7` | https://github.com/upstash/context7 | `2c64c49a` | `.` | inspired-by | MIT | 2026-12-24 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `b1e1eb1a` | `src/fetch` | inspired-by | MIT | 2026-05-22 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `275175cd` | `src/fetch` | inspired-by | MIT | 2026-06-09 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `76d64c82` | `src/fetch` | inspired-by | MIT | 2026-08-05 |
@@ -339,6 +340,7 @@ _Last generated: 2026-12-24_
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `36380287` | `src/fetch` | inspired-by | MIT | 2026-11-11 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `c799c855` | `src/fetch` | inspired-by | MIT | 2026-11-25 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `b502fd9f` | `src/fetch` | inspired-by | MIT | 2026-12-02 |
+| `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `27190e14` | `src/fetch` | inspired-by | MIT | 2026-12-24 |
 | `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `1add5fe2` | `.` | inspired-by | MIT | 2026-05-22 |
 | `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `e091ea63` | `.` | inspired-by | MIT | 2026-05-28 |
 | `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `457f5993` | `.` | inspired-by | MIT | 2026-06-09 |
@@ -353,6 +355,7 @@ _Last generated: 2026-12-24_
 | `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `6fbcd00b` | `.` | inspired-by | MIT | 2026-11-11 |
 | `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `c6b62954` | `.` | inspired-by | MIT | 2026-11-25 |
 | `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `9b7b2007` | `.` | inspired-by | MIT | 2026-12-02 |
+| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `66db608f` | `.` | inspired-by | MIT | 2026-12-24 |
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `b1e1eb1a` | `src/sequentialthinking` | inspired-by | MIT | 2026-05-22 |
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `76d64c82` | `src/sequentialthinking` | inspired-by | MIT | 2026-08-05 |
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `579c3903` | `src/sequentialthinking` | inspired-by | MIT | 2026-09-01 |
@@ -364,6 +367,7 @@ _Last generated: 2026-12-24_
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `36380287` | `src/sequentialthinking` | inspired-by | MIT | 2026-11-11 |
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `c799c855` | `src/sequentialthinking` | inspired-by | MIT | 2026-11-25 |
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `b502fd9f` | `src/sequentialthinking` | inspired-by | MIT | 2026-12-02 |
+| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `27190e14` | `src/sequentialthinking` | inspired-by | MIT | 2026-12-24 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `fa59bc90` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-09-29 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `b860d6f2` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-10-09 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `c2bdb427` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-10-15 |
@@ -371,6 +375,7 @@ _Last generated: 2026-12-24_
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-11-11 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-12-02 |
+| `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `6cc16f4b` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-05-21 |
 | `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `3449c10c` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-05-24 |
 | `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `b5eddebc` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-07-16 |
@@ -385,6 +390,7 @@ _Last generated: 2026-12-24_
 | `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-11-11 |
 | `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-12-02 |
+| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/codex` | https://github.com/openai/codex-plugin-cc.git | `807e03ac` | `plugins/codex` | inspired-by | Apache-2.0 | 2026-06-01 |
 | `user/shared/plugins/codex` | https://github.com/openai/codex-plugin-cc.git | `db52e28f` | `plugins/codex` | inspired-by | Apache-2.0 | 2026-07-16 |
 | `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official.git | `3449c10c` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-05-24 |
@@ -400,6 +406,7 @@ _Last generated: 2026-12-24_
 | `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-11-11 |
 | `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-12-02 |
+| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `6cc16f4b` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-05-21 |
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `3449c10c` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-05-24 |
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `b5eddebc` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-07-16 |
@@ -414,6 +421,7 @@ _Last generated: 2026-12-24_
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-11-11 |
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-12-02 |
+| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/hyperframes` | https://github.com/heygen-com/hyperframes | `8d2b6e7b` | `.` | inspired-by | Apache-2.0 | 2026-09-27 |
 | `user/shared/plugins/remotion` | https://github.com/remotion-dev/claude-code-plugin | `a39a5019` | `.` | inspired-by | MIT | 2026-09-27 |
 | `user/shared/plugins/remotion` | https://github.com/remotion-dev/claude-code-plugin | `50993d0b` | `.` | inspired-by | MIT | 2026-10-09 |
@@ -422,10 +430,12 @@ _Last generated: 2026-12-24_
 | `user/shared/plugins/remotion` | https://github.com/remotion-dev/claude-code-plugin | `6ccd1852` | `.` | inspired-by | MIT | 2026-11-11 |
 | `user/shared/plugins/remotion` | https://github.com/remotion-dev/claude-code-plugin | `f96c742d` | `.` | inspired-by | MIT | 2026-11-25 |
 | `user/shared/plugins/remotion` | https://github.com/remotion-dev/claude-code-plugin | `31a89061` | `.` | inspired-by | MIT | 2026-12-02 |
+| `user/shared/plugins/remotion` | https://github.com/remotion-dev/claude-code-plugin | `64def5e6` | `.` | inspired-by | MIT | 2026-12-24 |
 | `user/shared/plugins/rust-analyzer-lsp` | https://github.com/anthropics/claude-plugins-official | `a7ba5b93` | `plugins/rust-analyzer-lsp` | inspired-by | Apache-2.0 | 2026-11-02 |
 | `user/shared/plugins/rust-analyzer-lsp` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/rust-analyzer-lsp` | inspired-by | Apache-2.0 | 2026-11-11 |
 | `user/shared/plugins/rust-analyzer-lsp` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/rust-analyzer-lsp` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/rust-analyzer-lsp` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/rust-analyzer-lsp` | inspired-by | Apache-2.0 | 2026-12-02 |
+| `user/shared/plugins/rust-analyzer-lsp` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/rust-analyzer-lsp` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/skill-creator` | https://github.com/anthropics/claude-plugins-official.git | `3449c10c` | `plugins/skill-creator` | inspired-by | Apache-2.0 | 2026-05-24 |
 | `user/shared/plugins/skill-creator` | https://github.com/anthropics/claude-plugins-official.git | `b5eddebc` | `plugins/skill-creator` | inspired-by | Apache-2.0 | 2026-07-16 |
 | `user/shared/plugins/skill-creator` | https://github.com/anthropics/claude-plugins-official.git | `60f5e338` | `plugins/skill-creator` | inspired-by | Apache-2.0 | 2026-08-05 |
@@ -439,6 +449,7 @@ _Last generated: 2026-12-24_
 | `user/shared/plugins/skill-creator` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/skill-creator` | inspired-by | Apache-2.0 | 2026-11-11 |
 | `user/shared/plugins/skill-creator` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/skill-creator` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/skill-creator` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/skill-creator` | inspired-by | Apache-2.0 | 2026-12-02 |
+| `user/shared/plugins/skill-creator` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/skill-creator` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `1b527e2e` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-05-25 |
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `b5eddebc` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-07-16 |
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `60f5e338` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-08-05 |
@@ -452,6 +463,7 @@ _Last generated: 2026-12-24_
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-11-11 |
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-12-02 |
+| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/skills/ask-matt` | https://github.com/mattpocock/skills | `6654f6b6` | `skills/engineering/ask-matt` | copied | MIT | 2026-09-02 |
 | `user/shared/skills/ask-matt` | https://github.com/mattpocock/skills | `3cca18b3` | `skills/engineering/ask-matt` | copied | MIT | 2026-09-05 |
 | `user/shared/skills/ask-matt` | https://github.com/mattpocock/skills | `959a8e9f` | `skills/engineering/ask-matt` | copied | MIT | 2026-09-17 |
@@ -761,6 +773,7 @@ _Last generated: 2026-12-24_
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `43fd1f9d`, Apache-2.0)
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `9555ab2e`, Apache-2.0)
+- `user/shared/plugins/clangd-lsp` (inspired-by @ `c9308d8f`, Apache-2.0)
 - `user/shared/plugins/claude-md-management` (inspired-by @ `85cce038`, Apache-2.0)
 - `user/shared/plugins/claude-md-management` (inspired-by @ `ea0a38e1`, Apache-2.0)
 - `user/shared/plugins/claude-md-management` (inspired-by @ `b860d6f2`, Apache-2.0)
@@ -769,6 +782,7 @@ _Last generated: 2026-12-24_
 - `user/shared/plugins/claude-md-management` (inspired-by @ `43fd1f9d`, Apache-2.0)
 - `user/shared/plugins/claude-md-management` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/claude-md-management` (inspired-by @ `9555ab2e`, Apache-2.0)
+- `user/shared/plugins/claude-md-management` (inspired-by @ `c9308d8f`, Apache-2.0)
 - `user/shared/plugins/commit-commands` (inspired-by @ `85cce038`, Apache-2.0)
 - `user/shared/plugins/commit-commands` (inspired-by @ `ea0a38e1`, Apache-2.0)
 - `user/shared/plugins/commit-commands` (inspired-by @ `b860d6f2`, Apache-2.0)
@@ -777,6 +791,7 @@ _Last generated: 2026-12-24_
 - `user/shared/plugins/commit-commands` (inspired-by @ `43fd1f9d`, Apache-2.0)
 - `user/shared/plugins/commit-commands` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/commit-commands` (inspired-by @ `9555ab2e`, Apache-2.0)
+- `user/shared/plugins/commit-commands` (inspired-by @ `c9308d8f`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `85cce038`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `ea0a38e1`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `b860d6f2`, Apache-2.0)
@@ -785,10 +800,12 @@ _Last generated: 2026-12-24_
 - `user/shared/plugins/hookify` (inspired-by @ `43fd1f9d`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `9555ab2e`, Apache-2.0)
+- `user/shared/plugins/hookify` (inspired-by @ `c9308d8f`, Apache-2.0)
 - `user/shared/plugins/rust-analyzer-lsp` (inspired-by @ `a7ba5b93`, Apache-2.0)
 - `user/shared/plugins/rust-analyzer-lsp` (inspired-by @ `43fd1f9d`, Apache-2.0)
 - `user/shared/plugins/rust-analyzer-lsp` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/rust-analyzer-lsp` (inspired-by @ `9555ab2e`, Apache-2.0)
+- `user/shared/plugins/rust-analyzer-lsp` (inspired-by @ `c9308d8f`, Apache-2.0)
 - `user/shared/plugins/skill-creator` (inspired-by @ `85cce038`, Apache-2.0)
 - `user/shared/plugins/skill-creator` (inspired-by @ `ea0a38e1`, Apache-2.0)
 - `user/shared/plugins/skill-creator` (inspired-by @ `b860d6f2`, Apache-2.0)
@@ -797,6 +814,7 @@ _Last generated: 2026-12-24_
 - `user/shared/plugins/skill-creator` (inspired-by @ `43fd1f9d`, Apache-2.0)
 - `user/shared/plugins/skill-creator` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/skill-creator` (inspired-by @ `9555ab2e`, Apache-2.0)
+- `user/shared/plugins/skill-creator` (inspired-by @ `c9308d8f`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `1b527e2e`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `b5eddebc`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `60f5e338`, Apache-2.0)
@@ -810,6 +828,7 @@ _Last generated: 2026-12-24_
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `43fd1f9d`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `9555ab2e`, Apache-2.0)
+- `user/shared/plugins/typescript-lsp` (inspired-by @ `c9308d8f`, Apache-2.0)
 
 ### https://github.com/anthropics/claude-plugins-official.git
 
@@ -857,6 +876,7 @@ _Last generated: 2026-12-24_
 - `user/shared/mcp/github` (inspired-by @ `6fbcd00b`, MIT)
 - `user/shared/mcp/github` (inspired-by @ `c6b62954`, MIT)
 - `user/shared/mcp/github` (inspired-by @ `9b7b2007`, MIT)
+- `user/shared/mcp/github` (inspired-by @ `66db608f`, MIT)
 
 ### https://github.com/herdrdev/herdr
 
@@ -1154,6 +1174,7 @@ _Last generated: 2026-12-24_
 - `user/shared/mcp/fetch` (inspired-by @ `36380287`, MIT)
 - `user/shared/mcp/fetch` (inspired-by @ `c799c855`, MIT)
 - `user/shared/mcp/fetch` (inspired-by @ `b502fd9f`, MIT)
+- `user/shared/mcp/fetch` (inspired-by @ `27190e14`, MIT)
 - `user/shared/mcp/sequential-thinking` (inspired-by @ `b1e1eb1a`, MIT)
 - `user/shared/mcp/sequential-thinking` (inspired-by @ `76d64c82`, MIT)
 - `user/shared/mcp/sequential-thinking` (inspired-by @ `579c3903`, MIT)
@@ -1165,6 +1186,7 @@ _Last generated: 2026-12-24_
 - `user/shared/mcp/sequential-thinking` (inspired-by @ `36380287`, MIT)
 - `user/shared/mcp/sequential-thinking` (inspired-by @ `c799c855`, MIT)
 - `user/shared/mcp/sequential-thinking` (inspired-by @ `b502fd9f`, MIT)
+- `user/shared/mcp/sequential-thinking` (inspired-by @ `27190e14`, MIT)
 
 ### https://github.com/multica-ai/andrej-karpathy-skills.git
 
@@ -1328,6 +1350,7 @@ _Last generated: 2026-12-24_
 - `user/shared/plugins/remotion` (inspired-by @ `6ccd1852`, MIT)
 - `user/shared/plugins/remotion` (inspired-by @ `f96c742d`, MIT)
 - `user/shared/plugins/remotion` (inspired-by @ `31a89061`, MIT)
+- `user/shared/plugins/remotion` (inspired-by @ `64def5e6`, MIT)
 
 ### https://github.com/upstash/context7
 
@@ -1346,6 +1369,7 @@ _Last generated: 2026-12-24_
 - `user/shared/mcp/context7` (inspired-by @ `c5e34a01`, MIT)
 - `user/shared/mcp/context7` (inspired-by @ `41f538dd`, MIT)
 - `user/shared/mcp/context7` (inspired-by @ `41dfa8dd`, MIT)
+- `user/shared/mcp/context7` (inspired-by @ `2c64c49a`, MIT)
 
 ### https://github.com/vercel-labs/agent-browser
 

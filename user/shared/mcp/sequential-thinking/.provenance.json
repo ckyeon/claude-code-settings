@@ -88,6 +88,14 @@
       "license": "MIT",
       "adopted-as": "inspired-by",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/modelcontextprotocol/servers",
+      "commit": "27190e142ff46b7795382ebdb54bff916d751726",
+      "path": "src/sequentialthinking",
+      "license": "MIT",
+      "adopted-as": "inspired-by",
+      "adopted-at": "2026-12-24"
     }
   ]
 }

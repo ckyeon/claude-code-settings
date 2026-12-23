@@ -112,6 +112,14 @@
       "license": "Apache-2.0",
       "adopted-as": "inspired-by",
       "adopted-at": "2026-12-02"
+    },
+    {
+      "source": "https://github.com/anthropics/claude-plugins-official",
+      "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+      "path": "plugins/claude-md-management",
+      "license": "Apache-2.0",
+      "adopted-as": "inspired-by",
+      "adopted-at": "2026-12-24"
     }
   ]
 }
