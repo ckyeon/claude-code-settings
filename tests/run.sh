@@ -926,7 +926,7 @@ cloud_setup "$TMP/cloud-home" "file://$CLOUD" >/dev/null; rc=$?
 eq "the setup script exits 0" "$rc" "0"
 eq "it copies exactly the listed files" \
   "$(cd "$TMP/cloud-home/.claude" && find . -type f | sort | tr '\n' ' ')" \
-  "./CLAUDE.md ./rules/korean-writing.md ./rules/status-file.md "
+  "./CLAUDE.md ./rules/adr.md ./rules/korean-writing.md ./rules/status-file.md "
 if cmp -s "$ROOT/user/shared/CLAUDE.md" "$TMP/cloud-home/.claude/CLAUDE.md"; then
   ok "the copy equals its source"
 else

@@ -5,7 +5,7 @@ Cloud sessions, including a Claude Project's cloud threads, read nothing from yo
 | File | What it does |
 |---|---|
 | `environment-setup.sh` | The text to paste. Clones this repo's `main` and runs `install.sh`. If either fails, it writes a `CLAUDE.md` that has Claude say so |
-| `install.sh` | Copies `CLAUDE.md`, `rules/korean-writing.md`, and `rules/status-file.md` from `user/shared/` into `~/.claude/` |
+| `install.sh` | Copies `CLAUDE.md`, `rules/adr.md`, `rules/korean-writing.md`, and `rules/status-file.md` from `user/shared/` into `~/.claude/` |
 
 Settings, hooks, plugins, and the other rule and skills are not copied (ADR 0196). claude.ai skills reach cloud sessions through account sync.
 

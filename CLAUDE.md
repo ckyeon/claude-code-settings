@@ -106,7 +106,7 @@ Run `bin/check-machine` after setting up a machine, and after adding or removing
 
 ### Record a decision
 
-Record an ADR in `docs/adr/` for **every** change to this repo. The user wants a complete history of decision records, not a selective log. When in doubt, write one. Never delete an ADR, even one the code no longer follows and even where the `domain-modeling` skill says to. When a decision changes, write a new ADR and name in it the number of the ADR it replaces (ADR 0166). The one exception is a commit that changes only `STATUS.md`, which gets no ADR (ADR 0191). Scale the depth to the decision: a trivial change gets a one-line ADR, a consequential one gets the optional sections below.
+This section applies here in place of `user/shared/rules/adr.md` (ADR 0213). Record an ADR in `docs/adr/` for **every** change to this repo. The user wants a complete history of decision records, not a selective log. When in doubt, write one. Never delete an ADR, even one the code no longer follows and even where the `domain-modeling` skill says to. When a decision changes, write a new ADR and name in it the number of the ADR it replaces (ADR 0166). The one exception is a commit that changes only `STATUS.md`, which gets no ADR (ADR 0191). Scale the depth to the decision: a trivial change gets a one-line ADR, a consequential one gets the optional sections below.
 
 Steps:
 
