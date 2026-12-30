@@ -10,7 +10,7 @@
 
 - 2026-12-23에 이 기기에서 `bin/check-integrity`와 `bin/check-machine`에 오류가 없었다.
 - cloud environment의 setup script가 전역 지시문을 cloud 세션에 넣는다. 2026-12-23에 Project의 cloud thread가 세 파일을 모두 읽는 것을 확인했다. 이 environment를 고르지 않은 세션과 Project에는 닿지 않고, 한 번 시험했을 때 Project의 coordinator에도 닿지 않았다.
-- 전역 규칙 `adr.md`가 모든 프로젝트에 Nygard 방식의 ADR을 쓰게 한다. 2026-12-31에 임시 repo 네 개에서 의도대로 동작했다. push하지 않아 cloud 세션에는 아직 닿지 않는다.
+- 전역 규칙 `adr.md`가 모든 프로젝트에 Nygard 방식의 ADR을 쓰게 한다. 2026-12-31에 임시 repo 네 개에서 의도대로 동작했다. 같은 날 push했고, cloud 세션이 이 규칙을 읽는지는 확인하지 않았다.
 - 기본 모델은 Opus 5.6, effort는 `medium`이다. 이 모델의 eval에서 해롭다고 볼 설정은 나오지 않았다.
 
 ## 다음 할 일
