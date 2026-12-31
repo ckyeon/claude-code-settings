@@ -19,7 +19,7 @@ You need Bash 3.2+, Python 3, and macOS or Linux. The Linux side has not been ve
 2. **Sign in.** Start `claude` and sign in. The skills, plugins, and connectors synced from claude.ai arrive with the account.
 3. **Install the plugins.** Run the `/plugin` lines `install.sh` printed inside a Claude Code session.
 4. **Register the MCP servers.** For each name `install.sh` listed, run the `claude mcp add` command in `user/shared/mcp/<name>/README.md`.
-5. **Set up the remaining tools.** [`docs/machine-setup.md`](docs/machine-setup.md) covers ego lite, herdr, the video and audio tools, the Slides preview, and the knowledge base paths.
+5. **Set up the remaining tools.** [`docs/machine-setup.md`](docs/machine-setup.md) covers ego lite, the video and audio tools, the Slides preview, and the knowledge base paths.
 6. **Enter the secrets.** [`docs/SECRETS.md`](docs/SECRETS.md) lists each one and where it goes. Earlier steps ask for some of them as you go.
 7. **Confirm.** The machine is reproduced when this reports no errors. It does not check steps 5 and 6, so go over those yourself.
 

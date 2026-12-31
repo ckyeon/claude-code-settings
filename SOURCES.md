@@ -159,10 +159,6 @@ _Last generated: 2026-12-31_
 | `user/shared/skills/handoff` | https://github.com/mattpocock/skills | `688f28b1` | `skills/productivity/handoff` | copied | MIT | 2026-12-24 |
 | `user/shared/skills/herdr-core` | https://github.com/herdrdev/herdr-core | `6e298462` | `skills/herdr-core` | copied | Apache-2.0 | 2026-11-26 |
 | `user/shared/skills/herdr-core` | https://github.com/herdrdev/herdr-core | `d2148434` | `skills/herdr-core` | copied | Apache-2.0 | 2026-12-02 |
-| `user/shared/skills/herdr` | https://github.com/herdrdev/herdr | `9eb52145` | `skills/herdr` | copied | Apache-2.0 | 2026-09-05 |
-| `user/shared/skills/herdr` | https://github.com/herdrdev/herdr | `065ef9d6` | `skills/herdr` | copied | Apache-2.0 | 2026-09-17 |
-| `user/shared/skills/herdr` | https://github.com/herdrdev/herdr | `7b116c05` | `skills/herdr` | copied | Apache-2.0 | 2026-10-09 |
-| `user/shared/skills/herdr` | https://github.com/herdrdev/herdr | `2ecf19a9` | `skills/herdr` | copied | Apache-2.0 | 2026-10-15 |
 | `user/shared/skills/implement-spec` | https://github.com/mattpocock/skills | `49dd158d` | `skills/engineering/implement-spec` | copied | MIT | 2026-10-09 |
 | `user/shared/skills/implement-spec` | https://github.com/mattpocock/skills | `a496f551` | `skills/engineering/implement-spec` | copied | MIT | 2026-10-29 |
 | `user/shared/skills/implement-spec` | https://github.com/mattpocock/skills | `4ae2317d` | `skills/engineering/implement-spec` | copied | MIT | 2026-11-11 |
@@ -345,13 +341,6 @@ _Last generated: 2026-12-31_
 
 - `user/shared/skills/edit-by-transcript` (inspired-by @ `b8770638`, MIT)
 - `user/shared/skills/edit-by-transcript` (inspired-by @ `43cfc566`, MIT)
-
-### https://github.com/herdrdev/herdr
-
-- `user/shared/skills/herdr` (copied @ `9eb52145`, Apache-2.0)
-- `user/shared/skills/herdr` (copied @ `065ef9d6`, Apache-2.0)
-- `user/shared/skills/herdr` (copied @ `7b116c05`, Apache-2.0)
-- `user/shared/skills/herdr` (copied @ `2ecf19a9`, Apache-2.0)
 
 ### https://github.com/herdrdev/herdr-core
 

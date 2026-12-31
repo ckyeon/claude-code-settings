@@ -1,24 +1,12 @@
 # Per-machine setup
 
-`install.sh`, `/plugin install`, and `claude mcp add` do not cover the items below. Set them up after `./install.sh`. Every Mac needs the herdr step, because its hook is in the shared `settings.json`. The others are needed only if you use them. `bin/check-machine` does not check them.
+`install.sh`, `/plugin install`, and `claude mcp add` do not cover the items below. Set up each one you use, after `./install.sh`. `bin/check-machine` does not check them.
 
 ## ego lite
 
 Install [ego lite](https://lite.ego.app/) and finish its onboarding. The app links `~/.claude/skills/ego-browser` to the skill inside the app, so the link lands in `user/shared/skills/` and is gitignored.
 
 Install it after `./install.sh`, because `install.sh` moves an existing `~/.claude/skills/` aside and the link would go with it.
-
-## herdr
-
-Run this on each Mac, even one where you don't use herdr. Without it, every session there starts with a hook error for the missing script.
-
-```bash
-herdr integration install claude
-```
-
-The hook runs `~/.claude/hooks/herdr-agent-state.sh`, a script herdr writes and updates on its own. Its entry in `settings.json` keeps herdr's absolute path under `/Users/ckyeon`, because herdr finds its entry by the exact command string and would add a second one for any other spelling.
-
-This hook serves only the herdr TUI. The Herdr desktop app needs no hook, because Claude Code reports its own status to herdr-core through OSC 7501.
 
 ## Video and audio tools
 

@@ -15,7 +15,7 @@
 
 ## 다음 할 일
 
-- 2026-12-31 리뷰에서 지우거나 바꾸기로 한 항목(herdr TUI skill, `guard-destructive-git.py`의 규칙, `edit-by-transcript`의 버그, 쓰지 않는 설정과 문서, 문서와 코드가 어긋난 곳)이 남았다.
+- 2026-12-31 리뷰에서 지우거나 바꾸기로 한 항목(`guard-destructive-git.py`의 규칙, `edit-by-transcript`의 버그, 쓰지 않는 설정과 문서, 문서와 코드가 어긋난 곳)이 남았다.
 - MCP server `sequential-thinking`을 지울지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
@@ -29,6 +29,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-31 herdr TUI용 skill과 hook, agent 여럿을 운영하는 fleet skill을 지움
 - 2026-12-31 쓰지 않는 plugin 셋(`hookify`, `codex`, `typescript-lsp`), MCP server `github`, skill `craft-goal`, eval 조건 `off-all`을 지움
 - 2026-12-31 ADR 0215부터 0223까지의 변경을 다시 검토해 고침
 - 2026-12-31 공개 문서에서 다른 프로젝트를 이름 대신 일반적인 말로 적음
@@ -38,7 +39,6 @@
 - 2026-12-31 nextjs template에서 skill 17개를 뺌
 - 2026-12-31 template `phaser`, `video`, `rust`를 지우고 ffmpeg용 skill 둘을 user scope로 옮김
 - 2026-12-31 `teach` skill을 지움
-- 2026-12-31 Opus 5.6의 기본 effort를 `xhigh`로 바꿈
 
 ## 자세한 문서
 
