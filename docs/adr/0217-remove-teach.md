@@ -7,5 +7,6 @@ ADR 0042는 `ask-matt`가 안내하는 skill이 빠지면 integrity 오류가 �
 ## Consequences
 
 - `/ask-matt`가 `/teach`를 안내할 수 있지만 그 skill은 없다.
+- 이 skill로 학습 폴더를 만들어 둔 repo에는 다음 lesson을 정하는 절차와 기록 형식이 남지 않는다.
 - 다른 skill이 "`/teach` skill"처럼 일을 넘기면 전처럼 오류가 난다. 이름 목록은 warning을 내는 느슨한 검사에만 쓰인다.
 - 다시 필요하면 mattpocock/skills의 `688f28b1`에 있는 `skills/productivity/teach`에서 가져온다.

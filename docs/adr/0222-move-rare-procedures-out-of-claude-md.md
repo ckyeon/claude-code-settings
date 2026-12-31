@@ -8,7 +8,7 @@
 - 도구의 `--help`나 출력에 이미 있는 설명은 지웠다.
 - `CLAUDE.md`의 구성 목록은 어떤 일을 하기 전에 어느 문서를 읽을지 알려 준다. 이 repo가 공개되어 있다는 사실은 건의를 처리하는 절차에만 있어서 guardrail로 옮겼다.
 
-ADR 0095, 0098, 0210이 `CLAUDE.md`에 둔다고 적은 내용의 위치가 바뀌었다. 정한 내용은 그대로다.
+ADR 0095, 0098, 0099, 0101, 0114, 0119, 0174, 0210이 `CLAUDE.md`에 둔다고 적은 내용의 위치가 바뀌었다. 정한 내용은 그대로다. ADR 0081은 `list_owned_links` 지시를 Scope 절에서 "Add a self-authored item" 절로 옮겼는데, 그 절이 없어졌으므로 Scope 절의 1번 원칙으로 되돌렸다.
 
 옮기면서 지금과 다른 문장을 고쳤다. `docs/PROVENANCE.md`는 `--commit`을 꼭 줘야 하고 `bin/sources-index`를 손으로 돌려야 한다고 적고 있었다. settings에 선언한 marketplace를 Claude Code가 등록하지 않는다는 문장은 공식 문서(code.claude.com/docs/en/settings-reference, 2026-12-31에 읽음)와 어긋나서 옮기지 않았다.
 

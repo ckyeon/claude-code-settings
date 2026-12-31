@@ -15,5 +15,5 @@
 
 ## Consequences
 
-- 끝낸 일의 commit이 필요하면 `git blame STATUS.md`로 그 줄을 넣은 commit을 찾는다. merge한 뒤 따로 반영한 줄은 작업 commit이 아니라 반영한 commit이 나온다.
-- `STATUS.md`만 고치는 commit은 merge한 일이나 새 할 일을 적을 때만 생긴다. 그 commit에 ADR을 쓰지 않는다는 ADR 0191의 예외는 그대로다.
+- 끝낸 일의 commit이 필요하면 `git blame STATUS.md`로 그 줄을 넣은 commit을 찾는다. merge한 뒤 따로 반영한 줄은 작업 commit이 아니라 반영한 commit이 나온다. hash를 지운 옛 줄은 hash를 지운 commit이 나오므로, 원래 hash는 `git log -p -- STATUS.md`에서 찾는다.
+- `STATUS.md`만 고치는 commit은 merge한 일이나 새 할 일을 적을 때, 그리고 작업 commit에 빠뜨린 것을 `status-file-stop.py`가 물어서 고칠 때 생긴다. 그 commit에 ADR을 쓰지 않는다는 ADR 0191의 예외는 그대로다.

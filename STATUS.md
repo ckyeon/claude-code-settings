@@ -15,6 +15,7 @@
 
 ## 다음 할 일
 
+- 2026-12-31 리뷰에서 제거나 변경을 권한 항목(plugin `hookify`와 `codex`, MCP server `sequential-thinking`과 `github`, skill `craft-goal`, herdr skill, `typescript-lsp`, `guard-destructive-git.py`의 규칙)이 남았다. 막힘: 사용자의 결정.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - 2027년 1월 말: user scope로 옮긴 `ffmpeg-recipes`와 `edit-by-transcript`가 불렸는지 확인하는 일이 남았다. 불리지 않았으면 지운다. ADR 0218
@@ -27,6 +28,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-31 ADR 0215부터 0223까지의 변경을 다시 검토해 고침
 - 2026-12-31 공개 문서에서 다른 프로젝트를 이름 대신 일반적인 말로 적음
 - 2026-12-31 `CLAUDE.md`에서 가끔 쓰는 절차를 문서와 skill로 옮김
 - 2026-12-31 `skill-creator`를 claude.ai에서 동기화되는 사본 하나로 줄임
@@ -36,7 +38,6 @@
 - 2026-12-31 `teach` skill을 지움
 - 2026-12-31 Opus 5.6의 기본 effort를 `xhigh`로 바꿈
 - 2026-12-31 STATUS.md를 작업 commit에 함께 넣고 commit hash를 빼도록 규칙을 바꿈
-- 2026-12-31 ADR 규칙에서 글자 수 상한을 뺌
 
 ## 자세한 문서
 

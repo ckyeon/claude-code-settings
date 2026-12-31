@@ -12,8 +12,8 @@
 ## 고칠 때
 
 - 할 일 하나를 끝내거나 새 할 일이 생기면 고친다. repo의 skill이 고치게 할 때도 이 규칙을 따른다. 고칠 때마다 "갱신" 날짜를 오늘로 바꾼다.
-- main branch에서만 고친다. 다른 branch나 worktree에서 한 일은 main에 merge한 뒤 반영한다. main의 working tree에만 있는 변경이 상태를 바꾸면, 그 변경을 "지금 상태"에 적고 commit되지 않았다고 밝힌다.
-- main에서 한 일은 `STATUS.md` 수정을 그 작업의 commit에 함께 넣는다. merge한 일을 반영하는 수정은 그 프로젝트의 commit 규칙에 따라 따로 commit한다.
+- main branch에서만 고친다. 다른 branch나 worktree에서 한 일은 main에 merge한 뒤 반영한다. main의 working tree에만 있는 변경이 상태를 바꾸면, 그 변경을 "지금 상태"에 적고 commit되지 않았다고 밝힌다. 그 변경을 commit할 때 같은 commit에서 이 말을 지운다.
+- main에서 한 일은 `STATUS.md` 수정을 그 작업의 commit에 함께 넣는다. 이미 commit한 일이나 merge한 일, 새 할 일을 반영할 때처럼 함께 넣을 commit이 없으면, 그 프로젝트의 commit 규칙에 따라 따로 commit한다.
 
 ## 쓰는 법
 

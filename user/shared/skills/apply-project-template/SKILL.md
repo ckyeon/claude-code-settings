@@ -26,7 +26,7 @@ template은 이 skill 디렉터리의 `apply-template`이 복사한다. 이 파�
 
 ## 2. 한 번 묻는다
 
-파일을 만들거나 scaffolder를 돌리기 전에 "`<종류>` template을 적용할까요?"라고 한 번 묻는다. template이 더하는 것을 함께 적는다. permission, project skill, 설치할 plugin이 여기에 들어가며, 종류별 template의 `.claude/settings.json`과 `.claude/skills/`를 읽어 확인한다.
+파일을 만들거나 scaffolder를 돌리기 전에 "`<종류>` template을 적용할까요?"라고 한 번 묻는다. template이 더하는 것을 함께 적는다. permission과 설치할 plugin이 여기에 들어가며, 종류별 template의 `.claude/settings.json`을 읽어 확인한다.
 
 - 승인하면 3단계로 간다.
 - 거절하면 요청받은 일만 하고, 이 세션에서는 다시 묻지 않는다.
@@ -39,6 +39,7 @@ template은 이 skill 디렉터리의 `apply-template`이 복사한다. 이 파�
 
 - **create-next-app**: `--no-agents-md`를 주지 않는다. `AGENTS.md`는 4단계에서 `CLAUDE.md`가 불러온다.
 - **HyperFrames `init`**: 언제나 `HYPERFRAMES_SKIP_SKILLS=1`을 붙인다. 이 변수가 없으면 skill이 `~/.claude/skills`에 복사되는데, 그곳은 설정 repo의 `user/shared/skills`다.
+- **Remotion `create-video`**: skill 설치를 건너뛴다(`--yes` 또는 "Skip skill installation"). 설치하면 `.claude/skills`가 symlink가 되어 4단계가 template을 복사하지 못한다.
 
 HyperFrames는 `AGENTS.md`와 같은 내용의 `CLAUDE.md`를 만든다. `cmp CLAUDE.md AGENTS.md`로 같은지 확인하고, 같으면 `CLAUDE.md`를 지운다. 다르면 멈추고 사용자에게 묻는다.
 
@@ -62,7 +63,7 @@ scaffolder가 프로젝트 디렉터리를 새로 만들었으면, 4단계부터
 claude plugin install <plugin>@<marketplace> --scope project
 ```
 
-- **marketplace가 이 기기에 등록되어 있지 않다는 오류가 나면** 그 plugin은 건너뛴다. 사용자에게 이 기기가 아직 재현되지 않았다고 알린다. 그리고 template의 `extraKnownMarketplaces`에 적힌 repo로 `claude plugin marketplace add <owner>/<repo>`를 안내한다. 이 명령은 사용자가 실행한다. `--scope` 없이 실행하면 설정 repo의 `user/shared/settings.json`이 바뀌기 때문이다.
+- **marketplace가 이 기기에 등록되어 있지 않다는 오류가 나면** 그 plugin은 건너뛴다. 사용자에게 이 기기가 아직 재현되지 않았다고 알린다. 그리고 `claude plugin marketplace add anthropics/claude-plugins-official`을 안내한다. 이 명령은 사용자가 실행한다. `--scope` 없이 실행하면 설정 repo의 `user/shared/settings.json`이 바뀌기 때문이다.
 - **`Host key verification failed`가 나면** `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`을 붙여 한 번 더 실행한다.
 
 모든 plugin이 설치되거나 건너뛴 이유가 사용자에게 전달되면 이 단계가 끝난다.

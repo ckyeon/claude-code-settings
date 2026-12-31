@@ -17,7 +17,7 @@ description: ffmpeg로 영상과 오디오 파일을 가공하는 검증된 reci
    ```bash
    ffprobe -v error -show_entries format=duration:stream=index,codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of compact <입력>
    ```
-3. **출력 위치.** 원본은 읽기만 하고, 결과와 중간 파일(pass log, transform 파일, 목록 파일)은 `edit/` 아래에 새 이름으로 쓴다. git repo 안이면 `edit/`와 영상 파일이 무시되는지 `git status`로 확인하고, 아니면 `.gitignore`에 넣을지 사용자에게 묻는다.
+3. **출력 위치.** 원본은 읽기만 하고, 결과와 중간 파일(pass log, transform 파일, 목록 파일)은 `edit/` 아래에 새 이름으로 쓴다. git repo 안이면 영상 파일이 무시되는지 `git check-ignore -v <파일>`로 확인한다. 출력이 없는 파일은 무시되지 않으므로 `.gitignore`에 넣을지 사용자에게 묻는다.
 4. **검증.** 출력의 길이와 해상도를 `ffprobe`로 재서 기대값과 비교한다. 재인코딩한 결과는 길이 차이가 1 frame 이내여야 한다. 화면에 보이는 결과(자막, 텍스트, overlay, crop, 색)는 frame을 뽑아 이미지로 열어 본다.
    ```bash
    mkdir -p edit/verify && ffmpeg -v error -ss <초> -i edit/out.mp4 -frames:v 1 edit/verify/frame.png

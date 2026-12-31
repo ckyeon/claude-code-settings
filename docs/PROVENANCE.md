@@ -168,12 +168,12 @@ mkdir -p user/shared/mcp/<name>
 $EDITOR user/shared/mcp/<name>/README.md   # see canonical example below
 bin/adopt --from <upstream-repo-url> \
           [--commit <sha>] \
-          --path <path-in-repo>            # use '.' if the whole repo is the server \
+          --path <path-in-repo> \
           --to user/shared/mcp/<name> \
           --mode inspired-by --license <SPDX>
 ```
 
-For servers with no public source (hosted-only HTTP MCPs without a published repo), skip step 2 — the README alone is enough. `lib/declarations.py` counts every directory under `user/shared/mcp/` as a declaration, so sidecar presence is optional. `bin/check-integrity` rejects a declaration whose README is missing.
+Use `.` for `<path-in-repo>` when the whole repo is the server. For servers with no public source (hosted-only HTTP MCPs without a published repo), skip step 2 — the README alone is enough. `lib/declarations.py` counts every directory under `user/shared/mcp/` as a declaration, so sidecar presence is optional. `bin/check-integrity` rejects a declaration whose README is missing.
 
 `install.sh` / `uninstall.sh` print MCP-name hints reminding you to run `claude mcp add` (or `claude mcp remove`) on each machine.
 

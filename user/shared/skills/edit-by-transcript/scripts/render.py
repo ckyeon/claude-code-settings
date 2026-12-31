@@ -190,9 +190,10 @@ def main():
     edl_path = Path(args.edl)
     edl = json.loads(edl_path.read_text())
     clips = edit_dir / "clips"
-    if clips.exists():
-        shutil.rmtree(clips)
-    clips.mkdir(parents=True)
+    clips.mkdir(parents=True, exist_ok=True)
+    # Clear only what this script writes. The folder may hold the user's own clips.
+    for old in [*clips.glob("seg_[0-9][0-9][0-9].mkv"), clips / "concat.txt", clips / "base.mkv", clips / "composite.mkv"]:
+        old.unlink(missing_ok=True)
 
     infos = {k: probe(v) for k, v in edl["sources"].items()}
     first = infos[edl["ranges"][0]["source"]]

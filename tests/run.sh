@@ -268,6 +268,14 @@ caller 'Then run `/reload-plugins`.'
 out="$(run bin/check-integrity --strict)"; rc=$?
 eq "a Claude Code built-in is not a skill reference" "$rc" "0"
 
+caller 'Then run `/teach`.'
+out="$(run bin/check-integrity --strict)"; rc=$?
+eq "a bare name of a skill removed on purpose does not warn" "$rc" "0"
+
+caller 'Use the `/teach` skill first.'
+out="$(run bin/check-integrity)"; rc=$?
+eq "handing work to a removed skill still exits 1" "$rc" "1"
+
 caller 'See [the notes](missing.md).'
 out="$(run bin/check-integrity)"; rc=$?
 eq "a broken relative link exits 1" "$rc" "1"
