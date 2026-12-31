@@ -45,18 +45,6 @@ _Last generated: 2027-01-01_
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `c799c855` | `src/fetch` | inspired-by | MIT | 2026-11-25 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `b502fd9f` | `src/fetch` | inspired-by | MIT | 2026-12-02 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `27190e14` | `src/fetch` | inspired-by | MIT | 2026-12-24 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `b1e1eb1a` | `src/sequentialthinking` | inspired-by | MIT | 2026-05-22 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `76d64c82` | `src/sequentialthinking` | inspired-by | MIT | 2026-08-05 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `579c3903` | `src/sequentialthinking` | inspired-by | MIT | 2026-09-01 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `2e3e4c7a` | `src/sequentialthinking` | inspired-by | MIT | 2026-09-02 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `d73f99ef` | `src/sequentialthinking` | inspired-by | MIT | 2026-09-05 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `5abed86c` | `src/sequentialthinking` | inspired-by | MIT | 2026-10-09 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `bbb701e7` | `src/sequentialthinking` | inspired-by | MIT | 2026-10-15 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `194cc86e` | `src/sequentialthinking` | inspired-by | MIT | 2026-10-29 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `36380287` | `src/sequentialthinking` | inspired-by | MIT | 2026-11-11 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `c799c855` | `src/sequentialthinking` | inspired-by | MIT | 2026-11-25 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `b502fd9f` | `src/sequentialthinking` | inspired-by | MIT | 2026-12-02 |
-| `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `27190e14` | `src/sequentialthinking` | inspired-by | MIT | 2026-12-24 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `fa59bc90` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-09-29 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `b860d6f2` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-10-09 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `c2bdb427` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-10-15 |
@@ -637,18 +625,6 @@ _Last generated: 2027-01-01_
 - `user/shared/mcp/fetch` (inspired-by @ `c799c855`, MIT)
 - `user/shared/mcp/fetch` (inspired-by @ `b502fd9f`, MIT)
 - `user/shared/mcp/fetch` (inspired-by @ `27190e14`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `b1e1eb1a`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `76d64c82`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `579c3903`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `2e3e4c7a`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `d73f99ef`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `5abed86c`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `bbb701e7`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `194cc86e`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `36380287`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `c799c855`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `b502fd9f`, MIT)
-- `user/shared/mcp/sequential-thinking` (inspired-by @ `27190e14`, MIT)
 
 ### https://github.com/multica-ai/andrej-karpathy-skills.git
 

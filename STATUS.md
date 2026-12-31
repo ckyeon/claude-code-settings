@@ -15,7 +15,6 @@
 
 ## 다음 할 일
 
-- MCP server `sequential-thinking`을 지울지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - 설정 `skipDangerousModePermissionPrompt`를 지울지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - 내용이 같은 `user/mac`과 `user/linux`를 합칠지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - git guard hook이 `git reset --keep`을 계속 막을지 정하는 일이 남았다. 막힘: 사용자의 결정. ADR 0236
@@ -23,7 +22,7 @@
 - `edit-by-transcript`의 `render.py --subtitles`가 자막 단어를 빠뜨리는 문제를 고치는 일이 남았다. whisper 전사로 시험한 문장 195개 가운데 18개에서 나왔다.
 - `gh`를 설치하고 로그인하는 방법을 `docs/machine-setup.md`에 적는 일이 남았다.
 - Herdr desktop app을 설치하는 방법을 `docs/machine-setup.md`에 적는 일이 남았다.
-- 다른 Mac에서 2026-12-31의 변경을 받으면: 지운 plugin, MCP server, herdr script, 끊어진 link를 그 Mac에서 지우는 일이 남았다. 명령은 ADR 0225, 0228, 0230, 0233에 있다.
+- 다른 Mac에서 2026-12-31 이후의 변경을 받으면: 지운 plugin, MCP server, herdr script, 끊어진 link를 그 Mac에서 지우는 일이 남았다. 명령은 ADR 0225, 0228, 0230, 0233, 0238에 있다.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - 2027년 1월 말: user scope로 옮긴 `ffmpeg-recipes`와 `edit-by-transcript`가 불렸는지 확인하는 일이 남았다. 불리지 않았으면 지운다. ADR 0218
@@ -36,6 +35,7 @@
 
 ## 최근 끝낸 일
 
+- 2027-01-01 쓰이지 않던 MCP server `sequential-thinking`을 지움
 - 2027-01-01 잘못 지운 `teach` skill을 되살림
 - 2026-12-31 ADR 0225부터 0235까지의 변경을 다시 검토해 고침
 - 2026-12-31 실제 동작과 어긋난 안내 둘과 도구 둘을 고침
@@ -45,7 +45,6 @@
 - 2026-12-31 git guard hook이 이름을 적은 파일 되돌리기는 통과시키고 폴더 되돌리기는 막게 함
 - 2026-12-31 herdr TUI용 skill과 hook, agent 여럿을 운영하는 fleet skill을 지움
 - 2026-12-31 쓰지 않는 plugin 셋(`hookify`, `codex`, `typescript-lsp`), MCP server `github`, skill `craft-goal`, eval 조건 `off-all`을 지움
-- 2026-12-31 ADR 0215부터 0223까지의 변경을 다시 검토해 고침
 
 ## 자세한 문서
 
