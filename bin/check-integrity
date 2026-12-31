@@ -62,7 +62,7 @@ if os.path.isdir(plugin_cache):
 # Claude Code built-ins that skills legitimately name in prose.
 NOT_A_SKILL = {
     "tmp", "usr", "etc", "var", "opt", "home", "bin", "lib", "dev", "proc",
-    "goal", "plan", "settings", "workflows", "auto-approve", "config",
+    "goal", "plan", "settings", "workflows", "config",
     "help", "clear", "compact", "review", "init", "agents", "docs", "cli",
     "reload-plugins",
     # Removed on purpose, still named by the copied router ask-matt (ADR 0217).
