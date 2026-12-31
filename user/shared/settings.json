@@ -1,11 +1,11 @@
 {
-  "model": "opus[1m]",
   "permissions": {
     "allow": [
       "Read(~/.claude/skills/**)",
       "Read(//**/claude-code-settings/user/shared/skills/**)"
     ]
   },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -114,7 +114,7 @@
       "effortLevel": "xhigh"
     },
     "claude-opus-5-6": {
-      "effortLevel": "medium"
+      "effortLevel": "xhigh"
     }
   },
   "tui": "fullscreen",
