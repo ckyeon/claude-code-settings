@@ -89,7 +89,6 @@
     "enabled": true,
     "mode": "hold"
   },
-  "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
   "verbose": false,
   "remoteControlAtStartup": true,

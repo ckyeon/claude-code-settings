@@ -15,7 +15,6 @@
 
 ## 다음 할 일
 
-- 설정 `skipDangerousModePermissionPrompt`를 지울지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - 내용이 같은 `user/mac`과 `user/linux`를 합칠지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - 등록을 지운 MCP server `github`의 PAT를 GitHub에서 지우는 일이 남았다. 막힘: 사용자의 작업. ADR 0228
 - `gh`를 설치하고 로그인하는 방법을 `docs/machine-setup.md`에 적는 일이 남았다.
@@ -33,6 +32,7 @@
 
 ## 최근 끝낸 일
 
+- 2027-01-01 쓰지 않는 모드의 확인 창을 끄던 설정 `skipDangerousModePermissionPrompt`를 지움
 - 2027-01-01 `edit-by-transcript`의 자막이 단어를 빠뜨리거나 보이지 않던 버그를 고침
 - 2027-01-01 git guard hook이 `git reset --keep`을 통과시키게 함
 - 2027-01-01 쓰이지 않던 MCP server `sequential-thinking`을 지움
@@ -42,7 +42,6 @@
 - 2026-12-31 쓰이지 않는 effort 값, 끝난 노트북 이전 문서, 필요 없는 `.gitkeep`을 지움
 - 2026-12-31 subagent의 이름과 시간을 틀리게 보여 주던 status line script를 지움
 - 2026-12-31 `edit-by-transcript`가 잰 무음을 대부분 빠뜨리던 버그를 고침
-- 2026-12-31 git guard hook이 이름을 적은 파일 되돌리기는 통과시키고 폴더 되돌리기는 막게 함
 
 ## 자세한 문서
 
