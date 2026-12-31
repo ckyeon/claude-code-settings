@@ -15,7 +15,7 @@
 
 ## 다음 할 일
 
-- 2026-12-31 리뷰에서 지우거나 바꾸기로 한 항목(eval 조건 `off-all`, MCP server `github`, `typescript-lsp`, herdr TUI skill, `guard-destructive-git.py`의 규칙, `edit-by-transcript`의 버그, 쓰지 않는 설정과 문서, 문서와 코드가 어긋난 곳)이 남았다.
+- 2026-12-31 리뷰에서 지우거나 바꾸기로 한 항목(MCP server `github`, `typescript-lsp`, herdr TUI skill, `guard-destructive-git.py`의 규칙, `edit-by-transcript`의 버그, 쓰지 않는 설정과 문서, 문서와 코드가 어긋난 곳)이 남았다.
 - MCP server `sequential-thinking`을 지울지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
@@ -29,7 +29,7 @@
 
 ## 최근 끝낸 일
 
-- 2026-12-31 쓰지 않는 plugin `hookify`와 `codex`, skill `craft-goal`을 지움
+- 2026-12-31 쓰지 않는 plugin `hookify`와 `codex`, skill `craft-goal`, eval 조건 `off-all`을 지움
 - 2026-12-31 ADR 0215부터 0223까지의 변경을 다시 검토해 고침
 - 2026-12-31 공개 문서에서 다른 프로젝트를 이름 대신 일반적인 말로 적음
 - 2026-12-31 `CLAUDE.md`에서 가끔 쓰는 절차를 문서와 skill로 옮김

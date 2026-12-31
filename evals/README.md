@@ -39,7 +39,6 @@ evals/run.py summarize evals/results/<dir>
 | `on` | 없음 | |
 | `off-memory` | `CLAUDE.md`와 `rules/` | `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1` |
 | `off-skills` | 모든 skill | `--disable-slash-commands` |
-| `off-all` | 모든 customization | `--safe-mode` |
 | `on-mirror` | 없음. `off-rules`와 비교하는 기준 | mirror 디렉터리와 token |
 | `off-rules` | `rules/` | `rules`를 뺀 mirror 디렉터리와 token |
 

@@ -33,7 +33,6 @@ ARMS = {
     "on": ({}, []),
     "off-memory": ({"CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1"}, []),
     "off-skills": ({}, ["--disable-slash-commands"]),
-    "off-all": ({}, ["--safe-mode"]),
 }
 # Arms that run from a config dir mirroring ~/.claude minus the listed entries.
 # A fresh config dir has its own Keychain entry, so these arms sign in with a
