@@ -50,7 +50,8 @@ grey='\033[90m'; bold='\033[1m'; reset='\033[0m'
 line1=""
 
 if [ -n "$cwd" ]; then
-  line1="${blue}${cwd/#$HOME/\~}${reset}"
+  tilde='~'  # bash 3.2 keeps the backslash of a quoted \~, and newer bash expands a bare ~
+  line1="${blue}${cwd/#$HOME/$tilde}${reset}"
 fi
 
 if [ -n "$cwd" ]; then
