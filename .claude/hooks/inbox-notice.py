@@ -24,8 +24,8 @@ def main() -> None:
         "systemMessage": "설정 건의 %d건이 inbox/에 있습니다." % count,
         "hookSpecificOutput": {
             "hookEventName": "SessionStart",
-            "additionalContext": "inbox/에 처리하지 않은 건의가 %d건 있다. 사용자가 처리를 요청하면 CLAUDE.md의 "
-                                 "\"Process suggestions\" 절차를 따른다." % count,
+            "additionalContext": "inbox/에 처리하지 않은 건의가 %d건 있다. 사용자가 처리를 요청하면 "
+                                 "process-suggestions skill을 쓴다." % count,
         },
     }, sys.stdout, ensure_ascii=False)
 

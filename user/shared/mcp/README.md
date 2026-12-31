@@ -56,6 +56,8 @@ Secrets — API keys, tokens, OAuth refresh tokens — must never appear here. T
    Omit `--commit` to pin upstream HEAD. For servers with no public source (hosted-only HTTP MCPs without a published repo), skip this step — the README alone is enough.
 3. Register on this machine (or any new machine) by running the command from the new README. `install.sh` prints a reminder listing declared servers so you don't forget.
 
+In a `claude mcp add` command, `--header` and `-e` take several values each and swallow the arguments that follow. Put `--header "Key: value"` after the URL. Put `-e KEY=value` between `<name>` and the `--` that starts a stdio server's command.
+
 ## Declared servers
 
 Run `ls user/shared/mcp/` or check `SOURCES.md` for the current set. Canonical example: [`context7/`](context7/).

@@ -92,7 +92,7 @@ When an item draws from multiple upstream sources (combining ideas from several 
 
 ```bash
 bin/adopt --from <repo-url> \
-          --commit <sha-7-to-40> \
+          [--commit <sha-7-to-40>] \
           --path <path-in-source-repo> \
           --to <local-destination> \
           --mode copied|inspired-by \
@@ -100,15 +100,21 @@ bin/adopt --from <repo-url> \
           [--notes "..."]
 ```
 
+Without `--commit` it pins upstream HEAD. `bin/adopt --help` lists every option.
+
 What it does:
 1. Validates arguments
 2. Clones the upstream blobless and resolves the short SHA to a full 40-character SHA
 3. For `copied` mode: sparse-checks-out and copies `<path>` to `<to>`
 4. For `inspired-by` mode: skips the copy (your local implementation must already exist at `<to>`)
 5. Writes or appends to the sidecar JSON
-6. Prints a suggested `git commit` command (with trailers) — you run it yourself
+6. Refreshes `SOURCES.md` with `bin/sources-index`, then runs `bin/check-integrity`
+7. Prints a `git commit` command with trailers for you to run. With `--commit-now` it makes that commit itself, without an ADR or a `STATUS.md` update
 
-`bin/adopt` never commits on your behalf. You control the commit boundary, including bundling unrelated edits.
+What to do after it:
+1. Review the diff and the new sidecar.
+2. **Adopt what it delegates to.** An item whose delegates are missing does nothing. Resolve every integrity error before you commit. It usually means the item calls a skill that is not adopted yet.
+3. Commit, together with `SOURCES.md`, the ADR, and the `STATUS.md` update. The trailers are for a commit whose only change is adopting one item. A commit that adopts several items, or adopts one as part of a larger change such as a new project template, names them in its message instead (ADR 0114). A re-pin commit carries no trailers either, because the sidecars already record each source and commit.
 
 ## Using `bin/sources-index`
 
@@ -120,20 +126,20 @@ Walks the repo for every `*.provenance.json` file and rewrites `SOURCES.md` with
 - **By path** — every adopted item with source, commit, mode, license, date
 - **By source** — same items grouped by upstream repo
 
-Run it after every `adopt`, or as a pre-commit hook if you want full automation.
+`bin/adopt` and `bin/re-pin` run it for you. Run it yourself after you move, delete, or hand-edit a sidecar.
 
 ## Declaring plugins
 
 When a Claude Code plugin (with `.claude-plugin/plugin.json`) is installed via the official marketplace flow (`/plugin install <name>@<marketplace>`), the runtime artifact lives under `~/.claude/plugins/cache/<marketplace>/<name>/<version>/` and is managed by Claude Code's plugin CLI — not by this repo. To declare the plugin and record which upstream commit you last reviewed, keep a directory with no source in it:
 
 1. Create `user/shared/plugins/<name>/` with a short `README.md` explaining that the directory is a declaration (no source vendored). The README satisfies `bin/adopt --mode inspired-by`'s "destination must exist" requirement.
-2. Run `bin/adopt --mode inspired-by` against that directory with the upstream `--path plugins/<name>` and the commit SHA.
+2. Run `bin/adopt --mode inspired-by` against that directory with the upstream `--path plugins/<name>`.
+3. Run `/plugin install <name>@<marketplace>` in a Claude Code session. It adds the plugin to `enabledPlugins` in `user/shared/settings.json`, so put that file in the same commit. A third-party marketplace needs `/plugin marketplace add <owner>/<repo>` first.
 
 ```bash
 mkdir -p user/shared/plugins/<name>
 $EDITOR user/shared/plugins/<name>/README.md   # see the canonical example below
 bin/adopt --from <marketplace-repo-url> \
-          --commit <sha> \
           --path plugins/<name> \
           --to user/shared/plugins/<name> \
           --mode inspired-by --license <SPDX>
@@ -143,6 +149,8 @@ This produces a sidecar with `adopted-as: "inspired-by"` and no source files. `b
 
 The sidecar deliberately does **not** record the marketplace — that lives in `settings.json` (`enabledPlugins` for the plugin's marketplace, `extraKnownMarketplaces` for a third-party marketplace's repo), and the install scripts read it from there. Duplicating it into the sidecar would let the two disagree, and it can't be derived from the sidecar's `source` URL: `openai/codex-plugin-cc` is registered as the `openai-codex` marketplace.
 
+`marketplace add` declares the marketplace in user settings by default, and user settings is `user/shared/settings.json`. A marketplace that only one project outside this repo uses belongs to that project: run `claude plugin marketplace add <owner>/<repo> --scope project` from the project's directory. To move a declaration that already landed here, add it at project scope first, then run `claude plugin marketplace remove <name> --scope user`. Keep the `--scope`: without it, `remove` drops the declaration from every scope, and removing the last declaration of a marketplace uninstalls every plugin installed from it (ADR 0095).
+
 Canonical example in this repo:
 - `user/shared/plugins/hookify/` — plugin whose Python codebase cannot be split sensibly
 
@@ -150,7 +158,7 @@ When to prefer this over **split adoption** (copying skills/commands out of a pl
 
 ## Declaring MCP servers
 
-Model Context Protocol (MCP) servers are registered per-machine via `claude mcp add ...` (or via claude.ai connector activation for hosted ones), and the registration — including any API-key headers — lives in machine-local `~/.claude.json` (or `~/.claude/mcp.json` on some setups). That file holds secrets and is **never** committed here. To declare which servers belong to the user-scope setup, mirror how plugins are declared:
+Not every server is declared here. `user/shared/mcp/README.md` § "Where a server goes" has the rule. Declared Model Context Protocol (MCP) servers are registered per-machine via `claude mcp add ...`, and the registration — including any API-key headers — lives in machine-local `~/.claude.json` (or `~/.claude/mcp.json` on some setups). That file holds secrets and is **never** committed here. To declare which servers belong to the user-scope setup, mirror how plugins are declared:
 
 1. Create `user/shared/mcp/<name>/` with a `README.md` describing what the server provides and the exact `claude mcp add ...` registration command. Use placeholders (`<your-api-key>`) for any secret values — never paste real credentials.
 2. If the server has a public upstream repo (the server source, not the hosted backend), pin a commit via `bin/adopt --mode inspired-by`:
@@ -196,7 +204,7 @@ Each provenance entry records the upstream `license`. The auto-generated `SOURCE
 | `bin/adopt` | Adoption helper — record sources |
 | `bin/re-pin` | Move the pin of items already recorded |
 | `bin/sources-index` | Regenerate `SOURCES.md` |
-| `bin/check-integrity` | Static validation of sidecars and skill cross-references |
+| `bin/check-integrity` | Static validation. Checks skill frontmatter and cross-references, relative links, sidecars, plugin and MCP declarations, the lists of template kinds, ADR prose, and the copies `claude-ai/copies.json` declares |
 | `lib/sidecars.py` | Reads, appends to, and validates sidecars. Every tool goes through it |
 | `lib/gitclone.py` | Clones an upstream, trying again after a failure. Every tool that clones goes through it |
 | `SOURCES.md` | Auto-generated index, committed alongside content |
