@@ -17,7 +17,6 @@
 
 - 설정 `skipDangerousModePermissionPrompt`를 지울지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - 내용이 같은 `user/mac`과 `user/linux`를 합칠지 정하는 일이 남았다. 막힘: 사용자의 결정.
-- git guard hook이 `git reset --keep`을 계속 막을지 정하는 일이 남았다. 막힘: 사용자의 결정. ADR 0236
 - 등록을 지운 MCP server `github`의 PAT를 GitHub에서 지우는 일이 남았다. 막힘: 사용자의 작업. ADR 0228
 - `edit-by-transcript`의 `render.py --subtitles`가 자막 단어를 빠뜨리는 문제를 고치는 일이 남았다. whisper 전사로 시험한 문장 195개 가운데 18개에서 나왔다.
 - `gh`를 설치하고 로그인하는 방법을 `docs/machine-setup.md`에 적는 일이 남았다.
@@ -35,6 +34,7 @@
 
 ## 최근 끝낸 일
 
+- 2027-01-01 git guard hook이 `git reset --keep`을 통과시키게 함
 - 2027-01-01 쓰이지 않던 MCP server `sequential-thinking`을 지움
 - 2027-01-01 잘못 지운 `teach` skill을 되살림
 - 2026-12-31 ADR 0225부터 0235까지의 변경을 다시 검토해 고침
@@ -44,7 +44,6 @@
 - 2026-12-31 `edit-by-transcript`가 잰 무음을 대부분 빠뜨리던 버그를 고침
 - 2026-12-31 git guard hook이 이름을 적은 파일 되돌리기는 통과시키고 폴더 되돌리기는 막게 함
 - 2026-12-31 herdr TUI용 skill과 hook, agent 여럿을 운영하는 fleet skill을 지움
-- 2026-12-31 쓰지 않는 plugin 셋(`hookify`, `codex`, `typescript-lsp`), MCP server `github`, skill `craft-goal`, eval 조건 `off-all`을 지움
 
 ## 자세한 문서
 

@@ -42,8 +42,11 @@ class Refusal(unittest.TestCase):
                 self.assertIsNone(hook.refusal(command, self.dir))
 
     def test_commands_that_reach_the_whole_tree_are_blocked(self):
-        self.blocks("git reset --hard", "git reset --keep HEAD~1", "git clean -fd", "git checkout --force main",
-                    "LANG=C git reset --hard", "git reset \\\n  --hard", "(cd sub && git reset --hard)", "(git reset --hard)")
+        self.blocks("git reset --hard", "git clean -fd", "git checkout --force main", "LANG=C git reset --hard",
+                    "git reset \\\n  --hard", "(cd sub && git reset --hard)", "(git reset --hard)")
+
+    def test_a_reset_that_git_itself_stops_before_losing_changes_passes(self):
+        self.passes("git reset --keep HEAD~1", "git reset --keep")
 
     def test_a_dot_a_slash_or_a_glob_is_blocked_with_or_without_a_commit(self):
         self.blocks("git restore .", "git checkout .", "git checkout -- src/", "git checkout HEAD -- src/",

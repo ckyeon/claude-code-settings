@@ -13,6 +13,7 @@ git은 실행하지 않으므로 그 경로에 잃을 변경이 있는지는 확
 
 막지 않는 것: `git restore <파일> <파일>`이나 `git checkout HEAD -- <파일>`처럼 파일 이름을 하나씩 적은 명령, branch 이동,
 `git checkout -b`, 그리고 `git restore --staged`처럼 index만 되돌리고 작업 트리는 건드리지 않는 명령.
+`git reset --keep`도 막지 않는다. 옮겨 갈 commit과 겹치는 변경이 있으면 git이 스스로 멈춘다.
 `git restore`는 위치 인자가 언제나 경로이므로 `--` 없이 파일 하나만 적어도 경로로 본다.
 뮤테이션 검사처럼 고쳤다가 되돌리는 작업은 이 좁은 형태로 쓴다.
 
@@ -54,7 +55,7 @@ _NAME_FILES = (
 )
 _COMMIT_FIRST = (
     "남길 변경이 있으면 먼저 commit한다. 버릴 변경은 파일 이름을 하나씩 적어 되돌린다: `git restore <파일> <파일>`\n"
-    "다른 commit으로 옮기려면 그 뒤에 `git switch`나 `git merge --ff-only`를 쓴다. 두 명령은 잃을 변경이 있으면 멈추지만, "
+    "다른 commit으로 옮기려면 `git switch`, `git merge --ff-only`, `git reset --keep <commit>` 가운데 하나를 쓴다. 겹치는 변경이 있으면 멈추지만, "
     "ignore된 파일은 덮어쓸 수 있다."
 )
 _NAME_UNTRACKED = (
@@ -118,7 +119,7 @@ def wide_revert(arguments: list[str], folders: list[str]) -> tuple[str, str] | N
     if not arguments:
         return None
     subcommand, rest = arguments[0], arguments[1:]
-    if subcommand == "reset" and ("--hard" in rest or "--keep" in rest):
+    if subcommand == "reset" and "--hard" in rest:
         return "`git reset --hard`는 commit하지 않은 변경을 저장소 전체에서 지운다", _COMMIT_FIRST
     if subcommand == "clean" and any(option.startswith("-") and "f" in option.lstrip("-") for option in rest):
         return "`git clean -f`는 추적하지 않는 파일을 지운다", _NAME_UNTRACKED
