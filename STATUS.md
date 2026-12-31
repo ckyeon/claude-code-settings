@@ -8,7 +8,7 @@
 
 ## 지금 상태
 
-- 2026-12-23에 이 기기에서 `bin/check-integrity`와 `bin/check-machine`에 오류가 없었다.
+- 2026-12-31에 이 기기에서 `bin/check-integrity`와 `bin/check-machine`에 오류가 없었다.
 - cloud environment의 setup script가 전역 지시문을 cloud 세션에 넣는다. 2026-12-23에 Project의 cloud thread가 세 파일을 모두 읽는 것을 확인했다. 이 environment를 고르지 않은 세션과 Project에는 닿지 않고, 한 번 시험했을 때 Project의 coordinator에도 닿지 않았다.
 - 전역 규칙 `adr.md`가 모든 프로젝트에 Nygard 방식의 ADR을 쓰게 한다. 2026-12-31에 임시 repo 네 개에서 의도대로 동작했다. 같은 날 push했고, cloud 세션이 이 규칙을 읽는지는 확인하지 않았다.
 - 기본 모델은 Opus 5.6, effort는 `xhigh`다. 이 모델의 eval은 `medium`에서 돌렸고, 해롭다고 볼 설정은 나오지 않았다.
@@ -27,6 +27,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-31 공개 문서에서 다른 프로젝트를 이름 대신 일반적인 말로 적음
 - 2026-12-31 `CLAUDE.md`에서 가끔 쓰는 절차를 문서와 skill로 옮김
 - 2026-12-31 `skill-creator`를 claude.ai에서 동기화되는 사본 하나로 줄임
 - 2026-12-31 쓰지 않는 plugin 둘을 지우고 claude.ai에서 동기화되는 plugin 셋을 끔
@@ -36,7 +37,6 @@
 - 2026-12-31 Opus 5.6의 기본 effort를 `xhigh`로 바꿈
 - 2026-12-31 STATUS.md를 작업 commit에 함께 넣고 commit hash를 빼도록 규칙을 바꿈
 - 2026-12-31 ADR 규칙에서 글자 수 상한을 뺌
-- 2026-12-31 모든 프로젝트에 적용하는 ADR 규칙을 더함
 
 ## 자세한 문서
 

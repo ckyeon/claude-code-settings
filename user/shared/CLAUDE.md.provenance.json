@@ -25,7 +25,7 @@
       "source": "self",
       "adopted-as": "inspired-by",
       "adopted-at": "2026-10-15",
-      "notes": "Extended 'Verify, don't recall' to repo facts cited as evidence for a decision handed to the user (ADR 0092). Source: an infra/data session retro where a narrow grep and a proposal summary led to wrong decision evidence."
+      "notes": "Extended 'Verify, don't recall' to repo facts cited as evidence for a decision handed to the user (ADR 0092). Source: a session retro in another project where a narrow grep and a proposal summary led to wrong decision evidence."
     },
     {
       "source": "self",

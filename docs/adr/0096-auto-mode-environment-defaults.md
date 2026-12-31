@@ -5,7 +5,7 @@
 ## 경위
 
 - 공식 문서(code.claude.com/docs/en/auto-mode-config)는 "The classifier doesn't read `autoMode` from project settings in `.claude/settings.json` or `.claude/settings.local.json`."라고 적는다. `/auto-mode-setup`은 지금 프로젝트의 CLAUDE.md, README, remote, 최근 세션을 읽어 초안을 만들고, 받아들이면 `~/.claude/settings.json`에 쓴다. 이 기계에서 그 파일은 `user/shared/settings.json`을 가리키는 symlink다.
-- 고치기 전에 `~/workspace/app-in-toss`와 `/tmp`에서 `claude auto-mode config`를 실행했더니 Trusted repo가 `ckyeon/claude-code-settings`로 나왔다.
+- 고치기 전에 다른 프로젝트의 디렉터리와 `/tmp`에서 `claude auto-mode config`를 실행했더니 Trusted repo가 `ckyeon/claude-code-settings`로 나왔다.
 - 초안은 `"$defaults"` 없이 저장되었다. 기본 항목 21개 중 9개를 줄여 쓰면서 기본 문구의 단서가 빠졌다. visibility가 secret과 민감 데이터를 어느 repo에도 허용하지 않는다는 문장, 다른 repo는 private으로 간주한다는 규칙, instance-metadata credential은 task credential이 아니라는 단서가 그 예다.
 
 ## 결정
@@ -17,5 +17,5 @@
 
 ## Consequences
 
-- 고친 뒤 이 repo와 app-in-toss에서 `claude auto-mode config`의 environment는 22개다. 기본 21개가 원문 그대로 있고 더한 항목이 하나다. `allow`, `soft_deny`, `hard_deny`는 기본값 그대로다.
+- 고친 뒤 이 repo와 그 프로젝트에서 `claude auto-mode config`의 environment는 22개다. 기본 21개가 원문 그대로 있고 더한 항목이 하나다. `allow`, `soft_deny`, `hard_deny`는 기본값 그대로다.
 - `/auto-mode-setup`을 다시 돌리면 같은 모양의 초안이 나올 수 있다. 받아들이기 전에 Trusted repo와 Source control이 특정 repo로 고정되었는지 본다.

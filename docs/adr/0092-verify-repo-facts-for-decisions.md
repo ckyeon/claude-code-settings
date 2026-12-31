@@ -4,10 +4,10 @@
 
 ## Context
 
-2026-10-15에 infra/data 세션(data-35)이 retro에서 이 후보를 찾아 이 세션으로 넘겼다. personal-db의 설계 가이드 skill을 grilling으로 정하던 중, Claude가 결정의 근거로 든 repo 사실을 원본을 읽지 않고 전한 일이 두 번 있었다.
+2026-10-15에 다른 비공개 프로젝트의 세션이 retro에서 이 후보를 찾아 이 세션으로 넘겼다. 그 프로젝트의 설계 가이드 skill을 grilling으로 정하던 중, Claude가 결정의 근거로 든 repo 사실을 원본을 읽지 않고 전한 일이 두 번 있었다.
 
-- view가 `band`를 어떻게 쓰는지 판단할 때 `band = '...'`만 찾는 grep을 근거로 삼았다. 그래서 `band IN (...)`으로 목록 전체를 나누는 column을 놓쳤다.
-- 이전 리뷰에서 사용자가 `rename_skill`을 어떻게 고쳤는지를, operation을 읽지 않고 proposal의 `reason` 요약을 보고 전했다. 그 결과 고치기 전의 동작을 전했다.
+- view가 column 하나를 어떻게 쓰는지 판단할 때 `<column> = '...'`만 찾는 grep을 근거로 삼았다. 그래서 `<column> IN (...)`으로 목록 전체를 나누는 쓰임을 놓쳤다.
+- 이전 리뷰에서 사용자가 operation 하나를 어떻게 고쳤는지를, 그 operation을 읽지 않고 proposal의 `reason` 요약을 보고 전했다. 그 결과 고치기 전의 동작을 전했다.
 
 사용자는 두 근거를 믿고 동의했고, 잘못된 문구가 skill과 결정 문서에 들어갔다. 이 문제는 blind back-test가 두 번 실패한 뒤에야 드러났다. back-test 한 번에 subagent token이 약 14만 개 들었다.
 
@@ -28,7 +28,7 @@
 
 - 적용 범위를 "사용자에게 넘기는 결정의 근거"로 한정했다. 모든 사실 확인에 원본 읽기를 요구하지 않으므로 탐색 비용은 그대로다.
 - `evals/cases`에 이 규칙을 재는 case가 없다. 따라서 이 문장이 행동을 바꾸는지는 아직 측정하지 않았다. case를 추가하는 일은 후속 작업으로 남긴다.
-- infra/data는 자체 대책도 따로 둔다. back-test의 정답 목록에 확인한 근거(파일과 statement)를 적어 두는 문서다.
+- 그 프로젝트는 자체 대책도 따로 둔다. back-test의 정답 목록에 확인한 근거(파일과 statement)를 적어 두는 문서다.
 
 ## 번호
 

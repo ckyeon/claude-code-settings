@@ -1,10 +1,10 @@
 # 0144 — understand-anything은 쓰는 프로젝트에 local scope로 설치한다
 
-understand-anything plugin이 user scope에 켜져 있어서, 모든 세션에 skill 9개와 agent 10개의 설명이 들어왔다. 사용자는 이 plugin을 특정 프로젝트에서만 쓰려고 한다. 그래서 user scope에서 plugin과 marketplace 선언을 지우고, `user/shared/plugins/understand-anything/`의 선언도 지웠다. 앞으로는 ADR 0095의 `ait`처럼 그 plugin을 쓰는 프로젝트가 소유한다.
+understand-anything plugin이 user scope에 켜져 있어서, 모든 세션에 skill 9개와 agent 10개의 설명이 들어왔다. 사용자는 이 plugin을 특정 프로젝트에서만 쓰려고 한다. 그래서 user scope에서 plugin과 marketplace 선언을 지우고, `user/shared/plugins/understand-anything/`의 선언도 지웠다. 앞으로는 ADR 0095의 plugin처럼 그 plugin을 쓰는 프로젝트가 소유한다.
 
 ## 경위
 
-- `/understand`의 출력인 `.ua/knowledge-graph.json`은 `~/workspace/newsletter`(2026-09-26)와 `~/workspace/gigr/playable-phaser-template`(2026-09-09)에만 있었다. 두 곳 모두 그 뒤로 graph가 갱신되지 않았다.
+- `/understand`의 출력인 `.ua/knowledge-graph.json`은 다른 프로젝트 2곳(2026-09-26, 2026-09-09)에만 있었다. 두 곳 모두 그 뒤로 graph가 갱신되지 않았다.
 - 사용자는 지금 어느 프로젝트에도 설치하지 않기로 했다.
 
 ## 다시 쓸 때

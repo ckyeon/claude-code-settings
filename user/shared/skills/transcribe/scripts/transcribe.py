@@ -36,7 +36,7 @@ rate limit(429)은 응답의 대기 지시만큼 기다렸다 다시 보낸다(�
 GEMINI_TRANSCRIBE_API_KEY만 읽는다 — 범용 GEMINI_API_KEY는 다른 과금 프로젝트일 수
 있어 읽지 않는다. 과금은 입력과 출력을 합쳐 분당 약 0.005 USD(요금 페이지, 2026-11-23).
 
-원본: llm-wiki .claude/skills/intake/scripts/yt2raw.py의 Gemini 경로(2026-09-02
+원본: LLM wiki에 있는 전사 script의 Gemini 경로(2026-09-02
 실측 검증본)에서 위키 계약(raw/ 저장·유일성·Whisper 폴백)을 떼어낸 독립 복제.
 """
 

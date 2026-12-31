@@ -1,12 +1,12 @@
 # 0095 — repo 밖 프로젝트만 쓰는 marketplace는 그 프로젝트에 선언한다
 
-`claude plugin marketplace add`는 `--scope`를 주지 않으면 user settings에 marketplace를 선언하고, user settings는 이 repo의 `user/shared/settings.json`이다. 그래서 repo 밖 사이드 프로젝트 `~/workspace/app-in-toss`만 쓰는 `apps-in-toss` marketplace가 이 repo에 commit하지 않은 변경으로 남았다. 이런 marketplace는 그 프로젝트에서 `--scope project`로 선언하기로 하고, CLAUDE.md의 "Declare a plugin" 절에 적었다.
+`claude plugin marketplace add`는 `--scope`를 주지 않으면 user settings에 marketplace를 선언하고, user settings는 이 repo의 `user/shared/settings.json`이다. 그래서 repo 밖 사이드 프로젝트 하나만 쓰는 marketplace가 이 repo에 commit하지 않은 변경으로 남았다. 이런 marketplace는 그 프로젝트에서 `--scope project`로 선언하기로 하고, CLAUDE.md의 "Declare a plugin" 절에 적었다.
 
 ## 경위
 
-- plugin `ait@apps-in-toss`는 2026-10-11에 project scope로 설치했다. marketplace는 `--scope` 없이 추가해서 user scope에 선언되었다.
+- 그 marketplace의 plugin은 2026-10-11에 project scope로 설치했다. marketplace는 `--scope` 없이 추가해서 user scope에 선언되었다.
 - CLI 2.1.296의 `claude plugin marketplace add --help`는 "`--scope <scope>      Where to declare the marketplace: user (default), project, or local`"이라고 적는다. ADR 0059는 이 option을 다루지 않았다.
-- 2026-10-20에 사용자가 app-in-toss 디렉터리에서 `--scope project`로 선언을 더한 다음, `marketplace remove apps-in-toss --scope user`로 user scope 선언을 뺐다. 그 뒤 app-in-toss의 `.claude/settings.json`에는 `enabledPlugins`와 `extraKnownMarketplaces`가 함께 있고, `claude plugin list`는 `ait@apps-in-toss`를 project scope와 enabled로 보여 준다.
+- 2026-10-20에 사용자가 그 프로젝트의 디렉터리에서 `--scope project`로 선언을 더한 다음, `marketplace remove <marketplace> --scope user`로 user scope 선언을 뺐다. 그 뒤 그 프로젝트의 `.claude/settings.json`에는 `enabledPlugins`와 `extraKnownMarketplaces`가 함께 있고, `claude plugin list`는 그 plugin을 project scope와 enabled로 보여 준다.
 
 ## 순서
 
@@ -19,4 +19,4 @@
 ## Consequences
 
 - 이 repo가 선언하는 plugin의 marketplace는 지금처럼 user scope에 둔다. `openai-codex`, `understand-anything`, 그리고 template에서 쓰는 `remotion`이다. remotion을 template의 project scope에만 둘 수 있는지는 따로 정한다.
-- app-in-toss는 git repo가 아니라서 그 settings는 어디에도 백업되지 않는다. 그 프로젝트가 따로 챙길 일이다.
+- 그 프로젝트는 git repo가 아니라서 그 settings는 어디에도 백업되지 않는다. 그 프로젝트가 따로 챙길 일이다.

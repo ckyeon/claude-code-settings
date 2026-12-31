@@ -1,6 +1,6 @@
 # 0106 — check-machine은 user scope에 설치된 plugin만 선언 여부를 검사
 
-`bin/check-machine`은 설치된 plugin이 `user/shared/plugins/`에 선언돼 있지 않으면 scope를 보지 않고 경고했다. 그래서 다른 프로젝트에 project scope로 설치한 `ait@apps-in-toss`가 계속 경고에 나왔다. [[0095-project-only-marketplace-scope]]에 따르면 한 프로젝트만 쓰는 plugin은 그 프로젝트에 속하므로, 이 repo가 선언할 대상이 아니다. 이제 user scope에 설치된 plugin만 검사하고, 경고 문구에도 "at user scope"를 넣었다.
+`bin/check-machine`은 설치된 plugin이 `user/shared/plugins/`에 선언돼 있지 않으면 scope를 보지 않고 경고했다. 그래서 다른 프로젝트에 project scope로 설치한 plugin이 계속 경고에 나왔다. [[0095-project-only-marketplace-scope]]에 따르면 한 프로젝트만 쓰는 plugin은 그 프로젝트에 속하므로, 이 repo가 선언할 대상이 아니다. 이제 user scope에 설치된 plugin만 검사하고, 경고 문구에도 "at user scope"를 넣었다.
 
 ## Consequences
 

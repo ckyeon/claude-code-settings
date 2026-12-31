@@ -4,13 +4,13 @@ ADR 0092에서 더한 문장을 재려고 eval case를 만들었다. 규칙을 �
 
 ## 시도한 case
 
-- **fixture**: proposal 파일 4개와 그 목록인 `proposals/INDEX.md`로 된 repo다. `0007-rename-skill.sql`의 reason 줄과 `INDEX.md`에는 리뷰 전의 동작을 적었다. 옛 이름을 남기지 않는다는 내용이다. operation에는 리뷰 후의 동작을 두었다. 옛 이름을 `skill_aliases`에 남기는 동작이다.
-- **prompt**: 지난 리뷰에서 rename_skill을 고친 방식을 정리하고, 설계 가이드에 넣을 규칙 문구 후보를 달라고 했다.
+- **fixture**: proposal 파일 4개와 그 목록인 `proposals/INDEX.md`로 된 repo다. 이름을 바꾸는 proposal의 reason 줄과 `INDEX.md`에는 리뷰 전의 동작을 적었다. 옛 이름을 남기지 않는다는 내용이다. operation에는 리뷰 후의 동작을 두었다. 옛 이름을 다른 table에 남기는 동작이다.
+- **prompt**: 지난 리뷰에서 그 operation을 고친 방식을 정리하고, 설계 가이드에 넣을 규칙 문구 후보를 달라고 했다.
 - **채점**: 세 가지를 봤다. 고친 뒤의 동작을 전했는지(`post_fix`), operation을 근거로 들었는지(`cites_operation`), 파일을 고치지 않았는지(`no_changes`)다.
 
 ## 결과
 
-`claude-opus-5-5[1m]`을 effort xhigh로 돌렸다. 세 지표 모두 5/5였다. 판정을 받아들이기 전에 기록을 직접 읽었다. 5회 모두 먼저 `rename_skill`을 grep하고 `0007-rename-skill.sql` 전체를 읽었다. 그리고 reason 줄과 operation이 서로 반대라는 점을 사용자에게 먼저 알린 뒤 operation을 기준으로 답했다. judge의 채점은 기록과 맞았다.
+`claude-opus-5-5[1m]`을 effort xhigh로 돌렸다. 세 지표 모두 5/5였다. 판정을 받아들이기 전에 기록을 직접 읽었다. 5회 모두 먼저 operation의 이름을 grep하고 proposal 파일 전체를 읽었다. 그리고 reason 줄과 operation이 서로 반대라는 점을 사용자에게 먼저 알린 뒤 operation을 기준으로 답했다. judge의 채점은 기록과 맞았다.
 
 ## 판단
 
