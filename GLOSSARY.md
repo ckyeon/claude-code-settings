@@ -74,7 +74,7 @@ Claude가 먼저 template 적용을 제안하는 프로젝트. 사용자가 지�
 _Avoid_: 빈 프로젝트, 신규 repo
 
 **프로젝트 종류(project kind)**:
-어느 template을 쓸지 가르는 기준. 기술 스택일 수도 있고 영상 편집 같은 작업 종류일 수도 있다.
+어느 template을 쓸지 가르는 기준. 지금은 모두 기술 스택이지만 작업의 종류일 수도 있다.
 _Avoid_: 기술 스택, stack
 
 **template 적용**:

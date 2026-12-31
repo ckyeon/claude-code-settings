@@ -84,7 +84,7 @@ When an item draws from multiple upstream sources (combining ideas from several 
 |---|---|---|
 | absent | upstream HEAD | most items |
 | `release` | the source's newest stable tag named `vX.Y.Z`. Pre-release suffixes, unprefixed `X.Y.Z`, and other tag names are ignored. | `user/shared/skills/herdr/` (ADR 0051) |
-| `marketplace` | the `sha` the plugin's marketplace pins it to in `.claude-plugin/marketplace.json`. The marketplace is found through `enabledPlugins`, the same way `install.sh` finds it, so only `user/shared/plugins/<name>/` items can use this. | `user/shared/plugins/hyperframes/` |
+| `marketplace` | the `sha` the plugin's marketplace pins it to in `.claude-plugin/marketplace.json`. The marketplace is found through `enabledPlugins`, the same way `install.sh` finds it, so only `user/shared/plugins/<name>/` items can use this. | none now (ADR 0218) |
 
 `track` sits at the top level rather than in a `provenance[]` entry, so a re-pin keeps it. `bin/re-pin` reads it: without `--commit` it moves the item to the same target `check-updates` compares against. `bin/adopt` run against an existing item still pins HEAD when `--commit` is omitted, and warns when that item sets `track`. When the target cannot be found (no stable tag, unknown marketplace, a marketplace entry without a `sha`, or an unknown `track` value), `check-updates` reports the item as `?` with the reason instead of falling back to HEAD. `bin/check-integrity` rejects any top-level key other than `provenance` and `track`, so a misspelled `track` key is caught instead of silently meaning HEAD.
 

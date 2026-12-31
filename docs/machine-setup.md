@@ -20,6 +20,14 @@ The hook runs `~/.claude/hooks/herdr-agent-state.sh`, a script herdr writes and 
 
 This hook serves only the herdr TUI. The Herdr desktop app needs no hook, because Claude Code reports its own status to herdr-core through OSC 7501.
 
+## Video and audio tools
+
+The user-scope skills `ffmpeg-recipes` and `edit-by-transcript` use `ffmpeg-full`, `auto-editor`, and a whisper model. [`setup.md`](../user/shared/skills/ffmpeg-recipes/references/setup.md) has the commands. To see what a machine lacks:
+
+```bash
+bash ~/.claude/skills/ffmpeg-recipes/scripts/check_env.sh
+```
+
 ## Slides preview
 
 The claude.ai Slides artifact type previews a deck with Playwright loaded from the computer's own install, such as `/opt/node-tools/node_modules`, and Chromium from `CHROMIUM_PATH` or `/opt/pw-browsers`. Without them Claude skips the preview. Install Playwright at the path the type gives as an example and Chromium at the path it names, so that no setting has to point at them. The commands need Node and npm, and they have been tested on macOS only. The first two lines need `sudo`, so run them in your own terminal:

@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [],
-    "deny": []
-  },
-  "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true
-  }
-}

@@ -47,7 +47,7 @@ To take a skill, plugin, or other item from another repo, use `bin/adopt`, which
 In a new project, Claude offers the matching template by itself. For an existing project, ask Claude to apply one. By hand, from the project's directory:
 
 ```bash
-<path-to-claude-code-settings>/bin/apply-template nodejs   # one of: nodejs, nextjs, python, go, rust, phaser, video, cpp
+<path-to-claude-code-settings>/bin/apply-template nodejs   # one of: nodejs, nextjs, python, go, cpp
 claude plugin install <plugin>@<marketplace> --scope project   # for each plugin it lists
 ```
 

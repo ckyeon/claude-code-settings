@@ -80,7 +80,7 @@ Group findings into four categories:
 
 **pin만 뒤처짐 (실질 변경 없음)** — pin-only items. These can be re-pinned for accuracy, but there's no urgency.
 
-When many items share the same source and pin (e.g., 28 phaser skills), summarize them as a group rather than listing each individually.
+When many items share the same source and pin (e.g., the skills copied from mattpocock/skills), summarize them as a group rather than listing each individually.
 
 ### Step 5 — Offer next steps
 

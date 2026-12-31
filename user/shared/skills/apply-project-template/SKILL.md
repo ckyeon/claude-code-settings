@@ -1,6 +1,6 @@
 ---
 name: apply-project-template
-description: 프로젝트에 이 기기의 project template(nextjs, nodejs, phaser, python, go, rust, cpp, video)을 적용한다. SessionStart 안내가 새 프로젝트라고 알렸을 때, 사용자가 새 프로젝트를 만들기 시작할 때, 사용자가 template 적용을 요청할 때 쓴다.
+description: 프로젝트에 이 기기의 project template(nextjs, nodejs, python, go, cpp)을 적용한다. SessionStart 안내가 새 프로젝트라고 알렸을 때, 사용자가 새 프로젝트를 만들기 시작할 때, 사용자가 template 적용을 요청할 때 쓴다.
 ---
 
 # Project template 적용
@@ -12,12 +12,9 @@ template은 이 skill 디렉터리의 `apply-template`이 복사한다. 이 파�
 | 단서 | 종류 |
 |---|---|
 | `package.json`에 `next` | nextjs |
-| `package.json`에 `phaser` | phaser |
-| `package.json`에 `remotion`, HyperFrames 프로젝트, 영상 편집 요청 | video |
 | 그 밖의 `package.json` | nodejs |
 | `pyproject.toml`, `requirements.txt`, `uv.lock` | python |
 | `go.mod` | go |
-| `Cargo.toml` | rust |
 | `CMakeLists.txt`, C++ 소스 | cpp |
 
 - 파일이 아직 없으면 사용자의 요청에서 종류를 읽는다.
@@ -41,8 +38,7 @@ template은 이 skill 디렉터리의 `apply-template`이 복사한다. 이 파�
 요청에 scaffolder가 필요하면 template보다 먼저 돌린다. template의 `CLAUDE.md`가 먼저 있으면 create-next-app이 실행을 거부하고, HyperFrames는 그 파일을 덮어쓴다. `CLAUDE.md`나 `.claude/`가 이미 있는데 scaffolder가 필요해졌으면, scaffolder를 돌리기 전에 멈추고 사용자에게 어떻게 할지 묻는다.
 
 - **create-next-app**: `--no-agents-md`를 주지 않는다. `AGENTS.md`는 4단계에서 `CLAUDE.md`가 불러온다.
-- **HyperFrames `init`**: 언제나 `HYPERFRAMES_SKIP_SKILLS=1`을 붙인다. 이 변수가 없으면 skill이 `~/.claude/skills`에 복사되는데, 그곳은 설정 repo의 `user/shared/skills`다. HyperFrames는 template이 켜는 plugin으로 project scope에서만 쓴다.
-- **Remotion `create-video`**: skill 설치를 건너뛴다(`--yes` 또는 "Skip skill installation"). 설치하면 `.claude/skills`가 `.agents/skills`로 가는 symlink가 된다. 같은 skill은 template이 켜는 `remotion@remotion` plugin이 준다.
+- **HyperFrames `init`**: 언제나 `HYPERFRAMES_SKIP_SKILLS=1`을 붙인다. 이 변수가 없으면 skill이 `~/.claude/skills`에 복사되는데, 그곳은 설정 repo의 `user/shared/skills`다.
 
 HyperFrames는 `AGENTS.md`와 같은 내용의 `CLAUDE.md`를 만든다. `cmp CLAUDE.md AGENTS.md`로 같은지 확인하고, 같으면 `CLAUDE.md`를 지운다. 다르면 멈추고 사용자에게 묻는다.
 

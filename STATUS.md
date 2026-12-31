@@ -17,6 +17,7 @@
 
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
+- 2027년 1월 말: user scope로 옮긴 `ffmpeg-recipes`와 `edit-by-transcript`가 불렸는지 확인하는 일이 남았다. 불리지 않았으면 지운다. ADR 0218
 - `code-review` skill이 파일 수십 개짜리 diff에서 파일을 건너뛰거나 줄 위치를 틀리면: open-code-review와의 비교 시험이 남았다. 방법은 ADR 0191에 있다.
 
 ## 정한 것
@@ -26,6 +27,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-31 template `phaser`, `video`, `rust`를 지우고 ffmpeg용 skill 둘을 user scope로 옮김
 - 2026-12-31 `teach` skill을 지움
 - 2026-12-31 Opus 5.6의 기본 effort를 `xhigh`로 바꿈
 - 2026-12-31 STATUS.md를 작업 commit에 함께 넣고 commit hash를 빼도록 규칙을 바꿈
@@ -35,7 +37,6 @@
 - 2026-12-24 `install.sh`가 기기별 설정 문서를 안내하고, template 복사 규칙을 `--help`로 옮김
 - 2026-12-24 README를 줄이고 관리 범위와 기기별 설정을 `docs/`로 옮김
 - 2026-12-24 video template의 `auto-editor` skill 5개의 pin을 옮겨 upstream 변경 검토를 마침
-- 2026-12-24 Phaser template의 skill 28개를 4.3.0에 맞추고 새 skill 5개를 들임
 
 ## 자세한 문서
 
