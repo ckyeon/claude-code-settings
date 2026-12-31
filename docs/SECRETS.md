@@ -5,7 +5,6 @@ Secret values are out of scope: they are entered per machine and never committed
 | Secret | Used by | Where it goes | Details |
 |---|---|---|---|
 | context7 API key | `context7` MCP server | The `Authorization: Bearer` header of the `claude mcp add` command, which stores it in `~/.claude.json` | [`user/shared/mcp/context7/README.md`](../user/shared/mcp/context7/README.md) |
-| GitHub personal access token | `github` MCP server | The `Authorization: Bearer` header of the `claude mcp add` command, which stores it in `~/.claude.json` | [`user/shared/mcp/github/README.md`](../user/shared/mcp/github/README.md) covers the token type and scopes |
 | `GEMINI_TRANSCRIBE_API_KEY` | `transcribe` skill | An environment variable in the shell that starts Claude Code | [`user/shared/skills/transcribe/SKILL.md`](../user/shared/skills/transcribe/SKILL.md) |
 | `STDICT_API_KEY` | The 사전 확인 section of the Korean writing rule, for 표준국어대사전 lookups | An environment variable in `~/.zshenv` | Sign in at `kdict.korean.go.kr/standard` and request it under 오픈 API 사용 신청. The form asks for the URL the key is used from. See [`user/shared/rules/korean-writing.md`](../user/shared/rules/korean-writing.md) |
 | `OPENDICT_API_KEY` | The same section, for 우리말샘 lookups | An environment variable in `~/.zshenv` | Sign in at `opendict.korean.go.kr` and request it under 오픈 API 사용 신청. It is a separate key from the one above |

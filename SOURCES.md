@@ -45,21 +45,6 @@ _Last generated: 2026-12-31_
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `c799c855` | `src/fetch` | inspired-by | MIT | 2026-11-25 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `b502fd9f` | `src/fetch` | inspired-by | MIT | 2026-12-02 |
 | `user/shared/mcp/fetch` | https://github.com/modelcontextprotocol/servers | `27190e14` | `src/fetch` | inspired-by | MIT | 2026-12-24 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `1add5fe2` | `.` | inspired-by | MIT | 2026-05-22 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `e091ea63` | `.` | inspired-by | MIT | 2026-05-28 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `457f5993` | `.` | inspired-by | MIT | 2026-06-09 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `3778a414` | `.` | inspired-by | MIT | 2026-08-05 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `febc3293` | `.` | inspired-by | MIT | 2026-09-01 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `12d16ed0` | `.` | inspired-by | MIT | 2026-09-02 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `9205304f` | `.` | inspired-by | MIT | 2026-09-05 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `85598ba6` | `.` | inspired-by | MIT | 2026-09-17 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `eb47a99d` | `.` | inspired-by | MIT | 2026-10-09 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `c59e8c19` | `.` | inspired-by | MIT | 2026-10-15 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `f2a07cd1` | `.` | inspired-by | MIT | 2026-10-29 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `6fbcd00b` | `.` | inspired-by | MIT | 2026-11-11 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `c6b62954` | `.` | inspired-by | MIT | 2026-11-25 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `9b7b2007` | `.` | inspired-by | MIT | 2026-12-02 |
-| `user/shared/mcp/github` | https://github.com/github/github-mcp-server | `66db608f` | `.` | inspired-by | MIT | 2026-12-24 |
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `b1e1eb1a` | `src/sequentialthinking` | inspired-by | MIT | 2026-05-22 |
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `76d64c82` | `src/sequentialthinking` | inspired-by | MIT | 2026-08-05 |
 | `user/shared/mcp/sequential-thinking` | https://github.com/modelcontextprotocol/servers | `579c3903` | `src/sequentialthinking` | inspired-by | MIT | 2026-09-01 |
@@ -388,24 +373,6 @@ _Last generated: 2026-12-31_
 
 - `user/shared/skills/edit-by-transcript` (inspired-by @ `b8770638`, MIT)
 - `user/shared/skills/edit-by-transcript` (inspired-by @ `43cfc566`, MIT)
-
-### https://github.com/github/github-mcp-server
-
-- `user/shared/mcp/github` (inspired-by @ `1add5fe2`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `e091ea63`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `457f5993`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `3778a414`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `febc3293`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `12d16ed0`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `9205304f`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `85598ba6`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `eb47a99d`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `c59e8c19`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `f2a07cd1`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `6fbcd00b`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `c6b62954`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `9b7b2007`, MIT)
-- `user/shared/mcp/github` (inspired-by @ `66db608f`, MIT)
 
 ### https://github.com/herdrdev/herdr
 
