@@ -48,6 +48,7 @@ Steps:
 
 - **Commit per ADR.** When the work one ADR covers is finished and `bin/check-integrity` is clean, commit it without asking. Stage only that work's files, with the `STATUS.md` update in the same commit (ADR 0215). A commit that changes only `STATUS.md` needs no asking either.
 - **This repo is public.** An ADR, a commit message, or a file here states the setting's problem in its own terms and keeps the names, paths, and code of other projects out.
+- **`/teach` runs outside this repo.** Its learning records would mix with the settings and need an ADR for every change. The skill uses the directory it runs in, so ask the user to start it in a directory elsewhere.
 - **`./install.sh` needs explicit confirmation.** It backs up existing `~/.claude/` content (including `skills/`, which the user has many of) before symlinking. Always explain the impact and confirm before running.
 - **No `git config` changes** through tooling, including `--set-upstream`. The user manages remote configuration themselves.
 - **No `git push` without an explicit request.**
