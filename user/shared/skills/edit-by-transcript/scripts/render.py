@@ -115,29 +115,39 @@ def norm(text):
 def pick_words(words, rng, start, end, i):
     """The transcript words a range keeps.
 
-    ASR times drift by up to a few hundred ms, so a word next to a cut can sit
-    on the wrong side of the edge. When the range has a quote copied from the
-    transcript, match it against the words near the range instead of trusting
-    the times.
+    ASR times drift, sometimes by more than a second, so a word next to a cut
+    can sit on the wrong side of the edge. When the range has a quote copied
+    from the transcript, find those words in the whole transcript instead of
+    trusting the times. The match has to overlap the range. When several do,
+    such as short retakes with the same words, the one centered nearest wins.
     """
     quote = rng.get("quote")
     if quote:
         target = norm(quote)
-        near = [w for w in words if w[1] > start - 0.5 and w[0] < end + 0.5]
-        for a in range(len(near)):
+        hits = []
+        for a in range(len(words)):
             acc = ""
-            for b in range(a, len(near)):
-                acc += norm(near[b][2])
+            for b in range(a, len(words)):
+                acc += norm(words[b][2])
                 if acc == target:
-                    return near[a:b + 1]
+                    if words[b][1] > start and words[a][0] < end:
+                        hits.append(words[a:b + 1])
+                    break
                 if not target.startswith(acc):
                     break
+        if hits:
+            return min(hits, key=lambda h: abs(h[0][0] + h[-1][1] - start - end))
         print(f"warn: range {i} quote not found in transcript words; subtitles fall back to word times")
     return [w for w in words if start <= (w[0] + w[1]) / 2 < end]
 
 
 def build_srt(edl, durations, edit_dir, out, max_words, max_chars):
-    """Kept words re-timed onto the output: word.start - range.start + range offset, clamped to the range."""
+    """Kept words re-timed onto the output: word.start - range.start + range offset, clamped to the range.
+
+    Clamping can leave a cue at a cut no time on screen, when ASR put its words
+    outside the range. A cue shorter than ~0.35 s flashes by unread, so such a
+    cue takes that much from its neighbours in the same range.
+    """
     cues, offset = [], 0.0
     for i, (rng, dur) in enumerate(zip(edl["ranges"], durations)):
         src = Path(edl["sources"][rng["source"]])
@@ -147,27 +157,31 @@ def build_srt(edl, durations, edit_dir, out, max_words, max_chars):
         start = float(rng["start"])
         clamp = lambda t: min(max(t, start), start + dur) - start + offset
         words = [(clamp(ws), clamp(we), t) for ws, we, t in pick_words(load_words(tf), rng, start, start + dur, i)]
-        chunk = []
+        chunks, chunk = [], []
         for w in words:
             text = " ".join(x[2] for x in chunk + [w])
             gap = chunk and w[0] - chunk[-1][1] > 0.35
             if chunk and (len(chunk) >= max_words or len(text) > max_chars or gap):
-                cues.append(chunk)
+                chunks.append(chunk)
                 chunk = []
             chunk.append(w)
             if w[2].endswith((".", "?", "!", "。")):
-                cues.append(chunk)
+                chunks.append(chunk)
                 chunk = []
         if chunk:
-            cues.append(chunk)
+            chunks.append(chunk)
+        least = min(0.35, dur / max(len(chunks), 1))
+        starts = [c[0][0] for c in chunks]
+        for n in range(1, len(chunks)):
+            starts[n] = max(starts[n], starts[n - 1] + least)
+        limit, fitted = offset + dur, []
+        for c, begin in zip(reversed(chunks), reversed(starts)):
+            begin = min(begin, limit - least)
+            fitted.append((begin, min(max(c[-1][1], begin + least), limit), " ".join(x[2] for x in c)))
+            limit = begin
+        cues += reversed(fitted)
         offset += dur
-    lines = []
-    for n, c in enumerate(cues):
-        end = max(c[-1][1], c[0][0] + 0.35)  # a cue shorter than ~0.35 s flashes by unread
-        if n + 1 < len(cues):
-            end = min(end, cues[n + 1][0][0])
-        lines.append(f"{n + 1}\n{srt_time(c[0][0])} --> {srt_time(end)}\n{' '.join(x[2] for x in c)}\n")
-    out.write_text("\n".join(lines))
+    out.write_text("\n".join(f"{n}\n{srt_time(a)} --> {srt_time(b)}\n{text}\n" for n, (a, b, text) in enumerate(cues, 1)))
     return len(cues)
 
 
