@@ -142,14 +142,21 @@ def uninstall_hints(repo_root):
     """The lines telling a person what to run to remove each declared item."""
     lines = []
     rows = plugin_rows(repo_root)
-    if rows:
+    at_setup = [r for r in rows if r[3] != "project"]
+    per_project = [r for r in rows if r[3] == "project"]
+    if at_setup:
         lines += ["", "Declared plugins detected (this script does NOT remove Claude Code-installed plugins):",
                   "", "To remove them, run in a Claude Code session:"]
-        for name, marketplace, _source, _scope in rows:
+        for name, marketplace, _source, _scope in at_setup:
             if marketplace:
                 lines.append(f"  /plugin uninstall {name}@{marketplace}")
             else:
                 lines.append(f"  # {name} — marketplace unknown; check user/shared/plugins/{name}/README.md")
+    if per_project:
+        lines += ["", "Declared plugins installed per project, if any (this script does NOT remove them):",
+                  "", "In the directory of each project that uses one, run in your shell:"]
+        lines += [f"  claude plugin uninstall {name}@{marketplace} --scope project"
+                  for name, marketplace, _source, _scope in per_project]
     servers = declared(repo_root, "mcp")
     if servers:
         lines += ["", "Declared MCP servers detected (this script does NOT remove registered MCP servers):"]

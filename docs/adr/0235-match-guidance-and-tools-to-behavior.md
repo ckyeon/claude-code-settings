@@ -14,5 +14,5 @@
 ## Consequences
 
 - user scope에서 켜는 plugin이 없으면 `install.sh`는 `/plugin` 줄을 출력하지 않는다. 그래서 README의 3단계에 "if any"를 넣었다.
-- template에서만 켜는 plugin이 third-party marketplace에 있으면 marketplace를 등록하는 명령도 함께 출력한다. settings에 적혀 있기만 하고 기기에 등록되지 않은 marketplace에서는 `claude plugin install`이 실패하는 것을 임시 `HOME`에서 확인했다.
+- template에서만 켜는 plugin이 third-party marketplace에 있으면 marketplace를 등록하는 명령도 `--scope project`를 붙여 함께 출력한다. 선언한 plugin의 marketplace를 user scope에 둔다는 ADR 0095의 규칙은 이런 plugin에는 더 적용하지 않는다. settings에 적혀 있기만 하고 기기에 등록되지 않은 marketplace에서는 `claude plugin install`이 실패하는 것을 임시 `HOME`에서 확인했다.
 - 전역 `CLAUDE.md`는 cloud 세션에도 복사되지만 skill은 복사되지 않는다(ADR 0196). cloud 세션의 Claude는 그곳에 없는 `/ask-matt`를 권할 수 있다.

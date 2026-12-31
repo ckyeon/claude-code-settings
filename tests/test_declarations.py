@@ -128,7 +128,7 @@ class Hints(RepoCase):
 
 
 class ProjectOnlyHints(RepoCase):
-    def test_a_plugin_only_a_template_enables_gives_nothing_to_run_at_setup(self):
+    def test_a_plugin_only_a_template_enables_is_installed_and_removed_per_project(self):
         self.declare("plugins", "proj")
         self.settings({
             "enabledPlugins": {"proj@other": True},
@@ -141,6 +141,13 @@ class ProjectOnlyHints(RepoCase):
             "In the directory of a project that uses one, run in your shell:",
             "  claude plugin marketplace add owner/repo --scope project",
             "  claude plugin install proj@other --scope project",
+        ])
+        self.assertEqual(declarations.uninstall_hints(self.root), [
+            "",
+            "Declared plugins installed per project, if any (this script does NOT remove them):",
+            "",
+            "In the directory of each project that uses one, run in your shell:",
+            "  claude plugin uninstall proj@other --scope project",
         ])
 
 

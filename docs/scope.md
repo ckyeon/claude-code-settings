@@ -17,7 +17,7 @@ This is the single list of what sits at which level. The rule for classifying so
 | Status line script | owned | `user/<os>/` | symlink |
 | Project templates | owned | `project-templates/` | `bin/apply-template`, once per project |
 | This repo's own project config | owned | `.claude/`, `CLAUDE.md` | cloning the repo |
-| Plugins | declared | `user/shared/plugins/<name>/`, `enabledPlugins` in `settings.json` | `/plugin install` |
+| Plugins | declared | `user/shared/plugins/<name>/`, `enabledPlugins` in `settings.json` | the command `install.sh` prints |
 | MCP servers | declared | `user/shared/mcp/<name>/README.md` | `claude mcp add` |
 | claude.ai skills | declared | `claude-ai/skills/<name>/`, steps in [`claude-ai/README.md`](../claude-ai/README.md) | uploading a zip in claude.ai, which syncs it into Claude Code |
 | claude.ai personal instructions | declared | `claude-ai/instructions.md`, steps in [`claude-ai/README.md`](../claude-ai/README.md) | pasting it into claude.ai's account settings |

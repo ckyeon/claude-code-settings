@@ -15,5 +15,5 @@ plugin `hookify`와 `codex`, 그리고 `codex`만 쓰던 marketplace `openai-cod
 
 - 이 repo가 user scope에서 켜는 plugin이 없어졌다. `install.sh`가 출력하는 `/plugin install` 줄은 모두 project scope용이다.
 - 지우기 전에 시작한 세션은 그대로 동작한다. plugin 파일이 cache에 적어도 14일은 남아 있어서 두 plugin의 hook도 계속 돈다. 세션을 다시 시작하거나 `/reload-plugins`를 실행하면 멈춘다.
-- marketplace는 `claude plugin marketplace remove openai-codex`처럼 `--scope` 없이 지운다. Claude Code 2.1.358에서 `--scope user`를 붙이면 `settings.json`의 선언만 없어지고 기기에는 marketplace가 등록된 채로 남는다. ADR 0095가 `--scope`를 붙이라고 한 것은 선언을 다른 scope로 옮길 때다.
+- 다른 Mac에서 이 commit을 받으면 두 plugin과 marketplace가 꺼진 채로 남는다. 그 Mac에서 `claude plugin uninstall hookify@claude-plugins-official`과 `claude plugin marketplace remove openai-codex`를 실행하면 지워진다. 둘째 명령은 `codex`도 함께 지운다. commit을 받기 전에 실행하면 `settings.json`이 바뀌어 `git pull`이 멈춘다.
 - `codex`를 다시 쓰려면 Codex CLI부터 설치하고, `claude plugin marketplace add openai/codex-plugin-cc`와 `claude plugin install codex@openai-codex`를 실행한 다음 선언을 다시 만든다.

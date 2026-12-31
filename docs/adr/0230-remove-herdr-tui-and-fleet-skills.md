@@ -8,7 +8,7 @@ hook은 herdr의 명령 `herdr integration uninstall claude`로 지운다. 이 �
 
 ## Considered Options
 
-- **`herdr-core-fleet`과 `herdr-fleet-common`은 남긴다.** app에서 agent 여럿을 운영하는 절차지만, 이 기기에는 2026-11-30의 시험(ADR 0161, ADR 0162) 뒤로 부른 기록이 없다. 남기면 쓰지 않는 description이 모든 세션의 skill 목록에 들어간다. `hc`로 agent를 띄우고 다루는 기본 방법은 `herdr-core`가 읽게 하는 `hc --skill`에 있다.
+- **`herdr-core-fleet`과 `herdr-fleet-common`을 남기기**: app에서 agent 여럿을 운영하는 절차라서 남길 수도 있었다. 그러나 이 기기에는 2026-11-30의 시험(ADR 0161, ADR 0162) 뒤로 부른 기록이 없고, 남기면 쓰지 않는 description이 모든 세션의 skill 목록에 들어가므로 고르지 않았다. `hc`로 agent를 띄우고 다루는 기본 방법은 `herdr-core`가 읽게 하는 `hc --skill`에 있다.
 
 ## Consequences
 

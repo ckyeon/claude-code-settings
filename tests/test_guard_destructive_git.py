@@ -15,7 +15,8 @@ hook = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(hook)
 
 # `x` is a folder at the top and a file in `sub`, so a lookup in the wrong folder gives the wrong answer.
-FILES = ("a.ts", "b.ts", "list.txt", "my dir/a.ts", "src/a.ts", "sub/inner/a.ts", "sub/x", "x/a.ts")
+FILES = ("a.ts", "app/(group)/a.tsx", "app/[id]/page.tsx", "b.ts", "list.txt", "my dir/a.ts", "src/a.ts", "sub/inner/a.ts", "sub/x",
+         "x/a.ts")
 
 
 class Refusal(unittest.TestCase):
@@ -42,7 +43,7 @@ class Refusal(unittest.TestCase):
 
     def test_commands_that_reach_the_whole_tree_are_blocked(self):
         self.blocks("git reset --hard", "git reset --keep HEAD~1", "git clean -fd", "git checkout --force main",
-                    "LANG=C \\\ngit reset --hard")
+                    "LANG=C git reset --hard", "git reset \\\n  --hard", "(cd sub && git reset --hard)", "(git reset --hard)")
 
     def test_a_dot_a_slash_or_a_glob_is_blocked_with_or_without_a_commit(self):
         self.blocks("git restore .", "git checkout .", "git checkout -- src/", "git checkout HEAD -- src/",
@@ -50,11 +51,19 @@ class Refusal(unittest.TestCase):
 
     def test_a_folder_written_without_a_slash_is_blocked_with_or_without_a_commit(self):
         self.blocks("git checkout HEAD -- src", "git checkout -- src", "git restore src", "git restore --source=HEAD src",
-                    "git checkout HEAD -- a.ts src", 'git checkout HEAD -- "my dir"')
+                    "git checkout HEAD -- a.ts src", 'git checkout HEAD -- "my dir"', "git checkout HEAD -- 'app/(group)'")
 
     def test_files_named_one_by_one_pass_with_or_without_a_commit(self):
         self.passes("git restore a.ts", "git checkout -- a.ts b.ts", "git checkout HEAD -- a.ts",
-                    'git restore "my dir/a.ts"', "git restore a.ts 2>/dev/null", "git checkout HEAD -- a.ts  # not src")
+                    'git restore "my dir/a.ts"', "git restore a.ts 2>/dev/null", "git checkout HEAD -- a.ts  # not src",
+                    "git restore a.ts \\\n  b.ts")
+
+    def test_a_name_with_brackets_is_one_file_unless_it_matches_another(self):
+        self.passes("git restore 'app/[id]/page.tsx'")
+        self.blocks("git restore 'app/[slug]/page.tsx'", "git restore 'app/[id]'")
+        os.mkdir(os.path.join(self.dir, "app/i"))
+        open(os.path.join(self.dir, "app/i/page.tsx"), "w").close()
+        self.blocks("git restore 'app/[id]/page.tsx'")
 
     def test_a_path_that_is_gone_from_disk_passes(self):
         self.passes("git restore gone.ts", "git checkout HEAD -- gone")
@@ -67,15 +76,17 @@ class Refusal(unittest.TestCase):
         self.blocks("git -C sub checkout HEAD -- inner", "git -C sub -C inner restore ../inner",
                     "cd sub && git restore inner", f"cd {self.dir}/sub && git restore inner",
                     "(cd sub && git restore inner; ls)", 'bash -c "cd sub && git restore inner; ls"',
-                    "pushd sub; git restore inner; popd", 'cd "$PWD/sub" && git restore inner')
-        self.passes("git -C sub restore x", "cd sub && git restore x")
+                    "pushd sub; git restore inner; popd", 'cd "$PWD/sub" && git restore inner',
+                    "(cd sub && git checkout HEAD -- inner) 2>&1")
+        self.passes("git -C sub restore x", "cd sub && git restore x", "(cd sub && git restore x)")
 
     def test_the_home_folder_is_known(self):
         with mock.patch.dict(os.environ, HOME=self.dir):
             self.blocks("cd ~/sub && git restore inner", 'cd "$HOME/sub" && git restore inner')
 
     def test_a_path_missing_there_is_looked_up_where_the_command_was_before(self):
-        self.blocks("(cd sub && ls); git restore src", "cd nowhere; git restore src")
+        self.blocks("(cd sub && ls); git restore src", "cd nowhere; git restore src",
+                    "(cd src && ls); cd sub && git restore inner", "(cd src && ls); git -C sub restore inner")
 
     def test_a_variable_set_in_the_command_is_read_as_its_value(self):
         self.passes("F=a.ts; git checkout -- $F", 'D=sub; cd "$D" && git restore x')
@@ -83,9 +94,9 @@ class Refusal(unittest.TestCase):
 
     def test_a_revert_that_hides_its_file_names_has_to_name_a_commit(self):
         self.blocks("git checkout -- $(git diff --name-only)", "git checkout -- `cat list.txt`", 'git restore "$FILE"',
-                    'D="src sub"; git restore $D', "git checkout -- {a,b}.ts", "git restore ':!a.ts'",
-                    "git restore --pathspec-from-file list.txt", "git restore --pathspec-from-file=list.txt 2>&1",
-                    "git restore a.ts \\\n  src", "(cd sub && git restore x)")
+                    'D="src sub"; git restore $D', "D=(src sub); git restore $D", "git checkout -- {a,b}.ts",
+                    "git restore ':!a.ts'", "git restore --pathspec-from-file list.txt",
+                    "git restore --pathspec-from-file=list.txt")
         self.passes('git checkout HEAD -- "$FILE"')
 
     def test_a_name_without_dashes_may_be_a_branch(self):
