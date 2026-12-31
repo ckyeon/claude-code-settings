@@ -26,6 +26,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-31 `teach` skill을 지움
 - 2026-12-31 Opus 5.6의 기본 effort를 `xhigh`로 바꿈
 - 2026-12-31 STATUS.md를 작업 commit에 함께 넣고 commit hash를 빼도록 규칙을 바꿈
 - 2026-12-31 ADR 규칙에서 글자 수 상한을 뺌
@@ -35,7 +36,6 @@
 - 2026-12-24 README를 줄이고 관리 범위와 기기별 설정을 `docs/`로 옮김
 - 2026-12-24 video template의 `auto-editor` skill 5개의 pin을 옮겨 upstream 변경 검토를 마침
 - 2026-12-24 Phaser template의 skill 28개를 4.3.0에 맞추고 새 skill 5개를 들임
-- 2026-12-24 Next.js template skill 17개의 pin을 옮김
 
 ## 자세한 문서
 

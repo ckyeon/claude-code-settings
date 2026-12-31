@@ -65,6 +65,8 @@ NOT_A_SKILL = {
     "goal", "plan", "settings", "workflows", "auto-approve", "config",
     "help", "clear", "compact", "review", "init", "agents", "docs", "cli",
     "reload-plugins",
+    # Removed on purpose, still named by the copied router ask-matt (ADR 0217).
+    "teach",
 }
 
 # --- Frontmatter ---
