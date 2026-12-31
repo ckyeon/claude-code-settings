@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
 # Regenerate SOURCES.md from every .provenance.json sidecar in the repo.
+#
+# Usage: bin/sources-index
 
 set -euo pipefail
+
+for arg in "$@"; do
+  case "$arg" in
+    -h|--help) sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "ERROR: unknown argument: $arg" >&2; exit 2 ;;
+  esac
+done
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT"

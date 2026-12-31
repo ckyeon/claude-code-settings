@@ -15,8 +15,8 @@
 
 ## 다음 할 일
 
-- 2026-12-31 리뷰에서 고치기로 한 항목(문서와 코드가 어긋난 곳)이 남았다.
-- MCP server `sequential-thinking`을 지울지 정하는 일이 남았다. 막힘: 사용자의 결정.
+- MCP server `sequential-thinking`과 설정 `skipDangerousModePermissionPrompt`를 지울지, 내용이 같은 `user/mac`과 `user/linux`를 합칠지 정하는 일이 남았다. 막힘: 사용자의 결정.
+- `gh`를 설치하고 로그인하는 방법과 Herdr desktop app을 설치하는 방법을 `docs/machine-setup.md`에 적는 일이 남았다.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - 2027년 1월 말: user scope로 옮긴 `ffmpeg-recipes`와 `edit-by-transcript`가 불렸는지 확인하는 일이 남았다. 불리지 않았으면 지운다. ADR 0218
@@ -29,6 +29,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-31 실제 동작과 어긋난 안내 둘과 도구 둘을 고침
 - 2026-12-31 쓰이지 않는 effort 값, 끝난 노트북 이전 문서, 필요 없는 `.gitkeep`을 지움
 - 2026-12-31 subagent의 이름과 시간을 틀리게 보여 주던 status line script를 지움
 - 2026-12-31 `edit-by-transcript`가 잰 무음을 대부분 빠뜨리던 버그를 고침
@@ -38,7 +39,6 @@
 - 2026-12-31 ADR 0215부터 0223까지의 변경을 다시 검토해 고침
 - 2026-12-31 공개 문서에서 다른 프로젝트를 이름 대신 일반적인 말로 적음
 - 2026-12-31 `CLAUDE.md`에서 가끔 쓰는 절차를 문서와 skill로 옮김
-- 2026-12-31 `skill-creator`를 claude.ai에서 동기화되는 사본 하나로 줄임
 
 ## 자세한 문서
 

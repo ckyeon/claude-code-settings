@@ -18,7 +18,7 @@ Project scope only, from inside a C/C++ project:
 claude plugin install clangd-lsp@claude-plugins-official --scope project
 ```
 
-Run that in your shell, or run `/plugin install clangd-lsp@claude-plugins-official` in a session and choose project scope. The shell command defaults to user scope, which turns it on in every project.
+Run that in your shell. Without `--scope project`, this command and `/plugin install` in a session both install at user scope, which turns the plugin on in every project.
 
 ## Where it's enabled
 

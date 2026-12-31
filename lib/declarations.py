@@ -99,11 +99,13 @@ def install_hints(repo_root):
     """The lines telling a person what to run to create each declared item."""
     lines = []
     rows = plugin_rows(repo_root)
-    if rows:
+    at_setup = [r for r in rows if r[3] != "project"]
+    per_project = [r for r in rows if r[3] == "project"]
+    if at_setup:
         lines += ["", "Declared plugins (NOT installed by this script — see user/shared/plugins/):",
                   "", "Inside a Claude Code session, run:"]
         previous = None
-        for name, marketplace, source, scope in rows:
+        for name, marketplace, source, _scope in at_setup:
             if marketplace != previous:
                 lines.append("")
                 if not marketplace:
@@ -116,11 +118,17 @@ def install_hints(repo_root):
                 previous = marketplace
             if not marketplace:
                 lines.append(f"  #   - {name}")
-            elif scope == "project":
-                lines.append(f"  /plugin install {name}@{marketplace}   "
-                             f"# project-scope only (see user/shared/plugins/{name}/README.md)")
             else:
                 lines.append(f"  /plugin install {name}@{marketplace}")
+    if per_project:
+        # `/plugin install` installs at user scope without asking, which would
+        # turn these on in every project.
+        lines += ["", "Declared plugins to install per project, NOT at setup (see user/shared/plugins/):",
+                  "", "In the directory of a project that uses one, run in your shell:"]
+        for name, marketplace, source, _scope in per_project:
+            if source:
+                lines.append(f"  claude plugin marketplace add {source} --scope project")
+            lines.append(f"  claude plugin install {name}@{marketplace} --scope project")
     servers = declared(repo_root, "mcp")
     if servers:
         lines += ["", "Declared MCP servers (NOT registered by this script — see user/shared/mcp/):"]

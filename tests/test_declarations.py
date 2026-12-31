@@ -95,7 +95,6 @@ class Hints(RepoCase):
             "",
             "  # official (built-in marketplace — no 'marketplace add' needed)",
             "  /plugin install builtin@official",
-            "  /plugin install proj@official   # project-scope only (see user/shared/plugins/proj/README.md)",
             "",
             "  # other (third-party marketplace — add it before installing)",
             "  /plugin marketplace add owner/repo",
@@ -103,6 +102,11 @@ class Hints(RepoCase):
             "",
             "  # No settings.json enables these — add them to enabledPlugins, or install by hand:",
             "  #   - orphan",
+            "",
+            "Declared plugins to install per project, NOT at setup (see user/shared/plugins/):",
+            "",
+            "In the directory of a project that uses one, run in your shell:",
+            "  claude plugin install proj@official --scope project",
             "",
             "Declared MCP servers (NOT registered by this script — see user/shared/mcp/):",
             "  - srv",
@@ -121,6 +125,23 @@ class Hints(RepoCase):
         with tempfile.TemporaryDirectory() as empty:
             self.assertEqual(declarations.install_hints(empty), [])
             self.assertEqual(declarations.uninstall_hints(empty), [])
+
+
+class ProjectOnlyHints(RepoCase):
+    def test_a_plugin_only_a_template_enables_gives_nothing_to_run_at_setup(self):
+        self.declare("plugins", "proj")
+        self.settings({
+            "enabledPlugins": {"proj@other": True},
+            "extraKnownMarketplaces": {"other": {"source": {"source": "github", "repo": "owner/repo"}}},
+        }, template="t")
+        self.assertEqual(declarations.install_hints(self.root), [
+            "",
+            "Declared plugins to install per project, NOT at setup (see user/shared/plugins/):",
+            "",
+            "In the directory of a project that uses one, run in your shell:",
+            "  claude plugin marketplace add owner/repo --scope project",
+            "  claude plugin install proj@other --scope project",
+        ])
 
 
 if __name__ == "__main__":

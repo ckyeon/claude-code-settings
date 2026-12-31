@@ -151,7 +151,9 @@ for scope_dir, resolvable, full in scopes:
             if not fields.get("description"):
                 errors.append((r, 1, "description missing or empty"))
 
-        for i, line in enumerate(body.splitlines(), start=1):
+        # Lines are numbered from the top of the file, frontmatter included.
+        first = text.count("\n", 0, len(text) - len(body)) + 1
+        for i, line in enumerate(body.splitlines(), start=first):
             referenced = set()
             for m in SKILL_REF.finditer(line):
                 for ref in ANY_REF.finditer(m.group(1)):

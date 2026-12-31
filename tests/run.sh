@@ -228,6 +228,19 @@ PY
 out="$(run bin/adopt --from "$SRC" --path skills/eng/z --to user/shared/skills/z --mode copied --license MIT --no-index --no-check)"
 has "adopt warns when a tracked item is pinned without --commit" "$out" "bin/re-pin user/shared/skills/z moves it to its comparison target"
 
+# ----- bin/sources-index -----------------------------------------------------
+echo "bin/sources-index"
+
+rm -f "$REPO/SOURCES.md"
+out="$(run bin/sources-index --help)"; rc=$?
+eq "--help exits 0" "$rc" "0"
+has "--help gives the usage" "$out" "Usage: bin/sources-index"
+out="$(run bin/sources-index --dry-run)"; rc=$?
+eq "an unknown argument exits 2" "$rc" "2"
+if [ -e "$REPO/SOURCES.md" ]; then bad "neither of them writes SOURCES.md"; else ok "neither of them writes SOURCES.md"; fi
+run bin/sources-index >/dev/null
+has "without arguments it writes SOURCES.md" "$(cat "$REPO/SOURCES.md" 2>&1)" '`user/shared/skills/z`'
+
 # ----- bin/check-integrity ---------------------------------------------------
 echo "bin/check-integrity"
 
@@ -248,6 +261,7 @@ caller 'Call the Skill tool with "ghost" to start.'
 out="$(run bin/check-integrity)"; rc=$?
 eq "an unresolved quoted Skill tool call exits 1" "$rc" "1"
 has "an unresolved quoted Skill tool call is named" "$out" 'references skill "ghost" (Skill tool call)'
+has "its line number counts the frontmatter" "$out" "user/shared/skills/caller/SKILL.md:5  references"
 
 caller 'Use the `/ghost` skill first.'
 out="$(run bin/check-integrity)"; rc=$?

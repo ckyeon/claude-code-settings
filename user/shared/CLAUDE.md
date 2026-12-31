@@ -43,7 +43,7 @@ Also:
 - **Leave your commit trailers out of briefs.** When you write a brief for another Claude Code session, do not copy your own trailer values (such as `Claude-Session`) into it. Tell that session to use the trailers its own system reminder gives.
 - **Password prompts run outside Claude Code.** For `sudo` or any command that asks for a password, give the user the command to run in their own terminal, not as `! <command>`. `!` commands get no TTY, so the prompt cannot read the password.
 - After non-trivial changes, report what changed, how it was verified, remaining risks, and the next decision needed.
-- Unsure which skill or workflow fits the situation? Run `/ask-matt`.
+- Unsure which skill or workflow fits? Suggest `/ask-matt` to the user.
 
 ---
 
