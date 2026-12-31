@@ -538,10 +538,7 @@ cp "$ROOT/install.sh" "$REPO/"
 mkdir -p "$REPO/user/shared/commands" "$REPO/user/shared/agents" "$REPO/user/shared/rules" \
   "$REPO/user/shared/output-styles" "$REPO/user/shared/hooks"
 printf 'fixture\n' > "$REPO/user/shared/CLAUDE.md"
-for os in mac linux; do
-  mkdir -p "$REPO/user/$os/hooks"
-  printf '#!/bin/sh\n' > "$REPO/user/$os/statusline-command.sh"
-done
+printf '#!/bin/sh\n' > "$REPO/user/shared/statusline-command.sh"
 plugin() { # plugin <name> — a declared plugin, sidecar included
   declare_item plugins "$1" "Run: /plugin install $1@market"
   printf '{"provenance":[{"source":"self","adopted-as":"inspired-by"}]}\n' > "$REPO/user/shared/plugins/$1/.provenance.json"
@@ -715,7 +712,7 @@ printf 'mine\n' > "$TMP/home/.claude/notes.txt"
 # targets do not, so match on the normalized path.
 repo_path="$(cd "$REPO" && pwd)"
 repo_links() { find "$TMP/home/.claude" -maxdepth 2 -type l -lname "$repo_path/*" | wc -l | tr -d ' '; }
-eq "before uninstall, every owned path links into the repo" "$(repo_links)" "10"
+eq "before uninstall, every owned path links into the repo" "$(repo_links)" "9"
 out="$(run ./uninstall.sh)"
 has "uninstall.sh prints the command to remove a declared plugin" "$out" "  /plugin uninstall good@market"
 eq "uninstall.sh removes every link into the repo" "$(repo_links)" "0"

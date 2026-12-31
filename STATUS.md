@@ -15,11 +15,10 @@
 
 ## 다음 할 일
 
-- 내용이 같은 `user/mac`과 `user/linux`를 합칠지 정하는 일이 남았다. 막힘: 사용자의 결정.
 - 등록을 지운 MCP server `github`의 PAT를 GitHub에서 지우는 일이 남았다. 막힘: 사용자의 작업. ADR 0228
 - `gh`를 설치하고 로그인하는 방법을 `docs/machine-setup.md`에 적는 일이 남았다.
 - Herdr desktop app을 설치하는 방법을 `docs/machine-setup.md`에 적는 일이 남았다.
-- 다른 Mac에서 2026-12-31 이후의 변경을 받으면: 지운 plugin, MCP server, herdr script, 끊어진 link를 그 Mac에서 지우는 일이 남았다. 명령은 ADR 0225, 0228, 0230, 0233, 0238에 있다.
+- 다른 Mac에서 2026-12-31 이후의 변경을 받으면: `./install.sh`를 다시 실행하고, 지운 plugin, MCP server, herdr script, 끊어진 link를 그 Mac에서 지우는 일이 남았다. 명령은 ADR 0225, 0228, 0230, 0233, 0238, 0242에 있다.
 - 다음 모델이 나오면: eval 채점 기준 두 개(`accurate`, `defines`)를 고칠지 정하는 일이 남았다. 이유는 ADR 0194에 있다.
 - claude.ai 대화에서 한국어 규칙 없이 쓴 글의 품질 확인이 남았다. 이유는 ADR 0193에 있다.
 - 2027년 1월 말: user scope로 옮긴 `ffmpeg-recipes`와 `edit-by-transcript`가 불렸는지 확인하는 일이 남았다. 불리지 않았으면 지운다. ADR 0218
@@ -32,6 +31,7 @@
 
 ## 최근 끝낸 일
 
+- 2027-01-01 내용이 같던 `user/mac`과 `user/linux`를 `user/shared`로 합침
 - 2027-01-01 쓰지 않는 모드의 확인 창을 끄던 설정 `skipDangerousModePermissionPrompt`를 지움
 - 2027-01-01 `edit-by-transcript`의 자막이 단어를 빠뜨리거나 보이지 않던 버그를 고침
 - 2027-01-01 git guard hook이 `git reset --keep`을 통과시키게 함
@@ -41,7 +41,6 @@
 - 2026-12-31 실제 동작과 어긋난 안내 둘과 도구 둘을 고침
 - 2026-12-31 쓰이지 않는 effort 값, 끝난 노트북 이전 문서, 필요 없는 `.gitkeep`을 지움
 - 2026-12-31 subagent의 이름과 시간을 틀리게 보여 주던 status line script를 지움
-- 2026-12-31 `edit-by-transcript`가 잰 무음을 대부분 빠뜨리던 버그를 고침
 
 ## 자세한 문서
 

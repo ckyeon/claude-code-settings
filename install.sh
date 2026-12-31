@@ -12,10 +12,13 @@ REPO_ROOT="$SCRIPT_DIR"
 CLAUDE_DIR="$HOME/.claude"
 TS="$(date +%Y%m%d-%H%M%S)"
 
-OS="$(detect_os)" || {
-  echo "ERROR: Unsupported OS ($(uname -s)). Only macOS and Linux are supported." >&2
-  exit 1
-}
+case "$(uname -s)" in
+  Darwin | Linux) ;;
+  *)
+    echo "ERROR: Unsupported OS ($(uname -s)). Only macOS and Linux are supported." >&2
+    exit 1
+    ;;
+esac
 
 created=0
 backed_up=0
@@ -40,7 +43,6 @@ link_one() {
 echo "Installing Claude Code user-scope settings symlinks..."
 echo "  REPO_ROOT:  $REPO_ROOT"
 echo "  CLAUDE_DIR: $CLAUDE_DIR"
-echo "  OS:         $OS"
 echo ""
 
 # Owned paths. The list lives in lib/common.sh so bin/check-machine verifies
@@ -48,7 +50,7 @@ echo ""
 mkdir -p "$CLAUDE_DIR/hooks"
 while IFS="$FIELD_SEP" read -r src dest; do
   link_one "$src" "$dest"
-done < <(list_owned_links "$REPO_ROOT" "$CLAUDE_DIR" "$OS")
+done < <(list_owned_links "$REPO_ROOT" "$CLAUDE_DIR")
 
 echo ""
 echo "Done: $created created, $backed_up backed up (suffix: .backup-$TS), $skipped already linked."

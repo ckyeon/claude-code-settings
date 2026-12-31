@@ -4,7 +4,7 @@ This repo manages Claude Code settings across User and Project scopes, with prov
 
 ## Repo at a glance
 
-- `user/{shared,mac,linux}/`. User-scope settings, symlinked into `~/.claude/` by `./install.sh`.
+- `user/shared/`. User-scope settings, symlinked into `~/.claude/` by `./install.sh`.
 - `user/shared/plugins/`. Declared plugins, installed with the command `install.sh` prints. Not symlinked. See `docs/PROVENANCE.md` § "Declaring plugins".
 - `user/shared/mcp/`. Declared MCP servers, registered via `claude mcp add`. Not symlinked. Secrets (API keys) stay in machine-local `~/.claude.json` and never enter this repo. Read `user/shared/mcp/README.md` before adding a server: a server that signs in with OAuth stays a claude.ai connector and is not declared here (ADR 0125).
 - `claude-ai/skills/`. Declared claude.ai skills, uploaded by hand and synced back into Claude Code. Not symlinked. See `claude-ai/README.md`. `korean-review` holds a copy of `user/shared/rules/korean-writing.md` in its `SKILL.md`. A change to that rule means making the same change in the copy and uploading `korean-review` again. Uploading is the only step that is the user's: build the zip yourself, send it to the user, and run `bin/check-machine` once they say it is uploaded. `claude-ai/instructions.md` holds the personal instructions the user pastes into claude.ai. After changing it, ask the user to paste it again.

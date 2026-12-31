@@ -31,14 +31,11 @@ To pick up later changes on a machine that is already set up, run `git pull && .
 
 ## Change a setting
 
-Edit the files under `user/`. They are symlinked, so a change applies without running `install.sh` again. The exceptions are `user/shared/plugins/` and `user/shared/mcp/`, which only declare what to install.
-
-- `user/shared/` holds what is the same on every machine: `CLAUDE.md`, `settings.json`, skills, hooks, rules, and so on.
-- `user/mac/` and `user/linux/` hold the status line script and hooks for one OS.
+Edit the files under `user/shared/`: `CLAUDE.md`, `settings.json`, skills, hooks, rules, and so on. They are symlinked, so a change applies without running `install.sh` again. The exceptions are `user/shared/plugins/` and `user/shared/mcp/`, which only declare what to install.
 
 To add a skill, create `user/shared/skills/<name>/SKILL.md`.
 
-To add a hook, put the script in `user/shared/hooks/`, or in `user/mac/hooks/` and `user/linux/hooks/` when it differs by OS, and make it executable with `chmod +x`. Then register it in `user/shared/settings.json` as `~/.claude/hooks/shared/<name>` or `~/.claude/hooks/os/<name>`. The `os` path leads to the right OS's file.
+To add a hook, put the script in `user/shared/hooks/` and make it executable with `chmod +x`. Then register it in `user/shared/settings.json` as `~/.claude/hooks/shared/<name>`. The same files serve macOS and Linux, so a script that has to differ checks `uname -s` itself.
 
 To take a skill, plugin, or other item from another repo, use `bin/adopt`, which records where it came from. `bin/check-updates` tells whether such items are behind their source, and `bin/check-integrity` whether they still work. See [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 
@@ -67,7 +64,7 @@ This removes only the symlinks that point into this repo, and restores the most 
 
 - **Broken symlink in `~/.claude/`**: the repo was moved or deleted. Move it back, or clone it again and run `./install.sh`.
 - **`settings.json` not loading**: check that `readlink ~/.claude/settings.json` points into this repo, then validate the JSON with `python3 -m json.tool < ~/.claude/settings.json`.
-- **Status line missing**: run `chmod +x user/{mac,linux}/statusline-command.sh`, then `./install.sh`.
+- **Status line missing**: run `chmod +x user/shared/statusline-command.sh`, then `./install.sh`.
 
 ## More documents
 

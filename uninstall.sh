@@ -11,11 +11,6 @@ source "$SCRIPT_DIR/lib/common.sh"
 REPO_ROOT="$SCRIPT_DIR"
 CLAUDE_DIR="$HOME/.claude"
 
-OS="$(detect_os)" || {
-  echo "ERROR: Unsupported OS ($(uname -s)). Only macOS and Linux are supported." >&2
-  exit 1
-}
-
 removed=0
 restored=0
 skipped=0
@@ -45,7 +40,7 @@ echo "Uninstalling Claude Code user-scope settings symlinks..."
 # The same list install.sh links from, so the two cannot drift apart.
 while IFS="$FIELD_SEP" read -r _src dest; do
   unlink_one "$dest"
-done < <(list_owned_links "$REPO_ROOT" "$CLAUDE_DIR" "$OS")
+done < <(list_owned_links "$REPO_ROOT" "$CLAUDE_DIR")
 
 # Remove ~/.claude/hooks/ only if it's now empty (we created it; leave alone if user added stuff)
 rmdir "$CLAUDE_DIR/hooks" 2>/dev/null || true

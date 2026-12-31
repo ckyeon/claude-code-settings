@@ -33,12 +33,7 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$REPO_ROOT/lib/common.sh"
 
 CLAUDE_DIR="$HOME/.claude"
-OS="$(detect_os)" || {
-  echo "ERROR: Unsupported OS ($(uname -s)). Only macOS and Linux are supported." >&2
-  exit 2
-}
-
-LINKS="$(list_owned_links "$REPO_ROOT" "$CLAUDE_DIR" "$OS")"
+LINKS="$(list_owned_links "$REPO_ROOT" "$CLAUDE_DIR")"
 
 REPO_ROOT="$REPO_ROOT" CLAUDE_DIR="$CLAUDE_DIR" STRICT="$STRICT" LINKS="$LINKS" \
 PYTHONDONTWRITEBYTECODE=1 python3 - <<'PYEOF'
