@@ -82,7 +82,6 @@
   },
   "enabledPlugins": {
     "hookify@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true,
     "codex@openai-codex": true,
     "engineering@synced": false,
     "product-management@synced": false,

@@ -131,7 +131,7 @@ When a Claude Code plugin (with `.claude-plugin/plugin.json`) is installed via t
 
 ```bash
 mkdir -p user/shared/plugins/<name>
-$EDITOR user/shared/plugins/<name>/README.md   # see canonical examples below
+$EDITOR user/shared/plugins/<name>/README.md   # see the canonical example below
 bin/adopt --from <marketplace-repo-url> \
           --commit <sha> \
           --path plugins/<name> \
@@ -143,9 +143,8 @@ This produces a sidecar with `adopted-as: "inspired-by"` and no source files. `b
 
 The sidecar deliberately does **not** record the marketplace — that lives in `settings.json` (`enabledPlugins` for the plugin's marketplace, `extraKnownMarketplaces` for a third-party marketplace's repo), and the install scripts read it from there. Duplicating it into the sidecar would let the two disagree, and it can't be derived from the sidecar's `source` URL: `openai/codex-plugin-cc` is registered as the `openai-codex` marketplace.
 
-Canonical examples in this repo:
+Canonical example in this repo:
 - `user/shared/plugins/hookify/` — plugin whose Python codebase cannot be split sensibly
-- `user/shared/plugins/skill-creator/` — plugin that's also `/plugin install`-able; declaring it avoids duplicating what the marketplace already manages
 
 When to prefer this over **split adoption** (copying skills/commands out of a plugin): declare the plugin whenever it ships through a marketplace you've already added, or when the plugin has a `.claude-plugin/plugin.json` and you want Claude Code's official loader to handle activation. Use split adoption when you want only one artifact from a plugin and don't want the rest, or when the upstream isn't a marketplace plugin at all.
 
