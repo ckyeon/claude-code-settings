@@ -69,7 +69,8 @@
   "enabledPlugins": {
     "engineering@synced": false,
     "product-management@synced": false,
-    "cowork-plugin-management@synced": false
+    "cowork-plugin-management@synced": false,
+    "study@synced": false
   },
   "extraKnownMarketplaces": {},
   "language": "Korean",
