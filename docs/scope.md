@@ -24,6 +24,7 @@ This is the single list of what sits at which level. The rule for classifying so
 | Global instructions in cloud sessions | declared | `cloud/`, steps in [`cloud/README.md`](../cloud/README.md) | pasting `cloud/environment-setup.sh` into a cloud environment, which copies the files when it builds its cache |
 | ego-browser skill | declared | [`machine-setup.md`](machine-setup.md) § "ego lite" | installing the ego lite app |
 | herdr session hook | declared | its `SessionStart` entry in `user/shared/settings.json`, steps in [`machine-setup.md`](machine-setup.md) § "herdr" | `herdr integration install claude` |
+| Video and audio tools | declared | [`machine-setup.md`](machine-setup.md) § "Video and audio tools" | its commands, once per machine |
 | Slides preview tools | declared | [`machine-setup.md`](machine-setup.md) § "Slides preview" | its commands, once per machine |
 | Knowledge base paths | declared | [`machine-setup.md`](machine-setup.md) § "Knowledge bases" | `export` lines in the shell profile, once per machine |
 | Secret names and where each goes | declared | [`SECRETS.md`](SECRETS.md) | entering each value by hand |
