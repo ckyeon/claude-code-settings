@@ -27,6 +27,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-31 nextjs template에서 skill 17개를 뺌
 - 2026-12-31 template `phaser`, `video`, `rust`를 지우고 ffmpeg용 skill 둘을 user scope로 옮김
 - 2026-12-31 `teach` skill을 지움
 - 2026-12-31 Opus 5.6의 기본 effort를 `xhigh`로 바꿈
@@ -36,7 +37,6 @@
 - 2026-12-24 README를 나눈 변경을 리뷰해 찾은 문제를 고침
 - 2026-12-24 `install.sh`가 기기별 설정 문서를 안내하고, template 복사 규칙을 `--help`로 옮김
 - 2026-12-24 README를 줄이고 관리 범위와 기기별 설정을 `docs/`로 옮김
-- 2026-12-24 video template의 `auto-editor` skill 5개의 pin을 옮겨 upstream 변경 검토를 마침
 
 ## 자세한 문서
 

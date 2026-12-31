@@ -18,4 +18,3 @@ Next.js project. Replace `{{PROJECT_NAME}}` and fill in the sections below.
 
 - Next.js version: pinned in `package.json`
 - Package manager: npm (swap to pnpm/yarn if applicable)
-- Skills are pre-installed under `.claude/skills/` and trigger automatically from their descriptions. No manual invocation needed.
