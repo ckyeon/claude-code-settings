@@ -9,9 +9,9 @@ OS마다 따로 두던 `user/mac/`과 `user/linux/`를 없애고, 두 폴더에 
 ## Consequences
 
 - `./install.sh`를 다시 실행해야 한다. 그때까지 status line이 나오지 않는다. 이 기기에서는 실행했다.
-- 이미 설치한 다른 기기에는 끊어진 link가 둘 남는다. 하나는 `~/.claude/hooks/os`이고, 하나는 `install.sh`가 옛 status line link를 옮겨 둔 것이다. 이 repo의 폴더에서 다음을 한 번 실행하면 link를 새로 만들고 두 link를 지운다.
+- 이미 설치한 다른 기기에는 끊어진 link가 둘 남는다. 하나는 `~/.claude/hooks/os`이고, 하나는 `install.sh`가 옛 status line link를 옮겨 둔 것이다. 이 repo의 폴더에서 다음을 한 번 실행하면 link를 새로 만들고 두 link를 지운다. 지우지 않고 `./uninstall.sh`를 실행하면, 원래 쓰던 파일 대신 끊어진 status line link가 되돌아온다.
 
   ```bash
   ./install.sh
-  find ~/.claude ~/.claude/hooks -maxdepth 1 -type l \( -name os -o -name 'statusline-command.sh.backup-*' \) ! -exec test -e {} \; -exec rm {} \;
+  find ~/.claude ~/.claude/hooks -maxdepth 1 -type l \( -lname '*/user/mac/*' -o -lname '*/user/linux/*' \) -exec rm {} \;
   ```

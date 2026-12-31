@@ -118,8 +118,10 @@ def pick_words(words, rng, start, end, i):
     ASR times drift, sometimes by more than a second, so a word next to a cut
     can sit on the wrong side of the edge. When the range has a quote copied
     from the transcript, find those words in the whole transcript instead of
-    trusting the times. The match has to overlap the range. When several do,
-    such as short retakes with the same words, the one centered nearest wins.
+    trusting the times. The match has to overlap the range, or lie within 0.5 s
+    of it when none does, as with one short word cut out of running speech.
+    When several match, such as retakes with the same words, the one centered
+    nearest wins.
     """
     quote = rng.get("quote")
     if quote:
@@ -130,14 +132,15 @@ def pick_words(words, rng, start, end, i):
             for b in range(a, len(words)):
                 acc += norm(words[b][2])
                 if acc == target:
-                    if words[b][1] > start and words[a][0] < end:
+                    if words[b][1] > start - 0.5 and words[a][0] < end + 0.5:
                         hits.append(words[a:b + 1])
                     break
                 if not target.startswith(acc):
                     break
         if hits:
-            return min(hits, key=lambda h: abs(h[0][0] + h[-1][1] - start - end))
-        print(f"warn: range {i} quote not found in transcript words; subtitles fall back to word times")
+            outside = lambda h: h[-1][1] <= start or h[0][0] >= end
+            return min(hits, key=lambda h: (outside(h), abs(h[0][0] + h[-1][1] - start - end)))
+        print(f"warn: range {i} quote not found in the transcript near this range; subtitles fall back to word times")
     return [w for w in words if start <= (w[0] + w[1]) / 2 < end]
 
 

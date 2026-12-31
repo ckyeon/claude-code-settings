@@ -13,8 +13,8 @@ This is the single list of what sits at which level. The rule for classifying so
 | Global instructions | owned | `user/shared/CLAUDE.md` | symlink |
 | Settings | owned | `user/shared/settings.json` | symlink |
 | Skills, commands, agents, rules, output styles | owned | `user/shared/<kind>/` | symlink |
-| Hooks | owned | `user/shared/hooks/`, `user/<os>/hooks/` | symlink |
-| Status line script | owned | `user/<os>/` | symlink |
+| Hooks | owned | `user/shared/hooks/` | symlink |
+| Status line script | owned | `user/shared/statusline-command.sh` | symlink |
 | Project templates | owned | `project-templates/` | `bin/apply-template`, once per project |
 | This repo's own project config | owned | `.claude/`, `CLAUDE.md` | cloning the repo |
 | Plugins | declared | `user/shared/plugins/<name>/`, `enabledPlugins` in `settings.json` | the command `install.sh` prints |

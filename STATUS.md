@@ -8,7 +8,7 @@
 
 ## 지금 상태
 
-- 2026-12-31에 이 기기에서 `bin/check-integrity`와 `bin/check-machine`에 오류가 없었다.
+- 2027-01-01에 이 기기에서 `bin/check-integrity`와 `bin/check-machine`에 오류가 없었다.
 - cloud environment의 setup script가 전역 지시문을 cloud 세션에 넣는다. 2026-12-23에 Project의 cloud thread가 세 파일을 모두 읽는 것을 확인했다. 이 environment를 고르지 않은 세션과 Project에는 닿지 않고, 한 번 시험했을 때 Project의 coordinator에도 닿지 않았다.
 - 전역 규칙 `adr.md`가 모든 프로젝트에 Nygard 방식의 ADR을 쓰게 한다. 2026-12-31에 임시 repo 네 개에서 의도대로 동작했다. 같은 날 push했고, cloud 세션이 이 규칙을 읽는지는 확인하지 않았다.
 - 기본 모델은 Opus 5.6, effort는 `xhigh`다. 이 모델의 eval은 `medium`에서 돌렸고, 해롭다고 볼 설정은 나오지 않았다.
@@ -31,6 +31,7 @@
 
 ## 최근 끝낸 일
 
+- 2027-01-01 ADR 0237부터 0242까지의 변경을 다시 검토해 고침
 - 2027-01-01 내용이 같던 `user/mac`과 `user/linux`를 `user/shared`로 합침
 - 2027-01-01 쓰지 않는 모드의 확인 창을 끄던 설정 `skipDangerousModePermissionPrompt`를 지움
 - 2027-01-01 `edit-by-transcript`의 자막이 단어를 빠뜨리거나 보이지 않던 버그를 고침
@@ -40,7 +41,6 @@
 - 2026-12-31 ADR 0225부터 0235까지의 변경을 다시 검토해 고침
 - 2026-12-31 실제 동작과 어긋난 안내 둘과 도구 둘을 고침
 - 2026-12-31 쓰이지 않는 effort 값, 끝난 노트북 이전 문서, 필요 없는 `.gitkeep`을 지움
-- 2026-12-31 subagent의 이름과 시간을 틀리게 보여 주던 status line script를 지움
 
 ## 자세한 문서
 
