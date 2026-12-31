@@ -147,12 +147,12 @@ bin/adopt --from <marketplace-repo-url> \
 
 This produces a sidecar with `adopted-as: "inspired-by"` and no source files. `bin/sources-index` lists the entry alongside `copied` ones; `install.sh` / `uninstall.sh` print the exact `/plugin marketplace add` + `/plugin install` (or `/plugin uninstall`) commands to run separately in a Claude Code session.
 
-The sidecar deliberately does **not** record the marketplace — that lives in `settings.json` (`enabledPlugins` for the plugin's marketplace, `extraKnownMarketplaces` for a third-party marketplace's repo), and the install scripts read it from there. Duplicating it into the sidecar would let the two disagree, and it can't be derived from the sidecar's `source` URL: `openai/codex-plugin-cc` is registered as the `openai-codex` marketplace.
+The sidecar deliberately does **not** record the marketplace — that lives in `settings.json` (`enabledPlugins` for the plugin's marketplace, `extraKnownMarketplaces` for a third-party marketplace's repo), and the install scripts read it from there. Duplicating it into the sidecar would let the two disagree, and it can't be derived from the sidecar's `source` URL: a marketplace is registered under the `name` in its own `marketplace.json`, which can differ from the repo's name.
 
 `marketplace add` declares the marketplace in user settings by default, and user settings is `user/shared/settings.json`. A marketplace that only one project outside this repo uses belongs to that project: run `claude plugin marketplace add <owner>/<repo> --scope project` from the project's directory. To move a declaration that already landed here, add it at project scope first, then run `claude plugin marketplace remove <name> --scope user`. Keep the `--scope`: without it, `remove` drops the declaration from every scope, and removing the last declaration of a marketplace uninstalls every plugin installed from it (ADR 0095).
 
 Canonical example in this repo:
-- `user/shared/plugins/hookify/` — plugin whose Python codebase cannot be split sensibly
+- `user/shared/plugins/clangd-lsp/` — plugin that only the `cpp` template enables, so its README installs it at project scope
 
 When to prefer this over **split adoption** (copying skills/commands out of a plugin): declare the plugin whenever it ships through a marketplace you've already added, or when the plugin has a `.claude-plugin/plugin.json` and you want Claude Code's official loader to handle activation. Use split adoption when you want only one artifact from a plugin and don't want the rest, or when the upstream isn't a marketplace plugin at all.
 

@@ -48,7 +48,7 @@ BASE_TOOLS = ["Edit", "Write", "Skill"]
 # Children start without Claude Code's own variables. Started inside a session,
 # they would otherwise share its session id, scratchpad and effort.
 CHILD_ENV = {k: v for k, v in os.environ.items()
-             if k not in ("CLAUDECODE", "AI_AGENT") and not k.startswith(("CLAUDE_", "CODEX_COMPANION_"))}
+             if k not in ("CLAUDECODE", "AI_AGENT") and not k.startswith("CLAUDE_")}
 GIT = ["git", "-c", "user.name=eval", "-c", "user.email=eval@example.invalid",
        "-c", "commit.gpgsign=false", "-c", "init.defaultBranch=main"]
 

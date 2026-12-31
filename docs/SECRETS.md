@@ -10,7 +10,6 @@ Secret values are out of scope: they are entered per machine and never committed
 | `STDICT_API_KEY` | The 사전 확인 section of the Korean writing rule, for 표준국어대사전 lookups | An environment variable in `~/.zshenv` | Sign in at `kdict.korean.go.kr/standard` and request it under 오픈 API 사용 신청. The form asks for the URL the key is used from. See [`user/shared/rules/korean-writing.md`](../user/shared/rules/korean-writing.md) |
 | `OPENDICT_API_KEY` | The same section, for 우리말샘 lookups | An environment variable in `~/.zshenv` | Sign in at `opendict.korean.go.kr` and request it under 오픈 API 사용 신청. It is a separate key from the one above |
 | Claude long-lived OAuth token | The mirror arms (`on-mirror`, `off-rules`) of `evals/run.py` | The macOS Keychain item `claude-code-evals-oauth-token`, stored with `security add-generic-password -a "$USER" -s claude-code-evals-oauth-token -w` (it prompts for the value). The `CLAUDE_CODE_OAUTH_TOKEN` environment variable overrides it | Created by `claude setup-token`. See [`evals/README.md`](../evals/README.md) |
-| OpenAI credentials | `codex` plugin | The Codex CLI's own sign-in, checked by `/codex:setup`. Either a ChatGPT subscription or an OpenAI API key | [`user/shared/plugins/codex/README.md`](../user/shared/plugins/codex/README.md) |
 
 ## Sign-ins with nothing to paste
 

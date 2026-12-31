@@ -81,20 +81,11 @@
     "command": "bash ~/.claude/subagent-statusline.sh"
   },
   "enabledPlugins": {
-    "hookify@claude-plugins-official": true,
-    "codex@openai-codex": true,
     "engineering@synced": false,
     "product-management@synced": false,
     "cowork-plugin-management@synced": false
   },
-  "extraKnownMarketplaces": {
-    "openai-codex": {
-      "source": {
-        "source": "github",
-        "repo": "openai/codex-plugin-cc"
-      }
-    }
-  },
+  "extraKnownMarketplaces": {},
   "language": "Korean",
   "effortLevel": "high",
   "modelSettings": {

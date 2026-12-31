@@ -80,23 +80,6 @@ _Last generated: 2026-12-31_
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-12-02 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-12-24 |
-| `user/shared/plugins/codex` | https://github.com/openai/codex-plugin-cc.git | `807e03ac` | `plugins/codex` | inspired-by | Apache-2.0 | 2026-06-01 |
-| `user/shared/plugins/codex` | https://github.com/openai/codex-plugin-cc.git | `db52e28f` | `plugins/codex` | inspired-by | Apache-2.0 | 2026-07-16 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `6cc16f4b` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-05-21 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `3449c10c` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-05-24 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `b5eddebc` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-07-16 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `60f5e338` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-08-05 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `ed404106` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-09-01 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `0e3f501d` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-09-02 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `85cce038` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-09-05 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `ea0a38e1` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-09-17 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `b860d6f2` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-10-09 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `c2bdb427` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-10-15 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `f8c5e7a1` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-10-29 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-11-11 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-11-25 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-12-02 |
-| `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `1b527e2e` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-05-25 |
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `b5eddebc` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-07-16 |
 | `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `60f5e338` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-08-05 |
@@ -386,15 +369,6 @@ _Last generated: 2026-12-31_
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `9555ab2e`, Apache-2.0)
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `c9308d8f`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `85cce038`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `ea0a38e1`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `b860d6f2`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `c2bdb427`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `f8c5e7a1`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `43fd1f9d`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `6985b2d8`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `9555ab2e`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `c9308d8f`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `1b527e2e`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `b5eddebc`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `60f5e338`, Apache-2.0)
@@ -409,15 +383,6 @@ _Last generated: 2026-12-31_
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `9555ab2e`, Apache-2.0)
 - `user/shared/plugins/typescript-lsp` (inspired-by @ `c9308d8f`, Apache-2.0)
-
-### https://github.com/anthropics/claude-plugins-official.git
-
-- `user/shared/plugins/hookify` (inspired-by @ `6cc16f4b`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `3449c10c`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `b5eddebc`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `60f5e338`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `ed404106`, Apache-2.0)
-- `user/shared/plugins/hookify` (inspired-by @ `0e3f501d`, Apache-2.0)
 
 ### https://github.com/browser-use/video-use
 
@@ -742,11 +707,6 @@ _Last generated: 2026-12-31_
 ### https://github.com/multica-ai/andrej-karpathy-skills.git
 
 - `user/shared/CLAUDE.md` (copied @ `2c606141`, MIT)
-
-### https://github.com/openai/codex-plugin-cc.git
-
-- `user/shared/plugins/codex` (inspired-by @ `807e03ac`, Apache-2.0)
-- `user/shared/plugins/codex` (inspired-by @ `db52e28f`, Apache-2.0)
 
 ### https://github.com/upstash/context7
 
