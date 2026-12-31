@@ -36,7 +36,7 @@ GOOD = """# 상태
 
 ## 최근 끝낸 일
 
-- 2026-12-16 한 일 `abc1234`
+- 2026-12-16 한 일
 
 ## 자세한 문서
 
@@ -68,14 +68,17 @@ class Shape(unittest.TestCase):
         self.assertTrue(hook.problems(GOOD.replace("- 되는 것.", "- 되는 것.\n  - 하위 목록")))
         self.assertTrue(hook.problems(GOOD.replace("- 되는 것.", "문단으로 쓴 줄.")))
 
-    def test_recent_lines_need_a_date_and_a_hash(self):
-        self.assertTrue(hook.problems(GOOD.replace("`abc1234`", "abc1234")))
+    def test_recent_lines_need_a_date_and_a_summary(self):
         self.assertTrue(hook.problems(GOOD.replace("2026-12-16 한 일", "한 일")))
+        self.assertTrue(hook.problems(GOOD.replace("2026-12-16 한 일", "2026-12-16")))
+
+    def test_a_recent_line_that_still_has_its_hash_passes(self):
+        self.assertEqual(hook.problems(GOOD.replace("2026-12-16 한 일", "2026-12-16 한 일 `abc1234`")), [])
 
     def test_recent_lines_stop_at_ten(self):
-        ten = "\n".join(f"- 2026-12-{d:02d} 한 일 `abc1234`" for d in range(1, 11))
-        self.assertEqual(hook.problems(GOOD.replace("- 2026-12-16 한 일 `abc1234`", ten)), [])
-        self.assertTrue(hook.problems(GOOD.replace("- 2026-12-16 한 일 `abc1234`", ten + "\n- 2026-12-11 한 일 `abc1234`")))
+        ten = "\n".join(f"- 2026-12-{d:02d} 한 일" for d in range(1, 11))
+        self.assertEqual(hook.problems(GOOD.replace("- 2026-12-16 한 일", ten)), [])
+        self.assertTrue(hook.problems(GOOD.replace("- 2026-12-16 한 일", ten + "\n- 2026-12-11 한 일")))
 
     def test_the_file_stops_at_the_cap(self):
         def sized(n):

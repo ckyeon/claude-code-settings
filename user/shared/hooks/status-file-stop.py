@@ -31,7 +31,7 @@ MAX_RECENT = 10
 MAX_LISTED = 10
 MARKER = "status-file-asked"
 UPDATED = re.compile(r"^갱신: (\d{4}-\d{2}-\d{2})$")
-RECENT_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) \S.* `[0-9a-f]{7,40}`$")
+RECENT_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2}) \S")
 RULE = "~/.claude/rules/status-file.md"
 
 
@@ -81,7 +81,7 @@ def problems(text: str) -> list[str]:
     for n, line in recent:
         date = RECENT_LINE.match(line)
         if not date or not valid_date(date.group(1)):
-            found.append(f"{n}행: \"{RECENT}\" 줄은 ``- YYYY-MM-DD 한 줄 요약 `hash` `` 형식으로 쓴다. `{line}`")
+            found.append(f"{n}행: \"{RECENT}\" 줄은 `- YYYY-MM-DD 한 줄 요약` 형식으로 쓴다. `{line}`")
     if len(recent) > MAX_RECENT:
         found.append(f"\"{RECENT}\"이 {len(recent)}줄이다. 많아도 {MAX_RECENT}줄까지 적는다.")
     if len(text) > MAX_CHARS:
