@@ -14,7 +14,7 @@ This is the single list of what sits at which level. The rule for classifying so
 | Settings | owned | `user/shared/settings.json` | symlink |
 | Skills, commands, agents, rules, output styles | owned | `user/shared/<kind>/` | symlink |
 | Hooks | owned | `user/shared/hooks/`, `user/<os>/hooks/` | symlink |
-| Status line scripts | owned | `user/<os>/` | symlink |
+| Status line script | owned | `user/<os>/` | symlink |
 | Project templates | owned | `project-templates/` | `bin/apply-template`, once per project |
 | This repo's own project config | owned | `.claude/`, `CLAUDE.md` | cloning the repo |
 | Plugins | declared | `user/shared/plugins/<name>/`, `enabledPlugins` in `settings.json` | `/plugin install` |

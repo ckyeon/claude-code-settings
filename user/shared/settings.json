@@ -66,10 +66,6 @@
     "command": "bash ~/.claude/statusline-command.sh",
     "refreshInterval": 3
   },
-  "subagentStatusLine": {
-    "type": "command",
-    "command": "bash ~/.claude/subagent-statusline.sh"
-  },
   "enabledPlugins": {
     "engineering@synced": false,
     "product-management@synced": false,

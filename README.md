@@ -34,7 +34,7 @@ To pick up later changes on a machine that is already set up, run `git pull && .
 Edit the files under `user/`. They are symlinked, so a change applies without running `install.sh` again. The exceptions are `user/shared/plugins/` and `user/shared/mcp/`, which only declare what to install.
 
 - `user/shared/` holds what is the same on every machine: `CLAUDE.md`, `settings.json`, skills, hooks, rules, and so on.
-- `user/mac/` and `user/linux/` hold the status line scripts and hooks for one OS.
+- `user/mac/` and `user/linux/` hold the status line script and hooks for one OS.
 
 To add a skill, create `user/shared/skills/<name>/SKILL.md`.
 

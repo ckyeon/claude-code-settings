@@ -23,7 +23,6 @@ list_owned_links() {
   echo "$repo_root/user/shared/CLAUDE.md|$claude_dir/CLAUDE.md"
   echo "$repo_root/user/shared/settings.json|$claude_dir/settings.json"
   echo "$repo_root/user/$os/statusline-command.sh|$claude_dir/statusline-command.sh"
-  echo "$repo_root/user/$os/subagent-statusline.sh|$claude_dir/subagent-statusline.sh"
   for d in skills commands agents rules output-styles; do
     echo "$repo_root/user/shared/$d|$claude_dir/$d"
   done

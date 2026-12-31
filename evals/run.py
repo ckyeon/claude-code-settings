@@ -39,7 +39,7 @@ ARMS = {
 # long-lived token (docs/SECRETS.md). Compare them with each other, not with "on".
 # MIRROR_ENTRIES names what list_owned_links in lib/common.sh links, plus plugins/.
 MIRROR_ARMS = {"on-mirror": [], "off-rules": ["rules"]}
-MIRROR_ENTRIES = ["CLAUDE.md", "settings.json", "statusline-command.sh", "subagent-statusline.sh",
+MIRROR_ENTRIES = ["CLAUDE.md", "settings.json", "statusline-command.sh",
                   "skills", "commands", "agents", "rules", "output-styles", "hooks", "plugins"]
 TOKEN_SERVICE = "claude-code-evals-oauth-token"
 ON_ARMS = ("on", "on-mirror")
