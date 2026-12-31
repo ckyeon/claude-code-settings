@@ -27,6 +27,7 @@
 
 ## 최근 끝낸 일
 
+- 2026-12-31 쓰지 않는 plugin 둘을 지우고 claude.ai에서 동기화되는 plugin 셋을 끔
 - 2026-12-31 nextjs template에서 skill 17개를 뺌
 - 2026-12-31 template `phaser`, `video`, `rust`를 지우고 ffmpeg용 skill 둘을 user scope로 옮김
 - 2026-12-31 `teach` skill을 지움
@@ -36,7 +37,6 @@
 - 2026-12-31 모든 프로젝트에 적용하는 ADR 규칙을 더함
 - 2026-12-24 README를 나눈 변경을 리뷰해 찾은 문제를 고침
 - 2026-12-24 `install.sh`가 기기별 설정 문서를 안내하고, template 복사 규칙을 `--help`로 옮김
-- 2026-12-24 README를 줄이고 관리 범위와 기기별 설정을 `docs/`로 옮김
 
 ## 자세한 문서
 

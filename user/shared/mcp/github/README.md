@@ -81,7 +81,7 @@ The `claude-plugins-official` marketplace ships a `github` plugin that also auto
 - **Direct registration** (this entry): full control over transport, headers, scope, and removal.
 - **Plugin path**: install via `/plugin install github@claude-plugins-official`. Convenient bundle with other plugin features, but the MCP registration is owned by the plugin CLI.
 
-If you want to track the plugin instead of (or in addition to) the direct workflow, create `user/shared/plugins/github/` following the [hookify](../../plugins/hookify/) / [claude-md-management](../../plugins/claude-md-management/) pattern. That's out of scope for this entry.
+If you want to track the plugin instead of (or in addition to) the direct workflow, create `user/shared/plugins/github/` following the [hookify](../../plugins/hookify/) pattern. That's out of scope for this entry.
 
 ## Why a sidecar but no source
 

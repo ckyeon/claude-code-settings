@@ -22,8 +22,8 @@ managed by Claude Code's plugin CLI (`~/.claude/plugins/installed_plugins.json`)
 ## Why a sidecar but no source
 
 The plugin is managed by the official plugin marketplace. Copying it here would
-duplicate what the marketplace already manages — see [[../hookify]],
-[[../claude-md-management]], and [[../commit-commands]] for the same pattern.
+duplicate what the marketplace already manages — see [[../hookify]]
+for the same pattern.
 
 The `.provenance.json` next to this README pins the upstream commit so this
 repo's `SOURCES.md` still records that skill-creator is part of the user's setup.

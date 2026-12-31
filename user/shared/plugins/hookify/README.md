@@ -15,8 +15,7 @@ managed by Claude Code's plugin CLI (`~/.claude/plugins/installed_plugins.json`)
 ## Why a sidecar but no source
 
 Hookify ships a Python codebase (`core/`, `matchers/`, `utils/`) plus hooks
-that import those modules. Splitting it by artifact type the way
-[[../claude-md-management]] was briefly tried would break it, and copying
+that import those modules. Splitting it by artifact type would break it, and copying
 the whole tree here would duplicate what the official plugin marketplace
 already manages.
 

@@ -34,8 +34,7 @@ committed here).
 ## Why a sidecar but no source
 
 The plugin is managed by its marketplace; copying it here would duplicate what the
-marketplace already manages — see [[../hookify]], [[../claude-md-management]],
-[[../commit-commands]], and [[../skill-creator]] for the same pattern. It also
+marketplace already manages — see [[../hookify]] and [[../skill-creator]] for the same pattern. It also
 ships a Node/TypeScript companion runtime that can't be split sensibly, the same
 reason [[../hookify]] is declared whole.
 

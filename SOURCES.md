@@ -80,37 +80,8 @@ _Last generated: 2026-12-31_
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-12-02 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-12-24 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `6cc16f4b` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-05-21 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `3449c10c` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-05-24 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `b5eddebc` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-07-16 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `60f5e338` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-08-05 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `ed404106` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-09-01 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official.git | `0e3f501d` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-09-02 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `85cce038` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-09-05 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `ea0a38e1` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-09-17 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `b860d6f2` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-10-09 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `c2bdb427` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-10-15 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `f8c5e7a1` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-10-29 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-11-11 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-11-25 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-12-02 |
-| `user/shared/plugins/claude-md-management` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/claude-md-management` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/codex` | https://github.com/openai/codex-plugin-cc.git | `807e03ac` | `plugins/codex` | inspired-by | Apache-2.0 | 2026-06-01 |
 | `user/shared/plugins/codex` | https://github.com/openai/codex-plugin-cc.git | `db52e28f` | `plugins/codex` | inspired-by | Apache-2.0 | 2026-07-16 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official.git | `3449c10c` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-05-24 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official.git | `b5eddebc` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-07-16 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official.git | `60f5e338` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-08-05 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official.git | `ed404106` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-09-01 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official.git | `0e3f501d` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-09-02 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `85cce038` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-09-05 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `ea0a38e1` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-09-17 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `b860d6f2` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-10-09 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `c2bdb427` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-10-15 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `f8c5e7a1` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-10-29 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-11-11 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-11-25 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-12-02 |
-| `user/shared/plugins/commit-commands` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/commit-commands` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `6cc16f4b` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-05-21 |
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `3449c10c` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-05-24 |
 | `user/shared/plugins/hookify` | https://github.com/anthropics/claude-plugins-official.git | `b5eddebc` | `plugins/hookify` | inspired-by | Apache-2.0 | 2026-07-16 |
@@ -429,24 +400,6 @@ _Last generated: 2026-12-31_
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `9555ab2e`, Apache-2.0)
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `c9308d8f`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `85cce038`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `ea0a38e1`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `b860d6f2`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `c2bdb427`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `f8c5e7a1`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `43fd1f9d`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `6985b2d8`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `9555ab2e`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `c9308d8f`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `85cce038`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `ea0a38e1`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `b860d6f2`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `c2bdb427`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `f8c5e7a1`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `43fd1f9d`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `6985b2d8`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `9555ab2e`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `c9308d8f`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `85cce038`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `ea0a38e1`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `b860d6f2`, Apache-2.0)
@@ -482,17 +435,6 @@ _Last generated: 2026-12-31_
 
 ### https://github.com/anthropics/claude-plugins-official.git
 
-- `user/shared/plugins/claude-md-management` (inspired-by @ `6cc16f4b`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `3449c10c`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `b5eddebc`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `60f5e338`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `ed404106`, Apache-2.0)
-- `user/shared/plugins/claude-md-management` (inspired-by @ `0e3f501d`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `3449c10c`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `b5eddebc`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `60f5e338`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `ed404106`, Apache-2.0)
-- `user/shared/plugins/commit-commands` (inspired-by @ `0e3f501d`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `6cc16f4b`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `3449c10c`, Apache-2.0)
 - `user/shared/plugins/hookify` (inspired-by @ `b5eddebc`, Apache-2.0)

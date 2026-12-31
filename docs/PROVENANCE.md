@@ -145,7 +145,7 @@ The sidecar deliberately does **not** record the marketplace — that lives in `
 
 Canonical examples in this repo:
 - `user/shared/plugins/hookify/` — plugin whose Python codebase cannot be split sensibly
-- `user/shared/plugins/claude-md-management/` — plugin that's also `/plugin install`-able; declaring it avoids duplicating what the marketplace already manages
+- `user/shared/plugins/skill-creator/` — plugin that's also `/plugin install`-able; declaring it avoids duplicating what the marketplace already manages
 
 When to prefer this over **split adoption** (copying skills/commands out of a plugin): declare the plugin whenever it ships through a marketplace you've already added, or when the plugin has a `.claude-plugin/plugin.json` and you want Claude Code's official loader to handle activation. Use split adoption when you want only one artifact from a plugin and don't want the rest, or when the upstream isn't a marketplace plugin at all.
 
