@@ -48,7 +48,7 @@ In a new project, Claude offers the matching template by itself. For an existing
 
 ```bash
 <path-to-claude-code-settings>/bin/apply-template nodejs   # one of: nodejs, nextjs, python, go, cpp
-claude plugin install <plugin>@<marketplace> --scope project   # for each plugin it lists
+claude plugin install <plugin>@<marketplace> --scope project   # for each plugin it lists, if any
 ```
 
 Then fill in the sections of the new `CLAUDE.md` and commit `CLAUDE.md`, `STATUS.md`, `.claude`, and `.gitignore`.

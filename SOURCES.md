@@ -65,20 +65,6 @@ _Last generated: 2026-12-31_
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-11-25 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-12-02 |
 | `user/shared/plugins/clangd-lsp` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/clangd-lsp` | inspired-by | Apache-2.0 | 2026-12-24 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `1b527e2e` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-05-25 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `b5eddebc` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-07-16 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `60f5e338` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-08-05 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `ed404106` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-09-01 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `0e3f501d` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-09-02 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `85cce038` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-09-05 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `ea0a38e1` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-09-17 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `b860d6f2` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-10-09 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `c2bdb427` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-10-15 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `f8c5e7a1` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-10-29 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `43fd1f9d` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-11-11 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `6985b2d8` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-11-25 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `9555ab2e` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-12-02 |
-| `user/shared/plugins/typescript-lsp` | https://github.com/anthropics/claude-plugins-official | `c9308d8f` | `plugins/typescript-lsp` | inspired-by | Apache-2.0 | 2026-12-24 |
 | `user/shared/skills/ask-matt` | https://github.com/mattpocock/skills | `6654f6b6` | `skills/engineering/ask-matt` | copied | MIT | 2026-09-02 |
 | `user/shared/skills/ask-matt` | https://github.com/mattpocock/skills | `3cca18b3` | `skills/engineering/ask-matt` | copied | MIT | 2026-09-05 |
 | `user/shared/skills/ask-matt` | https://github.com/mattpocock/skills | `959a8e9f` | `skills/engineering/ask-matt` | copied | MIT | 2026-09-17 |
@@ -354,20 +340,6 @@ _Last generated: 2026-12-31_
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `6985b2d8`, Apache-2.0)
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `9555ab2e`, Apache-2.0)
 - `user/shared/plugins/clangd-lsp` (inspired-by @ `c9308d8f`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `1b527e2e`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `b5eddebc`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `60f5e338`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `ed404106`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `0e3f501d`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `85cce038`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `ea0a38e1`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `b860d6f2`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `c2bdb427`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `f8c5e7a1`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `43fd1f9d`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `6985b2d8`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `9555ab2e`, Apache-2.0)
-- `user/shared/plugins/typescript-lsp` (inspired-by @ `c9308d8f`, Apache-2.0)
 
 ### https://github.com/browser-use/video-use
 
