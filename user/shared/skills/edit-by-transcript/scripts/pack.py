@@ -10,9 +10,10 @@ and writes <edit-dir>/takes_packed.md:
       ~ silence 005.41-006.02 (0.61s)
       [006.08-006.74] We fixed this.
 
-Phrase times come from the ASR and drift (measured up to ~0.5 s with the apple
-backend, ~0.2 s with whisper-small). Silence lines come from the audio itself;
-put cut edges inside them.
+Phrase times come from the ASR and drift: up to ~0.7 s with the apple backend,
+and whisper often stretches the word next to a silence across it. So a phrase
+can overlap the silence line beside it. Silence lines come from the audio
+itself; put cut edges inside them.
 
     python3 pack.py
     python3 pack.py --noise -30dB --min-silence 0.3
@@ -95,19 +96,19 @@ def main():
         sys.exit(f"no transcripts in {tdir}; run transcribe.py first")
 
     lines = ["# takes_packed", "",
-             "Phrase times are ASR estimates. Silence lines are measured from the audio: put cut edges inside them.", ""]
+             "Phrase times are ASR estimates. Silence lines are measured from the audio: put cut edges inside them.",
+             "Where the two overlap, trust the silence line. A word or two beside it may really belong on its other "
+             "side: judge by the sentence.", ""]
     for tf in files:
         meta = json.loads((tdir / f"{tf.stem}.meta.json").read_text())
         spans, duration = silences(meta["source"], sdir / f"{tf.stem}.json", args.noise, args.min_silence)
         groups = phrases(load_words(tf), spans, args.max_gap)
         lines.append(f"## {tf.stem}  ({duration:.2f}s, {len(groups)} phrases)  source: {meta['source']}  "
                      f"model: {Path(meta['model']).name}  lang: {meta['lang']}")
-        # interleave phrases and the silences that fall outside any phrase
-        events = [(g[0]["start"], "p", g) for g in groups]
-        for s, e in spans:
-            inside = any(g[0]["start"] < (s + e) / 2 < g[-1]["end"] for g in groups)
-            if not inside:
-                events.append((s, "s", (s, e)))
+        # Order phrases and silences by the midpoints phrases() compares, so each silence lands at the split
+        # it caused. Start times would misplace it: a word's ASR time can begin before the silence ahead of it.
+        events = [((g[0]["start"] + g[0]["end"]) / 2, "p", g) for g in groups]
+        events += [((s + e) / 2, "s", (s, e)) for s, e in spans]
         for _, kind, item in sorted(events, key=lambda x: (x[0], x[1])):
             if kind == "p":
                 text = " ".join(w["text"] for w in item)
